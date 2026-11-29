@@ -19,7 +19,7 @@ Deno.serve(async (req: Request) => {
   try {
     const user = await requireUser(req);
     if (!user) return json({ error: "authentication_required" }, 401, req);
-    const requestBody = await req.json(, req).catch(() => ({}));
+    const requestBody = await req.json().catch(() => ({}));
     const mode = requestBody?.mode === "backfill" ? "backfill" : "recent";
 
     const admin = getAdminClient();
@@ -73,7 +73,7 @@ Deno.serve(async (req: Request) => {
       );
       if (response.status === 401) throw new Error("strava_authorization_revoked");
       if (!response.ok) throw new Error("strava_api_error_" + response.status);
-      return await response.json(, req);
+      return await response.json();
     };
 
     const now = new Date();
@@ -163,7 +163,7 @@ Deno.serve(async (req: Request) => {
       history_complete: historyComplete,
       more_history_available: !historyComplete,
       last_synced_at: now.toISOString(),
-    }, req);
+    }, 200, req);
   } catch (error) {
     const message = error instanceof Error ? error.message : "unknown";
     console.error("Strava sync failed", message);
