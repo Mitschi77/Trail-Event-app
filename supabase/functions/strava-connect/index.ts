@@ -13,13 +13,13 @@ import {
 
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeadersFor(req) });
-  if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405, 200, req);
+  if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405, req);
 
   try {
     const user = await requireUser(req);
-    if (!user) return json({ error: "authentication_required" }, 401, 200, req);
+    if (!user) return json({ error: "authentication_required" }, 401, req);
 
-    const body = await req.json(, 200, req).catch(() => ({}));
+    const body = await req.json(, req).catch(() => ({}));
     const action = body?.action;
     const admin = getAdminClient();
 
@@ -37,7 +37,7 @@ Deno.serve(async (req: Request) => {
       });
       if (error) {
         console.error("Strava OAuth state insert failed", error.message);
-        return json({ error: "oauth_initialization_failed" }, 500, 200, req);
+        return json({ error: "oauth_initialization_failed" }, 500, req);
       }
 
       const redirectUri = getSupabaseUrl() + "/functions/v1/strava-callback";
@@ -49,7 +49,7 @@ Deno.serve(async (req: Request) => {
       authorize.searchParams.set("scope", "read,activity:read_all");
       authorize.searchParams.set("state", state);
 
-      return json({ authorization_url: authorize.toString(), expires_in: 600 }, 200, req);
+      return json({ authorization_url: authorize.toString(), expires_in: 600 }, req);
     }
 
     if (action === "status") {
@@ -57,7 +57,7 @@ Deno.serve(async (req: Request) => {
         .select("athlete_id, scope, connected_at, last_synced_at, history_complete")
         .eq("user_id", user.id)
         .maybeSingle();
-      if (error) return json({ error: "connection_status_unavailable" }, 500, 200, req);
+      if (error) return json({ error: "connection_status_unavailable" }, 500, req);
       return json({
         connected: Boolean(data),
         athlete_id: data?.athlete_id ?? null,
@@ -65,7 +65,7 @@ Deno.serve(async (req: Request) => {
         connected_at: data?.connected_at ?? null,
         last_synced_at: data?.last_synced_at ?? null,
         history_complete: data?.history_complete ?? false,
-      }, 200, req);
+      }, req);
     }
 
     if (action === "disconnect") {
@@ -74,8 +74,8 @@ Deno.serve(async (req: Request) => {
         .select("refresh_token_ciphertext, refresh_token_iv")
         .eq("user_id", user.id)
         .maybeSingle();
-      if (error) return json({ error: "connection_lookup_failed" }, 500, 200, req);
-      if (!connection) return json({ disconnected: true, activities_retained: true }, 200, req);
+      if (error) return json({ error: "connection_lookup_failed" }, 500, req);
+      if (!connection) return json({ disconnected: true, activities_retained: true }, req);
 
       const refreshToken = await decryptToken(
         connection.refresh_token_ciphertext,
@@ -96,18 +96,18 @@ Deno.serve(async (req: Request) => {
       });
       if (!revoke.ok) {
         console.error("Strava revoke failed", revoke.status);
-        return json({ error: "provider_revocation_failed" }, 502, 200, req);
+        return json({ error: "provider_revocation_failed" }, 502, req);
       }
 
       const { error: deleteError } = await admin.from("strava_connections")
         .delete().eq("user_id", user.id);
-      if (deleteError) return json({ error: "connection_delete_failed" }, 500, 200, req);
-      return json({ disconnected: true, activities_retained: true }, 200, req);
+      if (deleteError) return json({ error: "connection_delete_failed" }, 500, req);
+      return json({ disconnected: true, activities_retained: true }, req);
     }
 
-    return json({ error: "unsupported_action" }, 400, 200, req);
+    return json({ error: "unsupported_action" }, 400, req);
   } catch (error) {
     console.error("Strava connection handler failed", error instanceof Error ? error.message : "unknown");
-    return json({ error: "server_configuration_or_processing_error" }, 500, 200, req);
+    return json({ error: "server_configuration_or_processing_error" }, 500, req);
   }
 });
