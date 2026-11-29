@@ -10,10 +10,16 @@ export const corsHeaders = {
   "Vary": "Origin",
 };
 
-export function json(data: unknown, status = 200): Response {
+const ALLOWED_APP_ORIGINS = new Set([APP_ORIGIN, "https://northbound-endurance.de"]);
+export function corsHeadersFor(req: Request) {
+  const origin = req.headers.get("Origin") || "";
+  return { ...corsHeaders, "Access-Control-Allow-Origin": ALLOWED_APP_ORIGINS.has(origin) ? origin : APP_ORIGIN };
+}
+
+export function json(data: unknown, status = 200, req?: Request): Response {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { ...corsHeaders, "Content-Type": "application/json", "Cache-Control": "no-store" },
+    headers: { ...(req ? corsHeadersFor(req) : corsHeaders), "Content-Type": "application/json", "Cache-Control": "no-store" },
   });
 }
 
