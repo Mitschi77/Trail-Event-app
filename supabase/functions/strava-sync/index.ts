@@ -1,6 +1,6 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import {
-  corsHeaders,
+  corsHeadersFor,
   decryptToken,
   encryptToken,
   exchangeStravaToken,
@@ -13,12 +13,12 @@ import {
 const PAGE_SIZE = 200;
 
 Deno.serve(async (req: Request) => {
-  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
-  if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeadersFor(req) });
+  if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405, req);
 
   try {
     const user = await requireUser(req);
-    if (!user) return json({ error: "authentication_required" }, 401);
+    if (!user) return json({ error: "authentication_required" }, 401, req);
     const requestBody = await req.json().catch(() => ({}));
     const mode = requestBody?.mode === "backfill" ? "backfill" : "recent";
 
@@ -27,8 +27,8 @@ Deno.serve(async (req: Request) => {
       .select("*")
       .eq("user_id", user.id)
       .maybeSingle();
-    if (lookupError) return json({ error: "connection_lookup_failed" }, 500);
-    if (!connection) return json({ error: "strava_not_connected" }, 409);
+    if (lookupError) return json({ error: "connection_lookup_failed" }, 500, req);
+    if (!connection) return json({ error: "strava_not_connected" }, 409, req);
 
     const { clientId, clientSecret } = getStravaCredentials();
     let accessToken = await decryptToken(
@@ -48,7 +48,7 @@ Deno.serve(async (req: Request) => {
         refresh_token: refreshToken,
       }), "https://www.strava.com/oauth/token");
       if (!refreshed.access_token || !refreshed.refresh_token || !refreshed.expires_at) {
-        return json({ error: "token_refresh_incomplete" }, 502);
+        return json({ error: "token_refresh_incomplete" }, 502, req);
       }
       accessToken = String(refreshed.access_token);
       refreshToken = String(refreshed.refresh_token);
@@ -62,7 +62,7 @@ Deno.serve(async (req: Request) => {
         expires_at: Number(refreshed.expires_at),
         updated_at: new Date().toISOString(),
       }).eq("user_id", user.id);
-      if (updateTokenError) return json({ error: "token_rotation_storage_failed" }, 500);
+      if (updateTokenError) return json({ error: "token_rotation_storage_failed" }, 500, req);
     }
 
     const headers = { "Authorization": "Bearer " + accessToken };
@@ -120,7 +120,7 @@ Deno.serve(async (req: Request) => {
         .upsert(rows, { onConflict: "user_id,provider_activity_id" });
       if (upsertError) {
         console.error("Strava activity upsert failed", upsertError.message);
-        return json({ error: "activity_import_failed" }, 500);
+        return json({ error: "activity_import_failed" }, 500, req);
       }
     }
 
@@ -132,7 +132,7 @@ Deno.serve(async (req: Request) => {
         historyBefore = null;
       } else {
         const oldest = Math.min(...historyPage.map((item) => Math.floor(new Date(item.start_date).getTime() / 1000)).filter(Number.isFinite));
-        if (!Number.isFinite(oldest)) return json({ error: "history_cursor_unavailable" }, 502);
+        if (!Number.isFinite(oldest)) return json({ error: "history_cursor_unavailable" }, 502, req);
         historyBefore = oldest - 1;
       }
     }
@@ -147,13 +147,13 @@ Deno.serve(async (req: Request) => {
     }
     const { error: cursorError } = await admin.from("strava_connections").update(connectionUpdate)
       .eq("user_id", user.id);
-    if (cursorError) return json({ error: "sync_cursor_update_failed" }, 500);
+    if (cursorError) return json({ error: "sync_cursor_update_failed" }, 500, req);
 
     const { count: totalActivities, error: countError } = await admin.from("strava_activities")
       .select("provider_activity_id", { count: "exact", head: true })
       .eq("user_id", user.id)
       .eq("provider", "strava");
-    if (countError) return json({ error: "activity_count_failed" }, 500);
+    if (countError) return json({ error: "activity_count_failed" }, 500, req);
 
     return json({
       mode,
@@ -163,11 +163,11 @@ Deno.serve(async (req: Request) => {
       history_complete: historyComplete,
       more_history_available: !historyComplete,
       last_synced_at: now.toISOString(),
-    });
+    }, 200, req);
   } catch (error) {
     const message = error instanceof Error ? error.message : "unknown";
     console.error("Strava sync failed", message);
-    if (message === "strava_authorization_revoked") return json({ error: "strava_authorization_revoked" }, 401);
-    return json({ error: "strava_sync_failed" }, 502);
+    if (message === "strava_authorization_revoked") return json({ error: "strava_authorization_revoked" }, 401, req);
+    return json({ error: "strava_sync_failed" }, 502, req);
   }
 });
