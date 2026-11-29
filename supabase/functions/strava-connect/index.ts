@@ -19,7 +19,7 @@ Deno.serve(async (req: Request) => {
     const user = await requireUser(req);
     if (!user) return json({ error: "authentication_required" }, 401, req);
 
-    const body = await req.json(, req).catch(() => ({}));
+    const body = await req.json().catch(() => ({}));
     const action = body?.action;
     const admin = getAdminClient();
 
@@ -49,7 +49,7 @@ Deno.serve(async (req: Request) => {
       authorize.searchParams.set("scope", "read,activity:read_all");
       authorize.searchParams.set("state", state);
 
-      return json({ authorization_url: authorize.toString(), expires_in: 600 }, req);
+      return json({ authorization_url: authorize.toString(), expires_in: 600 }, 200, req);
     }
 
     if (action === "status") {
@@ -65,7 +65,7 @@ Deno.serve(async (req: Request) => {
         connected_at: data?.connected_at ?? null,
         last_synced_at: data?.last_synced_at ?? null,
         history_complete: data?.history_complete ?? false,
-      }, req);
+      }, 200, req);
     }
 
     if (action === "disconnect") {
@@ -75,7 +75,7 @@ Deno.serve(async (req: Request) => {
         .eq("user_id", user.id)
         .maybeSingle();
       if (error) return json({ error: "connection_lookup_failed" }, 500, req);
-      if (!connection) return json({ disconnected: true, activities_retained: true }, req);
+      if (!connection) return json({ disconnected: true, activities_retained: true }, 200, req);
 
       const refreshToken = await decryptToken(
         connection.refresh_token_ciphertext,
@@ -102,7 +102,7 @@ Deno.serve(async (req: Request) => {
       const { error: deleteError } = await admin.from("strava_connections")
         .delete().eq("user_id", user.id);
       if (deleteError) return json({ error: "connection_delete_failed" }, 500, req);
-      return json({ disconnected: true, activities_retained: true }, req);
+      return json({ disconnected: true, activities_retained: true }, 200, req);
     }
 
     return json({ error: "unsupported_action" }, 400, req);
