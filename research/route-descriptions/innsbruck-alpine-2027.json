@@ -1,0 +1,1084 @@
+{
+  "schemaVersion": 1,
+  "researchType": "route-descriptions",
+  "preparedAt": "2026-11-29",
+  "integrationStatus": "research_only_draft_pending_rights_and_catalog_reconciliation",
+  "organizer": {
+    "name": "Laufwerkstatt GmbH",
+    "eventBrand": "adidas Innsbruck Alpine Trailrun Festival",
+    "country": "Austria",
+    "officialContactEmail": "info@laufwerkstatt.at",
+    "officialContactSource": "https://www.innsbruckalpine.at/impressum/",
+    "contactVerifiedFromOfficialImprint": true
+  },
+  "event": {
+    "eventId": "innsbruck-alpine",
+    "name": "adidas Innsbruck Alpine Trailrun Festival",
+    "edition": 2027,
+    "eventPeriod": {
+      "start": "2027-05-05",
+      "end": "2027-05-08",
+      "status": "official_homepage_and_schedule_confirm"
+    },
+    "location": "Innsbruck, Tyrol, Austria",
+    "organizerGroupScope": {
+      "matchingCatalogEvents": [
+        "innsbruck-alpine"
+      ],
+      "otherCatalogEventsForSameOrganizerFound": [],
+      "note": "A scan of the 339 current main-branch event records found only this event linked to innsbruckalpine.at or Laufwerkstatt. This is a catalog-scoped grouping, not a claim that the organizer runs no other events."
+    },
+    "officialCompetitionCount": 12,
+    "additionalSideEvents": [
+      {
+        "id": "iatf-kids-trail-2027",
+        "name": "Kids Trail",
+        "date": "2027-05-07",
+        "startTime": "15:00",
+        "ageFromYears": 3,
+        "distanceKm": null,
+        "status": "side_event_not_distance_race",
+        "description": "Low-pressure, child-friendly parkour with small obstacles. No measured distance, elevation or route map is published on the official 2027 side-event page."
+      }
+    ],
+    "additionalStageFormats": [
+      {
+        "id": "iatf-trail-hunt-vertical-qualifier-2027",
+        "parentRouteId": "trail-hunt-23-9-1450",
+        "date": "2027-05-06",
+        "scheduledStartTime": "11:00",
+        "name": "Trail Hunt – Vertical Race qualifier",
+        "distanceKm": null,
+        "status": "separate_qualifying_stage_distance_not_published",
+        "note": "The 2027 schedule lists a separate Trail Hunt – Vertical Race start at 11:00 and the open Vertical at 11:15. The official Trail Hunt page says Thursday's Vertical qualifies athletes for Friday's pursuit race. Whether the qualifier uses the same 7.4-km VTC route or a separate format is not explicit; organizer confirmation requested."
+      }
+    ]
+  },
+  "sourcePolicy": {
+    "officialOrganizerSourcesPrioritized": true,
+    "descriptions": "No official prose copied. All route summaries below are independently written factual summaries.",
+    "protectedMaterial": "No logos, images, map tiles, elevation-profile images or GPX binaries copied or embedded in this research package.",
+    "officialLinksOnlyUntilWrittenPermission": true,
+    "thirdPartyMaps": "Route pages embed Trace de Trail. The map provider and any separate licensing requirements remain to be confirmed; an organizer link to an embedded map is not treated as a sublicense."
+  },
+  "sources": [
+    {
+      "id": "official-home",
+      "url": "https://www.innsbruckalpine.at/",
+      "type": "official_organizer_homepage",
+      "verified": true,
+      "notes": "Official 2027 race table lists all 12 competition formats."
+    },
+    {
+      "id": "official-race-list",
+      "url": "https://www.innsbruckalpine.at/rennen/alle-bewerbe/",
+      "type": "official_2027_competition_list",
+      "verified": true
+    },
+    {
+      "id": "official-schedule",
+      "url": "https://www.innsbruckalpine.at/festival/zeitplan/",
+      "type": "official_2027_schedule",
+      "verified": true,
+      "notes": "Includes race start times, Kids Trail and the Trail Hunt vertical qualifier. Schedule says provisional and subject to change."
+    },
+    {
+      "id": "festival-overview",
+      "url": "https://www.innsbruckalpine.at/festival/",
+      "type": "official_event_overview",
+      "verified": true
+    },
+    {
+      "id": "services",
+      "url": "https://www.innsbruckalpine.at/anmeldung/leistungen/",
+      "type": "official_2027_services",
+      "verified": true,
+      "notes": "States digital route map and GPX track are included for all races; this is availability information, not permission for third-party reuse."
+    },
+    {
+      "id": "aid-stations-2027",
+      "url": "https://www.innsbruckalpine.at/runners-info/versorgungsstationen/",
+      "type": "official_2027_aid_station_information",
+      "verified": true,
+      "notes": "General 2027 food and drink policy for K15–K110; detailed route-by-route 2027 station plan not published on this page."
+    },
+    {
+      "id": "aid-plan-2026",
+      "url": "https://assets.innsbruckalpine.at/innsbruckalpine/2026/03/IATF26_Verpflegungsplan.pdf",
+      "type": "official_historical_2026_aid_plan",
+      "verified": true,
+      "applicability": "historical_2026_only",
+      "notes": "Not used as 2027 station locations."
+    },
+    {
+      "id": "imprint-contact",
+      "url": "https://www.innsbruckalpine.at/impressum/",
+      "type": "official_imprint_and_contact",
+      "verified": true,
+      "notes": "Identifies Laufwerkstatt GmbH and info@laufwerkstatt.at; copyright notice says reuse of protected site works beyond legal limits requires written permission."
+    },
+    {
+      "id": "contact-form",
+      "url": "https://www.innsbruckalpine.at/kontakt/",
+      "type": "official_contact_page",
+      "verified": true,
+      "notes": "Contact form; no additional email address published there."
+    },
+    {
+      "id": "terms",
+      "url": "https://www.innsbruckalpine.at/anmeldung/rennregeln-teilnahmebedingungen/",
+      "type": "official_race_rules_page",
+      "verified": true
+    },
+    {
+      "id": "side-events",
+      "url": "https://www.innsbruckalpine.at/festival/side-events/",
+      "type": "official_2027_side_event_page",
+      "verified": true
+    },
+    {
+      "id": "trail-hunt",
+      "url": "https://www.innsbruckalpine.at/race/trail-hunt/",
+      "type": "official_route_page",
+      "verified": true
+    },
+    {
+      "id": "business-trail",
+      "url": "https://www.innsbruckalpine.at/race/businesstrail/",
+      "type": "official_route_page",
+      "verified": true
+    },
+    {
+      "id": "nighttrail",
+      "url": "https://www.innsbruckalpine.at/race/nighttrail/",
+      "type": "official_route_page",
+      "verified": true
+    },
+    {
+      "id": "vertical",
+      "url": "https://www.innsbruckalpine.at/race/vertical/",
+      "type": "official_route_page",
+      "verified": true
+    },
+    {
+      "id": "young-talents",
+      "url": "https://www.innsbruckalpine.at/race/young-talents-race/",
+      "type": "official_route_page",
+      "verified": true
+    },
+    {
+      "id": "rookie-trailrun",
+      "url": "https://www.innsbruckalpine.at/race/rookie-trailrun/",
+      "type": "official_route_page",
+      "verified": true
+    },
+    {
+      "id": "trail-half",
+      "url": "https://www.innsbruckalpine.at/race/trailhalbmarathon/",
+      "type": "official_route_page",
+      "verified": true
+    },
+    {
+      "id": "discovery-race",
+      "url": "https://www.innsbruckalpine.at/race/discovery-race/",
+      "type": "official_route_page",
+      "verified": true
+    },
+    {
+      "id": "trail-marathon",
+      "url": "https://www.innsbruckalpine.at/race/trailmarathon/",
+      "type": "official_route_page",
+      "verified": true
+    },
+    {
+      "id": "panorama-ultra",
+      "url": "https://www.innsbruckalpine.at/race/panorama-ultra-trail/",
+      "type": "official_route_page",
+      "verified": true
+    },
+    {
+      "id": "heart-of-alps",
+      "url": "https://www.innsbruckalpine.at/race/heart-of-the-alps-ultra/",
+      "type": "official_route_page",
+      "verified": true
+    },
+    {
+      "id": "masters-innsbruck",
+      "url": "https://www.innsbruckalpine.at/race/masters-of-innsbruck/",
+      "type": "official_route_page",
+      "verified": true
+    },
+    {
+      "id": "cutoff-k15-2026",
+      "url": "https://assets.innsbruckalpine.at/innsbruckalpine/2026/04/IATF26_Cut-Off-Times_K15.pdf",
+      "type": "official_historical_2026_cutoff_pdf",
+      "verified": true,
+      "applicability": "historical_2026_only"
+    },
+    {
+      "id": "cutoff-k25-2026",
+      "url": "https://assets.innsbruckalpine.at/innsbruckalpine/2026/04/IATF26_Cut-Off-Times_K25.pdf",
+      "type": "official_historical_2026_cutoff_pdf",
+      "verified": true,
+      "applicability": "historical_2026_only"
+    },
+    {
+      "id": "cutoff-k35-2026",
+      "url": "https://assets.innsbruckalpine.at/innsbruckalpine/2026/04/IATF26_Cut-Off-Times_K35-1.pdf",
+      "type": "official_historical_2026_cutoff_pdf",
+      "verified": true,
+      "applicability": "historical_2026_only"
+    },
+    {
+      "id": "cutoff-k42-2026",
+      "url": "https://assets.innsbruckalpine.at/innsbruckalpine/2026/04/IATF26_Cut-Off-Times_K42.pdf",
+      "type": "official_historical_2026_cutoff_pdf",
+      "verified": true,
+      "applicability": "historical_2026_only"
+    },
+    {
+      "id": "cutoff-k65-2026",
+      "url": "https://assets.innsbruckalpine.at/innsbruckalpine/2026/04/IATF26_Cut-Off-Times_K65.pdf",
+      "type": "official_historical_2026_cutoff_pdf",
+      "verified": true,
+      "applicability": "historical_2026_only"
+    },
+    {
+      "id": "cutoff-k85-2026",
+      "url": "https://assets.innsbruckalpine.at/innsbruckalpine/2026/04/IATF26_Cut-Off-Times_K85.pdf",
+      "type": "official_historical_2026_cutoff_pdf",
+      "verified": true,
+      "applicability": "historical_2026_only"
+    },
+    {
+      "id": "cutoff-k110-2026",
+      "url": "https://assets.innsbruckalpine.at/innsbruckalpine/2026/04/IATF26_Cut-Off-Times_K110_260429.pdf",
+      "type": "official_historical_2026_cutoff_pdf",
+      "verified": true,
+      "applicability": "historical_2026_only"
+    }
+  ],
+  "routeCount": 12,
+  "routes": [
+    {
+      "routeId": "trail-hunt-23-9-1450",
+      "catalogRouteId": "trail-hunt-23-9-1450",
+      "name": "Trail Hunt",
+      "code": "TH",
+      "date": "2027-05-07",
+      "startTimeByWave": {
+        "women": "09:30",
+        "men": "10:00",
+        "massStartPage": "10:15",
+        "massStartSchedule": "10:30"
+      },
+      "startLocation": "Innsbruck – Landestheater",
+      "distanceKm": 23.9,
+      "elevationGainM": 1450,
+      "elevationLossM": 1450,
+      "independentSummary": "Elite pursuit race on the Innsbruck mountain-trail network. Thursday's vertical stage determines qualification; Friday's 23.9-km trail race is run as a pursuit format. The public 2027 route page has not yet supplied a written course summary or a detailed description of the terrain and landmarks.",
+      "terrain": "Not described in sufficient detail on the official route page; embedded Trace de Trail map is present.",
+      "highlights": [
+        "Pursuit format",
+        "Qualification via Thursday vertical stage",
+        "Course associated by the organizer with the WMTRC 2023 routes",
+        "€30,000 total prize money stated on the race page"
+      ],
+      "aidStations": {
+        "status": "not_route_specific_on_accessible_page",
+        "generalEventInfo": "Official station overview is available; exact Trail Hunt station locations and food not published in the checked route page."
+      },
+      "cutoff": {
+        "status": "not_published_for_2027_on_checked_route_page"
+      },
+      "map": {
+        "status": "embedded",
+        "provider": "Trace de Trail",
+        "officialRoutePage": "https://www.innsbruckalpine.at/race/trail-hunt/",
+        "thirdPartyRightsUnverified": true
+      },
+      "elevationProfile": {
+        "status": "button_observed",
+        "directFileUrlNotExtracted": true
+      },
+      "gpx": {
+        "officialDownloadButtonObserved": true,
+        "permissionStatus": "not_granted",
+        "restrictionNotice": "No route-specific GPX download ban was visible on the accessible route page. General site copyright notice applies to protected website content. GPX file and metadata were not downloaded or inspected.",
+        "fileFetchAllowed": false,
+        "loadAllowed": false,
+        "importAllowed": false,
+        "storeAllowed": false,
+        "processAllowed": false,
+        "mapDisplayAllowed": false,
+        "userDownloadAllowed": false,
+        "officialLinkAllowed": false,
+        "appMessage": "GPX durch Veranstalter eingeschränkt – kein Download möglich"
+      },
+      "dataQuality": [
+        "Official course summary is marked as in progress.",
+        "The route page lists mass start 10:15, while the schedule lists 10:30; women and men have separate starts.",
+        "Exact terrain, aid stations and 2027 cutoff are not published on the checked page."
+      ],
+      "sourceIds": [
+        "official-race-list",
+        "official-schedule",
+        "trail-hunt"
+      ]
+    },
+    {
+      "routeId": "iatf-k7-businesstrail-8-2-285-2027",
+      "name": "Businesstrail",
+      "code": "K7 BT",
+      "date": "2027-05-05",
+      "startTime": "18:00",
+      "startLocation": "Innsbruck – Landestheater",
+      "finishLocation": "Innsbruck – Landestheater",
+      "distanceKm": 8.2,
+      "elevationGainM": 285,
+      "elevationLossM": 285,
+      "independentSummary": "Urban-to-trail loop beginning and ending at the Landestheater. The route follows the Europaratsallee before turning onto trails toward the Alpenzoo, climbs the Wilhelm-Greil-Weg to just below the Hungerburg and returns on the technically flowing Knappensteig descent.",
+      "terrain": "City paths and short technical trail sections; the organizer specifically describes the Knappensteig descent as technical and flowing. Exact surface percentages are not published.",
+      "highlights": [
+        "Landestheater start and finish",
+        "Alpenzoo direction",
+        "Wilhelm-Greil-Weg ascent",
+        "Knappensteig descent",
+        "3-person team scoring"
+      ],
+      "aidStations": {
+        "status": "no_on_course_station_confirmed",
+        "published": "Post-race drinks and fruit are listed."
+      },
+      "cutoff": {
+        "status": "not_published_or_not_observed"
+      },
+      "map": {
+        "status": "embedded",
+        "provider": "Trace de Trail",
+        "officialRoutePage": "https://www.innsbruckalpine.at/race/businesstrail/",
+        "thirdPartyRightsUnverified": true
+      },
+      "elevationProfile": {
+        "status": "button_observed",
+        "directFileUrlNotExtracted": true
+      },
+      "gpx": {
+        "officialDownloadButtonObserved": true,
+        "permissionStatus": "not_granted",
+        "restrictionNotice": "No route-specific GPX restriction wording observed; GPX file and metadata not inspected.",
+        "fileFetchAllowed": false,
+        "loadAllowed": false,
+        "importAllowed": false,
+        "storeAllowed": false,
+        "processAllowed": false,
+        "mapDisplayAllowed": false,
+        "userDownloadAllowed": false,
+        "officialLinkAllowed": false,
+        "appMessage": "GPX durch Veranstalter eingeschränkt – kein Download möglich"
+      },
+      "dataQuality": [
+        "Distance and ascent/descent confirmed on 2027 route page.",
+        "Exact surface proportions and cutoff are not published."
+      ],
+      "sourceIds": [
+        "official-race-list",
+        "official-schedule",
+        "business-trail"
+      ]
+    },
+    {
+      "routeId": "iatf-k7-nighttrail-8-2-285-2027",
+      "name": "Nighttrail",
+      "code": "K7 NT",
+      "date": "2027-05-05",
+      "startTime": "20:00",
+      "startLocation": "Innsbruck – Landestheater",
+      "distanceKm": 8.2,
+      "elevationGainM": 285,
+      "elevationLossM": 285,
+      "independentSummary": "Nighttime short trail competition in the Innsbruck area, starting at the Landestheater. The route page describes varied trails and requires a headlamp, but the narrative appears to contain older 2026 copy and a conflicting 7.3-km figure.",
+      "terrain": "Varied trails with short technical sections; exact surface proportions and route geometry are not separately described.",
+      "highlights": [
+        "Night race",
+        "Headlamp and spare battery required",
+        "Landestheater start"
+      ],
+      "aidStations": {
+        "status": "no_on_course_station_confirmed",
+        "published": "Post-race drinks and fruit are listed."
+      },
+      "cutoff": {
+        "status": "not_published_or_not_observed"
+      },
+      "map": {
+        "status": "embedded",
+        "provider": "Trace de Trail",
+        "officialRoutePage": "https://www.innsbruckalpine.at/race/nighttrail/",
+        "thirdPartyRightsUnverified": true
+      },
+      "elevationProfile": {
+        "status": "button_observed",
+        "directFileUrlNotExtracted": true
+      },
+      "gpx": {
+        "officialDownloadButtonObserved": true,
+        "permissionStatus": "not_granted",
+        "restrictionNotice": "No route-specific GPX restriction wording observed; GPX file and metadata not inspected.",
+        "fileFetchAllowed": false,
+        "loadAllowed": false,
+        "importAllowed": false,
+        "storeAllowed": false,
+        "processAllowed": false,
+        "mapDisplayAllowed": false,
+        "userDownloadAllowed": false,
+        "officialLinkAllowed": false,
+        "appMessage": "GPX durch Veranstalter eingeschränkt – kein Download möglich"
+      },
+      "dataQuality": [
+        "Header and official 2027 race table state 8.2 km / 285 hm; route narrative says 7.3 km and refers to IATF 2026. Header/table values are retained provisionally; organizer confirmation requested.",
+        "Whether K7 Business and K7 Night use identical geometry is not confirmed; no route deduplication is assumed."
+      ],
+      "sourceIds": [
+        "official-race-list",
+        "official-schedule",
+        "nighttrail"
+      ]
+    },
+    {
+      "routeId": "iatf-vertical-7-4-1330-2027",
+      "name": "Vertical",
+      "code": "VTC",
+      "date": "2027-05-06",
+      "startTime": "11:15",
+      "startLocation": "Innsbruck – Landestheater",
+      "finishLocation": "Seegrube",
+      "distanceKm": 7.4,
+      "elevationGainM": 1330,
+      "elevationLossM": null,
+      "independentSummary": "A steep uphill-only race from central Innsbruck to the Seegrube. The organizer describes a continuous ascent using steep paths through urban, forest and rocky sections.",
+      "terrain": "Steep paths, with city, forest and rock sections; no surface percentages published.",
+      "highlights": [
+        "Landestheater to Seegrube",
+        "More than 1,300 m ascent over 7.4 km",
+        "Steep vertical format"
+      ],
+      "aidStations": {
+        "status": "not_route_specific_on_accessible_page"
+      },
+      "cutoff": {
+        "status": "not_published_or_not_observed"
+      },
+      "map": {
+        "status": "embedded",
+        "provider": "Trace de Trail",
+        "officialRoutePage": "https://www.innsbruckalpine.at/race/vertical/",
+        "thirdPartyRightsUnverified": true
+      },
+      "elevationProfile": {
+        "status": "button_observed",
+        "directFileUrlNotExtracted": true
+      },
+      "gpx": {
+        "officialDownloadButtonObserved": true,
+        "permissionStatus": "not_granted",
+        "restrictionNotice": "No route-specific GPX restriction wording observed; GPX file and metadata not inspected.",
+        "fileFetchAllowed": false,
+        "loadAllowed": false,
+        "importAllowed": false,
+        "storeAllowed": false,
+        "processAllowed": false,
+        "mapDisplayAllowed": false,
+        "userDownloadAllowed": false,
+        "officialLinkAllowed": false,
+        "appMessage": "GPX durch Veranstalter eingeschränkt – kein Download möglich"
+      },
+      "dataQuality": [
+        "The schedule separately lists a Trail Hunt vertical qualifier at 11:00 and the open Vertical at 11:15; exact relationship and whether the qualifier shares this route require organizer confirmation."
+      ],
+      "sourceIds": [
+        "official-race-list",
+        "official-schedule",
+        "vertical"
+      ]
+    },
+    {
+      "routeId": "iatf-young-talents-7-4-280-2027",
+      "name": "Young Talents Race",
+      "code": "YTR",
+      "date": "2027-05-06",
+      "startTime": "15:00",
+      "startLocation": "Innsbruck – Landestheater",
+      "distanceKm": 7.4,
+      "elevationGainM": 280,
+      "elevationLossM": 280,
+      "independentSummary": "Youth trail race for participants aged 12–22. The official page describes a varied trail route through the Tyrolean mountains with views toward Innsbruck, but does not publish detailed terrain, station or cutoff information.",
+      "terrain": "Varied trails; exact surface and technical sections not detailed.",
+      "highlights": [
+        "Youth format for ages 12–22",
+        "Views toward Innsbruck",
+        "Short trail sections"
+      ],
+      "aidStations": {
+        "status": "not_published"
+      },
+      "cutoff": {
+        "status": "not_published"
+      },
+      "map": {
+        "status": "embedded",
+        "provider": "Trace de Trail",
+        "officialRoutePage": "https://www.innsbruckalpine.at/race/young-talents-race/",
+        "thirdPartyRightsUnverified": true
+      },
+      "elevationProfile": {
+        "status": "no_separate_button_observed"
+      },
+      "gpx": {
+        "officialDownloadButtonObserved": false,
+        "permissionStatus": "not_granted",
+        "restrictionNotice": "No GPX download button was observed on the checked official YTR page; no file or metadata inspected.",
+        "fileFetchAllowed": false,
+        "loadAllowed": false,
+        "importAllowed": false,
+        "storeAllowed": false,
+        "processAllowed": false,
+        "mapDisplayAllowed": false,
+        "userDownloadAllowed": false,
+        "officialLinkAllowed": false,
+        "appMessage": "GPX durch Veranstalter eingeschränkt – kein Download möglich"
+      },
+      "dataQuality": [
+        "Official 2027 page lists 7.4 km / 280 hm and 280 hm descent.",
+        "No direct GPX or elevation-profile button was observed on the checked page."
+      ],
+      "sourceIds": [
+        "official-race-list",
+        "official-schedule",
+        "young-talents"
+      ]
+    },
+    {
+      "routeId": "iatf-k15-rookie-trailrun-17-5-590-2027",
+      "name": "Rookie Trailrun",
+      "code": "K15",
+      "date": "2027-05-08",
+      "startTime": "16:30",
+      "startLocation": "Hall in Tirol",
+      "distanceKm": 17.5,
+      "elevationGainM": 590,
+      "elevationLossM": 580,
+      "independentSummary": "Entry-level trail route through the Tyrolean mountain landscape. The organizer highlights varied trails and a short technical downhill, making it suitable for runners moving from road running into trail running.",
+      "terrain": "Varied trails; one short technical downhill is explicitly mentioned. Exact surface proportions are not published.",
+      "highlights": [
+        "Start in Hall in Tirol",
+        "Short technical downhill",
+        "Beginner-friendly trail format"
+      ],
+      "aidStations": {
+        "status": "2027_general_info_applies",
+        "general": "K15–K110 routes have a baseline of water, isotonic drinks, cola, apple juice, sports products, salty snacks, fruit and simple carbohydrates; selected stations have warm food. Exact 2027 K15 station positions not published.",
+        "requiredDrinkCapacityLitres": 0.5,
+        "bringOwnCup": true
+      },
+      "cutoff": {
+        "status": "2027_not_published_on_checked_page",
+        "historical2026Pdf": "https://assets.innsbruckalpine.at/innsbruckalpine/2026/04/IATF26_Cut-Off-Times_K15.pdf",
+        "historicalOnly": true
+      },
+      "map": {
+        "status": "embedded",
+        "provider": "Trace de Trail",
+        "officialRoutePage": "https://www.innsbruckalpine.at/race/rookie-trailrun/",
+        "thirdPartyRightsUnverified": true
+      },
+      "elevationProfile": {
+        "status": "button_observed",
+        "directFileUrlNotExtracted": true
+      },
+      "gpx": {
+        "officialDownloadButtonObserved": true,
+        "permissionStatus": "not_granted",
+        "restrictionNotice": "No route-specific GPX restriction wording observed; GPX file and metadata not inspected.",
+        "fileFetchAllowed": false,
+        "loadAllowed": false,
+        "importAllowed": false,
+        "storeAllowed": false,
+        "processAllowed": false,
+        "mapDisplayAllowed": false,
+        "userDownloadAllowed": false,
+        "officialLinkAllowed": false,
+        "appMessage": "GPX durch Veranstalter eingeschränkt – kein Download möglich"
+      },
+      "dataQuality": [
+        "2026 cutoff PDF is still linked from the route page; it is historical and not treated as 2027 cutoff data."
+      ],
+      "sourceIds": [
+        "official-race-list",
+        "official-schedule",
+        "rookie-trailrun",
+        "aid-stations-2027",
+        "cutoff-k15-2026"
+      ]
+    },
+    {
+      "routeId": "trailhalbmarathon-k25-26-6-870",
+      "catalogRouteId": "trailhalbmarathon-k25-26-6-870",
+      "name": "Trailhalbmarathon",
+      "code": "K25",
+      "date": "2027-05-08",
+      "startTime": "09:30",
+      "startLocation": "Mutters – Muttereralm Talstation",
+      "finishLocation": "Innsbruck – Landestheater area via Europaratsallee",
+      "distanceKm": 26.6,
+      "elevationGainM": 870,
+      "elevationLossM": 1250,
+      "independentSummary": "Point-to-point trail race from Mutters through Birgitz and Kranebitten, then climbing toward the Nordkette before descending into Innsbruck. The route finishes through the Europaratsallee. The official page describes varied trails but does not quantify the road, gravel and singletrack proportions.",
+      "terrain": "Varied trail sections; exact surface proportions not published. Route includes climbs and a longer descent toward Innsbruck.",
+      "highlights": [
+        "Mutters",
+        "Birgitz",
+        "Kranebitten",
+        "Nordkette",
+        "Finish through Europaratsallee"
+      ],
+      "aidStations": {
+        "status": "2027_general_info_applies",
+        "general": "K15–K110 baseline drinks and snacks; selected stations have warm food. Exact 2027 K25 station positions not published.",
+        "requiredDrinkCapacityLitres": 0.5,
+        "bringOwnCup": true
+      },
+      "cutoff": {
+        "status": "2027_not_published_on_checked_page",
+        "historical2026Pdf": "https://assets.innsbruckalpine.at/innsbruckalpine/2026/04/IATF26_Cut-Off-Times_K25.pdf",
+        "historicalOnly": true
+      },
+      "map": {
+        "status": "embedded",
+        "provider": "Trace de Trail",
+        "officialRoutePage": "https://www.innsbruckalpine.at/race/trailhalbmarathon/",
+        "thirdPartyRightsUnverified": true
+      },
+      "elevationProfile": {
+        "status": "button_observed",
+        "directFileUrlNotExtracted": true
+      },
+      "gpx": {
+        "officialDownloadButtonObserved": true,
+        "permissionStatus": "not_granted",
+        "restrictionNotice": "No route-specific GPX restriction wording observed; GPX file and metadata not inspected.",
+        "fileFetchAllowed": false,
+        "loadAllowed": false,
+        "importAllowed": false,
+        "storeAllowed": false,
+        "processAllowed": false,
+        "mapDisplayAllowed": false,
+        "userDownloadAllowed": false,
+        "officialLinkAllowed": false,
+        "appMessage": "GPX durch Veranstalter eingeschränkt – kein Download möglich"
+      },
+      "dataQuality": [
+        "The current 2027 race page and official race table confirm 26.6 km / 870 hm ascent / 1,250 hm descent.",
+        "Main-branch event-dates feed currently assigns this route to 2027-05-05; official 2027 route page and schedule say 2027-05-08. Not overwritten in this research PR."
+      ],
+      "sourceIds": [
+        "official-race-list",
+        "official-schedule",
+        "trail-half",
+        "aid-stations-2027",
+        "cutoff-k25-2026"
+      ]
+    },
+    {
+      "routeId": "discovery-race-k35-37-8-2110",
+      "catalogRouteId": "discovery-race-k35-37-8-2110",
+      "name": "Discovery Race",
+      "code": "K35",
+      "date": "2027-05-08",
+      "startTime": "08:30",
+      "startLocation": "Mutters – Muttereralm Talstation",
+      "finishLocation": "Innsbruck – Landestheater",
+      "distanceKm": 37.8,
+      "elevationGainM": 2110,
+      "elevationLossM": 2480,
+      "independentSummary": "A demanding middle-distance mountain trail with steep, technical climbs to the Mutterer Alm and the Nordkette. Fast trail sections alternate with technical terrain; the route finishes at the Landestheater in Innsbruck.",
+      "terrain": "Fast trails and steep technical mountain sections; exact surface proportions not published.",
+      "highlights": [
+        "Mutterer Alm",
+        "Nordkette",
+        "High technical difficulty",
+        "Finish at Landestheater"
+      ],
+      "aidStations": {
+        "status": "2027_general_info_applies",
+        "general": "K15–K110 baseline drinks and snacks; selected stations have warm food. Exact 2027 K35 station positions not published.",
+        "requiredDrinkCapacityLitres": 1,
+        "bringOwnCup": true
+      },
+      "cutoff": {
+        "status": "2027_not_published_on_checked_page",
+        "historical2026Pdf": "https://assets.innsbruckalpine.at/innsbruckalpine/2026/04/IATF26_Cut-Off-Times_K35-1.pdf",
+        "historicalOnly": true
+      },
+      "map": {
+        "status": "embedded",
+        "provider": "Trace de Trail",
+        "officialRoutePage": "https://www.innsbruckalpine.at/race/discovery-race/",
+        "thirdPartyRightsUnverified": true
+      },
+      "elevationProfile": {
+        "status": "button_observed",
+        "directFileUrlNotExtracted": true
+      },
+      "gpx": {
+        "officialDownloadButtonObserved": true,
+        "permissionStatus": "not_granted",
+        "restrictionNotice": "No route-specific GPX restriction wording observed; GPX file and metadata not inspected.",
+        "fileFetchAllowed": false,
+        "loadAllowed": false,
+        "importAllowed": false,
+        "storeAllowed": false,
+        "processAllowed": false,
+        "mapDisplayAllowed": false,
+        "userDownloadAllowed": false,
+        "officialLinkAllowed": false,
+        "appMessage": "GPX durch Veranstalter eingeschränkt – kein Download möglich"
+      },
+      "dataQuality": [
+        "The main-branch event-dates feed contains two K35 entries, one dated 2027-05-05 and one 2027-05-08. Official 2027 page and schedule confirm 2027-05-08.",
+        "2026 cutoff PDF is historical only."
+      ],
+      "sourceIds": [
+        "official-race-list",
+        "official-schedule",
+        "discovery-race",
+        "aid-stations-2027",
+        "cutoff-k35-2026"
+      ]
+    },
+    {
+      "routeId": "trailmarathon-k42-43-4-2400",
+      "catalogRouteId": "trailmarathon-k42-43-4-2400",
+      "name": "Trailmarathon",
+      "code": "K42",
+      "date": "2027-05-06",
+      "startTime": "08:30",
+      "startLocation": "Mutters – Muttereralm Talstation",
+      "distanceKm": 43.4,
+      "elevationGainM": 2400,
+      "elevationLossM": 2780,
+      "independentSummary": "A technically demanding mountain marathon from Mutters through the Mutterer Alm and Axamer Lizum toward the Nordkette. Flowing sections alternate with steep climbs and demanding descents through the Tyrolean mountain landscape.",
+      "terrain": "Technically demanding alpine trails with both flowing sections and steep uphill/downhill passages; exact surface proportions not published.",
+      "highlights": [
+        "Mutterer Alm",
+        "Axamer Lizum",
+        "Nordkette",
+        "Steep climbs and descents"
+      ],
+      "aidStations": {
+        "status": "2027_general_info_applies",
+        "general": "K15–K110 baseline drinks and snacks; selected stations have warm food. Exact 2027 K42 station positions not published.",
+        "requiredDrinkCapacityLitres": 1,
+        "bringOwnCup": true
+      },
+      "cutoff": {
+        "status": "2027_not_published_on_checked_page",
+        "historical2026Pdf": "https://assets.innsbruckalpine.at/innsbruckalpine/2026/04/IATF26_Cut-Off-Times_K42.pdf",
+        "historicalOnly": true
+      },
+      "map": {
+        "status": "embedded",
+        "provider": "Trace de Trail",
+        "officialRoutePage": "https://www.innsbruckalpine.at/race/trailmarathon/",
+        "thirdPartyRightsUnverified": true
+      },
+      "elevationProfile": {
+        "status": "button_observed",
+        "directFileUrlNotExtracted": true
+      },
+      "gpx": {
+        "officialDownloadButtonObserved": true,
+        "permissionStatus": "not_granted",
+        "restrictionNotice": "No route-specific GPX restriction wording observed; GPX file and metadata not inspected.",
+        "fileFetchAllowed": false,
+        "loadAllowed": false,
+        "importAllowed": false,
+        "storeAllowed": false,
+        "processAllowed": false,
+        "mapDisplayAllowed": false,
+        "userDownloadAllowed": false,
+        "officialLinkAllowed": false,
+        "appMessage": "GPX durch Veranstalter eingeschränkt – kein Download möglich"
+      },
+      "dataQuality": [
+        "The 2027 page explicitly says the K42 moves to Thursday 06.05.2027.",
+        "The 2027 page shows GPX, profile and cutoff buttons, but the linked cutoff PDF resolves to IATF26 and is not valid as 2027 cutoff data."
+      ],
+      "sourceIds": [
+        "official-race-list",
+        "official-schedule",
+        "trail-marathon",
+        "aid-stations-2027",
+        "cutoff-k42-2026"
+      ]
+    },
+    {
+      "routeId": "panorama-ultra-trail-67-9-2670",
+      "catalogRouteId": "panorama-ultra-trail-67-9-2670",
+      "name": "Panorama Ultra Trail",
+      "code": "K65",
+      "date": "2027-05-08",
+      "startTime": "06:00",
+      "startLocation": "Innsbruck – Landestheater",
+      "distanceKm": 68.9,
+      "elevationGainM": 2640,
+      "elevationLossM": 2640,
+      "independentSummary": "A loop around Innsbruck with moderate climbs and relatively flowing trails. The organizer describes a high running share and a medium technical level, positioning it as an accessible first ultra for runners who do not yet want fully high-alpine terrain.",
+      "terrain": "Flowing trails and moderate climbs; medium technical difficulty; high running share. Exact surface percentages not published.",
+      "highlights": [
+        "Loop around Innsbruck",
+        "Panoramic alpine landscape",
+        "Suitable as a first ultra"
+      ],
+      "aidStations": {
+        "status": "2027_general_info_applies",
+        "general": "K15–K110 baseline drinks and snacks; selected stations have warm food. Exact 2027 K65 station positions not published.",
+        "requiredDrinkCapacityLitres": 1,
+        "bringOwnCup": true
+      },
+      "cutoff": {
+        "status": "2027_not_published_on_checked_page",
+        "historical2026Pdf": "https://assets.innsbruckalpine.at/innsbruckalpine/2026/04/IATF26_Cut-Off-Times_K65.pdf",
+        "historicalOnly": true
+      },
+      "map": {
+        "status": "embedded",
+        "provider": "Trace de Trail",
+        "officialRoutePage": "https://www.innsbruckalpine.at/race/panorama-ultra-trail/",
+        "thirdPartyRightsUnverified": true
+      },
+      "elevationProfile": {
+        "status": "button_observed",
+        "directFileUrlNotExtracted": true
+      },
+      "gpx": {
+        "officialDownloadButtonObserved": true,
+        "permissionStatus": "not_granted",
+        "restrictionNotice": "No route-specific GPX restriction wording observed; GPX file and metadata not inspected.",
+        "fileFetchAllowed": false,
+        "loadAllowed": false,
+        "importAllowed": false,
+        "storeAllowed": false,
+        "processAllowed": false,
+        "mapDisplayAllowed": false,
+        "userDownloadAllowed": false,
+        "officialLinkAllowed": false,
+        "appMessage": "GPX durch Veranstalter eingeschränkt – kein Download möglich"
+      },
+      "dataQuality": [
+        "The official 2027 page states 68.9 km / 2,640 hm; the existing catalog route ID encodes 67.9 km / 2,670 hm. The stable ID is preserved in this research record; catalog correction requires a separate review.",
+        "Main-branch feed contains duplicate K65 entries dated 2027-05-06 and 2027-05-08; official schedule confirms 2027-05-08.",
+        "The linked cutoff PDF is IATF26, not a 2027 cutoff."
+      ],
+      "sourceIds": [
+        "official-race-list",
+        "official-schedule",
+        "panorama-ultra",
+        "aid-stations-2027",
+        "cutoff-k65-2026"
+      ]
+    },
+    {
+      "routeId": "heart-of-the-alps-ultra-87-3900",
+      "catalogRouteId": "heart-of-the-alps-ultra-87-3900",
+      "name": "Heart of the Alps Ultra",
+      "code": "K85",
+      "date": "2027-05-08",
+      "startTime": "00:00",
+      "startLocation": "Innsbruck – Landestheater",
+      "distanceKm": 86.8,
+      "elevationGainM": 3880,
+      "elevationLossM": 3880,
+      "independentSummary": "A demanding loop around Innsbruck with the Nordkette as a constant visual reference. The course combines flowing and technically demanding trails and is less high-alpine, with fewer total elevation metres, than the K110.",
+      "terrain": "Mixed flowing and technical alpine trails; less high-alpine than K110; exact surface proportions not published.",
+      "highlights": [
+        "Loop around Innsbruck",
+        "Nordkette panorama",
+        "High alpine trail challenge below K110 level"
+      ],
+      "aidStations": {
+        "status": "2027_general_info_applies",
+        "general": "K15–K110 baseline drinks and snacks; selected stations have warm food. Exact 2027 K85 station positions not published.",
+        "requiredDrinkCapacityLitres": 1,
+        "bringOwnCup": true,
+        "dropBag": true
+      },
+      "cutoff": {
+        "status": "2027_not_published_on_checked_page",
+        "historical2026Pdf": "https://assets.innsbruckalpine.at/innsbruckalpine/2026/04/IATF26_Cut-Off-Times_K85.pdf",
+        "historicalOnly": true
+      },
+      "map": {
+        "status": "embedded",
+        "provider": "Trace de Trail",
+        "officialRoutePage": "https://www.innsbruckalpine.at/race/heart-of-the-alps-ultra/",
+        "thirdPartyRightsUnverified": true
+      },
+      "elevationProfile": {
+        "status": "button_observed",
+        "directFileUrlNotExtracted": true
+      },
+      "gpx": {
+        "officialDownloadButtonObserved": true,
+        "permissionStatus": "not_granted",
+        "restrictionNotice": "No route-specific GPX restriction wording observed; GPX file and metadata not inspected.",
+        "fileFetchAllowed": false,
+        "loadAllowed": false,
+        "importAllowed": false,
+        "storeAllowed": false,
+        "processAllowed": false,
+        "mapDisplayAllowed": false,
+        "userDownloadAllowed": false,
+        "officialLinkAllowed": false,
+        "appMessage": "GPX durch Veranstalter eingeschränkt – kein Download möglich"
+      },
+      "dataQuality": [
+        "Official 2027 page states 86.8 km / 3,880 hm; catalog ID uses rounded 87 km / 3,900 hm and is retained unchanged.",
+        "Official route page says Saturday 08.05. at 00:00; schedule lists midnight at the Friday/Saturday boundary. One start is assumed, not two.",
+        "The linked cutoff PDF is IATF26, not 2027."
+      ],
+      "sourceIds": [
+        "official-race-list",
+        "official-schedule",
+        "heart-of-alps",
+        "aid-stations-2027",
+        "cutoff-k85-2026"
+      ]
+    },
+    {
+      "routeId": "master-of-innsbruck-112-6-5500",
+      "catalogRouteId": "master-of-innsbruck-112-6-5500",
+      "name": "Masters of Innsbruck",
+      "code": "K110",
+      "date": "2027-05-08",
+      "startTime": "00:00",
+      "startLocation": "Innsbruck – Landestheater",
+      "distanceKm": 112.6,
+      "elevationGainM": 5500,
+      "elevationLossM": 5500,
+      "independentSummary": "A long alpine loop around Innsbruck passing the Kalkkögel and the Patscherkofel. The route combines flowing trails with technically demanding high-alpine sections and is explicitly aimed at experienced ultra runners.",
+      "terrain": "High-alpine mountain trails with flowing and technically demanding sections; exact surface proportions not published.",
+      "highlights": [
+        "Loop around Innsbruck",
+        "Kalkkögel",
+        "Patscherkofel",
+        "Route associated with the 2023 World Mountain and Trailrunning Championships"
+      ],
+      "aidStations": {
+        "status": "2027_general_info_applies",
+        "general": "K15–K110 baseline drinks and snacks; selected stations have warm food. Exact 2027 K110 station positions not published.",
+        "requiredDrinkCapacityLitres": 1,
+        "bringOwnCup": true,
+        "dropBag": true
+      },
+      "cutoff": {
+        "status": "2027_not_published_on_checked_page",
+        "historical2026Pdf": "https://assets.innsbruckalpine.at/innsbruckalpine/2026/04/IATF26_Cut-Off-Times_K110_260429.pdf",
+        "historicalOnly": true
+      },
+      "map": {
+        "status": "embedded",
+        "provider": "Trace de Trail",
+        "officialRoutePage": "https://www.innsbruckalpine.at/race/masters-of-innsbruck/",
+        "additional3DViewProvider": "MapDirector",
+        "thirdPartyRightsUnverified": true
+      },
+      "elevationProfile": {
+        "status": "button_observed",
+        "directFileUrlNotExtracted": true
+      },
+      "gpx": {
+        "officialDownloadButtonObserved": true,
+        "permissionStatus": "not_granted",
+        "restrictionNotice": "No route-specific GPX restriction wording observed; GPX file and metadata not inspected.",
+        "fileFetchAllowed": false,
+        "loadAllowed": false,
+        "importAllowed": false,
+        "storeAllowed": false,
+        "processAllowed": false,
+        "mapDisplayAllowed": false,
+        "userDownloadAllowed": false,
+        "officialLinkAllowed": false,
+        "appMessage": "GPX durch Veranstalter eingeschränkt – kein Download möglich"
+      },
+      "dataQuality": [
+        "Official 2027 page states 112.6 km / 5,500 hm.",
+        "The linked cutoff PDF is IATF26, not 2027.",
+        "Midnight start appears at the end of Friday and beginning of Saturday in the provisional schedule; route page uses Saturday 08.05. 00:00."
+      ],
+      "sourceIds": [
+        "official-race-list",
+        "official-schedule",
+        "masters-innsbruck",
+        "aid-stations-2027",
+        "cutoff-k110-2026"
+      ]
+    }
+  ],
+  "unresolved": [
+    "The current main-branch event-dates.json has 12 indexed entries but only 7 unique routeIds. Five race IDs are duplicated; several duplicate entries have different dates. The 2027 official schedule confirms K25/K35/K65 on 08.05. and K42 on 06.05. This research PR does not edit the live feed.",
+    "Five official 2027 competitions are missing from the current main-branch event-dates route list: K7 Business Trail, K7 Nighttrail, Vertical, Young Talents Race and K15 Rookie Trailrun.",
+    "Nighttrail page header/table state 8.2 km / 285 hm but its narrative says 7.3 km and refers to IATF 2026.",
+    "Trail Hunt mass start differs between route page (10:15) and schedule (10:30); women's and men's starts are 09:30 and 10:00.",
+    "Trail Hunt page's course summary is still marked as in progress; the Thursday qualifying vertical stage needs clarification against the open VTC race.",
+    "Kids Trail is a 2027 side event for children aged 3+, but no distance or measured route is published.",
+    "2027 route pages link to cutoff PDFs stored under /2026/; all seven linked PDFs checked are IATF26 historical documents. No 2027 cutoff table was found.",
+    "The detailed aid-station PDF is also IATF26. The current 2027 aid-station page gives general food policy for K15–K110 but not a route-specific station schedule.",
+    "YTR has an embedded map but no separate GPX or elevation-profile button was observed on the checked page.",
+    "No GPX binaries were downloaded, so GPX metadata and embedded file-level restrictions remain uninspected.",
+    "Trace de Trail and MapDirector are third-party map services; their content rights and permission to embed/reproduce in an independent app are not established by the organizer's page links."
+  ],
+  "priorResearch": [
+    {
+      "pr": 202,
+      "mergedAt": "2026-11-21",
+      "scope": "Technical GPX availability review for catalog events 11–20; noted six main IATF distances and did not download GPX binaries."
+    },
+    {
+      "pr": 186,
+      "mergedAt": "2026-11-21",
+      "scope": "Second-pass GPX audit including Innsbruck Alpine; no GPX binary claimed downloaded or parsed."
+    },
+    {
+      "pr": 71,
+      "mergedAt": "2026-11-19",
+      "scope": "Stable route-ID mapping and official 2027 date mapping; merged."
+    },
+    {
+      "pr": 42,
+      "mergedAt": "2026-11-19",
+      "scope": "Date-feed duplicate resolution; merged."
+    },
+    {
+      "pr": 173,
+      "state": "open_draft",
+      "scope": "Catalog reconciliation including IATF date fixes; not merged as of this research pass."
+    }
+  ],
+  "rights": {
+    "status": "written_permission_pending",
+    "currentPhase": "independent_noncommercial_information_app_under_development",
+    "noOfficialAffiliationClaimed": true,
+    "noPartnershipClaimed": true,
+    "commercialUseNotIncludedInCurrentPermission": true,
+    "sourcesAndLinksOnlyUntilPermission": true
+  },
+  "integration": {
+    "eventDatesJsonChanged": false,
+    "eventRuntimeDataChanged": false,
+    "liveDataOverwritten": false,
+    "protectedAssetsCopied": false,
+    "gpxFilesDownloaded": false,
+    "appPublished": false
+  }
+}
