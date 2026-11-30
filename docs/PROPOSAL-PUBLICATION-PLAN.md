@@ -83,3 +83,27 @@ Die Payloads sind derzeit nicht einheitlich genug für eine pauschale Übernahme
 - `event_change` und `route_change`: Feldänderungen und strukturierte `proposedValue`-Objekte kommen nebeneinander vor.
 
 Daraus folgt: Vor einer automatischen Veröffentlichung muss jede einzelne freigegebene Payload klassifiziert und gegen einen typisierten Vertrag geprüft werden. Unbekannte oder mehrdeutige Payloads müssen in einer Fehler-/Klärungswarteschlange bleiben; sie dürfen nicht stillschweigend übersprungen oder pauschal in den Eventbestand geschrieben werden.
+
+
+## Detaillierte Schlüssel-Inventur der freigegebenen Payloads (30.11.2026)
+
+Die erneute Aggregation der tatsächlichen JSON-Objektschlüssel bestätigt, dass die fünf Typen unterschiedliche Reifegrade und Mischformen haben. Die folgenden Zahlen geben an, in wie vielen freigegebenen Datensätzen der jeweilige Schlüssel auf oberster Payload-Ebene vorkommt; sie sind keine Aussage über die inhaltliche Gültigkeit:
+
+| Typ | Freigegeben | Häufige Schlüssel / Befund |
+|---|---:|---|
+| `new_event` | 334 | `event` 261, `proposedValue` 70, `eventId` 61, `sourceUrls` 243, `requiresOwnerApproval` 306; ein Datensatz enthält sogar eine verschachtelte `payload`-Form |
+| `new_route` | 470 | `proposedValue` 468, `routeId` 468, `eventId` 470, `sourceUrls` 470, `gpxRights` 96, `route` nur 2 |
+| `event_change` | 49 | `eventId` 49, `field` 34, `newValue` 31, `proposedValue` 18, `sourceUrl` 27 |
+| `route_change` | 220 | `eventId` 220, `routeId` 220, `proposedValue` 154, `field` 64, `newValue` 66 |
+| `data_correction` | 177 | `eventId` 177, `routeId` 177, `field` 168, `newValue` 159, `proposedValue` 18, `routeIndex` 155 |
+
+### Konsequenzen für den Implementierungsvertrag
+
+- `new_event`: Ein Datensatz wird nur als neues Event akzeptiert, wenn ein eindeutig identifizierbares Event-Objekt nachweisbar ist. Ein bloßes `eventId`, ein Titel oder ein nicht eindeutig interpretierbares `proposedValue` reicht nicht. Die 261 vorhandenen `event`-Objekte müssen zusätzlich auf Pflichtfelder und stabile ID geprüft werden.
+- `new_route`: Der dominante Pfad ist `proposedValue`; `route` ist nur eine seltene Alternativform. Beide dürfen nicht blind zusammengeführt werden. Die Zuordnung zu einem existierenden Event muss über eine verifizierte Event-ID erfolgen; GPX-Rechte bleiben ein eigenes Prüfmerkmal.
+- `event_change` und `route_change`: Feldänderungen (`field` + `newValue`) sind von vollständigen `proposedValue`-Objekten zu trennen. Feldnamen müssen gegen eine explizite Allowlist geprüft werden; IDs und aktuelle Werte sind vor dem Update erneut zu lesen.
+- `data_correction`: `routeIndex` ist kein belastbarer Ersatz für eine stabile `routeId`. Datensätze ohne eindeutig auflösbare Ziel-ID oder mit unbekanntem Feld müssen in Quarantäne bleiben.
+- Optionale Metadaten wie `sourceUrl`, `sourceUrls`, `evidence`, `gpxRights`, `duplicateCheck`, `reviewWarning` und `dataQuality` dürfen nicht als fachliche Eventfelder übernommen werden. Sie dienen ausschließlich der Prüfung, Herkunft und Auditierung.
+- Vor jeder Übernahme ist zusätzlich der Payload-Inhalt zu validieren (JSON-Typen, leere Werte, Zahlen-/Datumsbereiche, URL-Schema, Referenzintegrität und Dubletten). Schlüsselhäufigkeiten allein rechtfertigen keine Veröffentlichung.
+
+**Implementierungsentscheidung:** Zuerst wird ein read-only Klassifizierer mit Ergebnis `valid`, `needs_review` oder `unsupported` gebaut und gegen alle 1.250 freigegebenen Datensätze ausgeführt. Erst nach manueller Prüfung der Klassifizierer-Ergebnisse darf eine Schreibfunktion folgen. Dieser Schritt verändert keine Produktivdaten.
