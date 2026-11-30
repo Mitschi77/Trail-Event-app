@@ -57,6 +57,29 @@ def valid_date(value):
         return False
 
 
+
+def fallback_date_warnings(value, path="payload"):
+    """Find explicit prior-edition fallback dates that must never auto-publish."""
+    warnings = []
+    if isinstance(value, dict):
+        date_status = value.get("dateStatus")
+        fallback_year = value.get("fallbackYear")
+        target_edition = value.get("targetEdition")
+        if isinstance(date_status, str) and date_status.startswith("fallback_"):
+            warnings.append(f"{path}: dateStatus={date_status!r} marks a fallback date.")
+        if (isinstance(fallback_year, int) and not isinstance(fallback_year, bool)
+                and isinstance(target_edition, int) and not isinstance(target_edition, bool)
+                and fallback_year != target_edition):
+            warnings.append(
+                f"{path}: fallbackYear {fallback_year} differs from targetEdition {target_edition}."
+            )
+        for key, child in value.items():
+            warnings.extend(fallback_date_warnings(child, f"{path}.{key}"))
+    elif isinstance(value, list):
+        for index, child in enumerate(value):
+            warnings.extend(fallback_date_warnings(child, f"{path}[{index}]"))
+    return warnings
+
 def classify(rows, event_by_id, route_to_event):
     proposed_events = {}
     for row in rows:
@@ -86,6 +109,9 @@ def classify(rows, event_by_id, route_to_event):
             nonlocal status
             status = "unsupported"
             reasons.append(reason)
+
+        for warning in fallback_date_warnings(payload):
+            review("Vorjahres-Ersatzdatum nicht automatisch übernehmen: " + warning)
 
         if proposal_type == "new_event":
             if not isinstance(body, dict):
