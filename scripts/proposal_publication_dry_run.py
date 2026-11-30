@@ -63,7 +63,7 @@ def classify(rows, event_by_id, route_to_event):
         if row.get("proposal_type") == "new_event":
             payload = row.get("payload") or {}
             body = body_for("new_event", payload)
-            if isinstance(body, dict) and body.get("id"):
+            if isinstance(body, dict) and isinstance(body.get("id"), str) and body["id"]:
                 proposed_events.setdefault(body["id"], []).append(row.get("id"))
 
     results = []
@@ -101,7 +101,9 @@ def classify(rows, event_by_id, route_to_event):
                     review("Eventdatum fehlt oder ist kein gültiges YYYY-MM-DD-Datum.")
                 if not isinstance(body.get("routes"), list) or not body["routes"]:
                     review("Event benötigt mindestens eine Route.")
-                if event_id in event_by_id:
+                if not isinstance(event_id, str) or not event_id:
+                    review("Event-ID fehlt oder ist kein Textwert.")
+                elif event_id in event_by_id:
                     review("Event-ID existiert bereits im öffentlichen Katalog; als Dublette/Änderung prüfen.")
                 if event_id and len(proposed_events.get(event_id, [])) > 1:
                     review("Event-ID kommt mehrfach in den neuen Eventvorschlägen vor.")
@@ -113,9 +115,9 @@ def classify(rows, event_by_id, route_to_event):
                 event_id = payload.get("eventId") or body.get("eventId")
                 route_id = payload.get("routeId") or body.get("id")
                 targets.update(event_id=event_id, route_id=route_id)
-                if not event_id or not route_id:
-                    review("Event-ID oder Strecken-ID fehlt.")
-                if route_id in route_to_event:
+                if not isinstance(event_id, str) or not isinstance(route_id, str) or not event_id or not route_id:
+                    review("Event-ID oder Strecken-ID fehlt bzw. ist kein Textwert.")
+                if isinstance(route_id, str) and route_id in route_to_event:
                     review("Strecken-ID existiert bereits im öffentlichen Katalog.")
                 parent_exists = event_id in event_by_id
                 parent_proposed = bool(event_id and proposed_events.get(event_id))
@@ -138,8 +140,8 @@ def classify(rows, event_by_id, route_to_event):
         elif proposal_type == "event_change":
             event_id = payload.get("eventId")
             targets["event_id"] = event_id
-            if not event_id:
-                unsupported("Eventänderung ohne Event-ID.")
+            if not isinstance(event_id, str) or not event_id:
+                unsupported("Eventänderung ohne gültige Event-ID.")
             elif event_id not in event_by_id:
                 review("Ziel-Event-ID ist im aktuellen Katalog nicht vorhanden.")
             review("Änderung benötigt noch eine geprüfte Feld-Allowlist bzw. typisierte Merge-Regel.")
@@ -147,8 +149,8 @@ def classify(rows, event_by_id, route_to_event):
         elif proposal_type in ("route_change", "data_correction"):
             event_id, route_id = payload.get("eventId"), payload.get("routeId")
             targets.update(event_id=event_id, route_id=route_id)
-            if not event_id or not route_id:
-                unsupported("Änderung/Korrektur ohne vollständige Event- und Strecken-ID.")
+            if not isinstance(event_id, str) or not isinstance(route_id, str) or not event_id or not route_id:
+                unsupported("Änderung/Korrektur ohne gültige Event- und Strecken-ID.")
             else:
                 actual_parent = route_to_event.get(route_id)
                 if actual_parent is None:
