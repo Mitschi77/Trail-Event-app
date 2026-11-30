@@ -61,6 +61,14 @@ if (!html.includes("const PRE_RESTORE_DB_NAME='trail-event-local-backups-v1'") |
 if (!html.includes("async function readPreRestoreBackup()") || !html.includes("backup=await readPreRestoreBackup()") || !html.includes("if(indexedBackup)return indexedBackup;const legacy=localStorage.getItem")) {
   throw new Error("The pre-restore backup export must read the IndexedDB snapshot, with legacy fallback.");
 }
+const automaticBackupCalls = (html.match(/await savePreRestoreBackup\(\{createdAt:new Date\(\)\.toISOString\(\),keys:local\}\)/g) || []).length;
+if (automaticBackupCalls !== 2 ||
+    html.includes("localStorage.setItem('trailEventPreRestoreBackup',JSON.stringify({createdAt:new Date().toISOString(),keys:local}))") ||
+    !html.includes("lokale Vorher-Sicherung in IndexedDB fehlgeschlagen") ||
+    !html.includes("Lokale Daten bleiben unverändert") ||
+    !html.includes("Deine vorhandenen Daten wurden nicht überschrieben.")) {
+  throw new Error("Both automatic cloud reconciliation paths must save pre-apply snapshots in IndexedDB, not localStorage, and preserve local data on backup failure.");
+}
 const restoreStart = html.indexOf("async function useCloudDataLocally()");
 const restoreEnd = html.indexOf("function setCloudProfileIndicator", restoreStart);
 const restoreCode = restoreStart >= 0 && restoreEnd > restoreStart ? html.slice(restoreStart, restoreEnd) : "";
