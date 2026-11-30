@@ -133,3 +133,27 @@ Ausführung gegen die Produktivdatenbank am 30.11.2026 ergab:
 | `data_correction` | `proposed_value_candidate` | 18 |
 
 Damit sind 25 Vorschläge bereits auf Ebene der äußeren Form nicht eindeutig dem vorgesehenen Vertrag zuzuordnen (3 neue Events, 19 neue Strecken, 1 Eventänderung und 2 Streckenänderungen). Diese bleiben zwingend in manueller Klärung. Die übrigen 1.225 sind lediglich Form-Kandidaten und benötigen noch die vollständige Feld-, Referenz-, Wertebereichs-, Quellen- und Dublettenprüfung. Die Abfrage hat keinerlei Schreiboperationen ausgeführt.
+
+
+## Zweite Validierungsstufe: Pflichtfelder und Patch-Ziele
+
+Die Abfrage `scripts/audit-approved-proposal-fields.sql` ergänzt die Formklassifizierung um Pflichtfeld- und Feldnamen-Inventur. Auch diese Prüfung ist read-only und verwendet bewusst den Begriff *Kandidat*, nicht *gültig*.
+
+### Strukturelle Mindestfelder bei neuen Datensätzen
+
+| Typ | Freigegeben | Objektkörper | Mindestfeld-Kandidaten |
+|---|---:|---:|---:|
+| `new_event` | 334 | 331 | 252 |
+| `new_route` | 470 | 451 | 134 |
+
+Der einfache Event-Screen verlangt eine ID, Name, Land, Datum und ein nichtleeres `routes`-Array. Der Routen-Screen verlangt Event-ID, Routen-ID, Name, Distanz, Höhenmeter und Datum. Diese Mindestprüfung validiert noch nicht Datumsformat, Zahlenbereiche, stabile ID-Referenz, Dubletten, URL-Quellen oder die innere Struktur jeder Route.
+
+Bei den 451 Routenobjekten liegen Distanz und Höhenmeter zudem nicht einheitlich als JSON-Zahl vor: `km` ist 364-mal numerisch, `hm` nur 164-mal numerisch; Werte als Strings müssen kontrolliert geparst und auf Plausibilität geprüft werden. Keine implizite Typumwandlung darf unbemerkt Werte verändern.
+
+### Feldänderungen und Zielauflösung
+
+Die Feldnamen-Inventur zeigt, dass eine generische Patch-Funktion nicht sicher wäre. Bei `data_correction` kommen u. a. `gpxMetrics` (93), `maxh` (37), `cutoffCandidate` (16), `raceCostCandidate` (6), `date` (4) und `starttimeCandidate` (3) vor; 9 weitere Einträge verwenden strukturierte Sonderformen ohne `field` und `newValue`. Bei `event_change` dominieren `endDate` (12), `eventPeriod` (11) und `startDate` (9); eine Payload enthält den zusammengesetzten Feldnamen `event.name,eventPeriod`. Bei `route_change` kommen u. a. `date` (29), `registrationStatus` (16), `routeDetails` (16) und `hm` (2) vor; 156 haben kein einzelnes `field`.
+
+Die Zielreferenzen sind bei den Feldänderungen zwar überwiegend vorhanden (Event- und Datenkorrekturen mit Event-ID; Routenänderungen mit Event- und Routen-ID), müssen aber zur Laufzeit gegen den veröffentlichten Katalog aufgelöst werden. Unbekannte oder zusammengesetzte Feldnamen, fehlende Referenzen, Konflikte mit manuell gepflegten Feldern und Sonderformen bleiben in manueller Prüfung. Die Patch-Allowlist wird erst nach Abgleich mit dem tatsächlichen Event-/Routen-Datenvertrag festgelegt.
+
+**Folgerung:** Die strukturelle Mindestfeldprüfung reduziert die Kandidatenzahl deutlich. Für die spätere Veröffentlichung braucht es zusätzlich einen typisierten Normalisierer, Schema- und Referenztests sowie einen Dry-Run, der pro Vorschlag die konkrete Änderung und mögliche Konflikte zeigt. Bis dahin bleibt jeder Vorschlag unveröffentlicht.
