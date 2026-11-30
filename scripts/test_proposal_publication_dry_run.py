@@ -60,6 +60,26 @@ class PublicationDryRunTests(unittest.TestCase):
                           self.events, self.routes)
         self.assertEqual(report["results"][0]["classification"], "unsupported")
 
+    def test_prior_edition_fallback_date_is_held_for_review(self):
+        rows = [{"id": "p1", "proposal_type": "route_change", "payload": {
+            "eventId": "existing-event", "routeId": "existing-route",
+            "field": "routeDetails", "proposedValue": {"newValue": {
+                "date": "2026-03-29", "dateStatus": "fallback_2026_2027_unconfirmed",
+                "fallbackYear": 2026, "targetEdition": 2027}}}}]
+        report = classify(rows, self.events, self.routes)
+        result = report["results"][0]
+        self.assertEqual(result["classification"], "needs_review")
+        self.assertTrue(any("Vorjahres-Ersatzdatum" in reason for reason in result["reasons"]))
+
+    def test_fallback_year_mismatch_in_new_route_is_held_for_review(self):
+        rows = [{"id": "p1", "proposal_type": "new_route", "payload": {
+            "eventId": "existing-event", "routeId": "new-route",
+            "proposedValue": {"id": "new-route", "name": "Route", "km": 42,
+                              "hm": 1200, "date": "2026-03-29",
+                              "fallbackYear": 2026, "targetEdition": 2027}}}]
+        report = classify(rows, self.events, self.routes)
+        self.assertEqual(report["results"][0]["classification"], "needs_review")
+
 
 if __name__ == "__main__":
     unittest.main()
