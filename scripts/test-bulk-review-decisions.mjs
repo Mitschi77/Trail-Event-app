@@ -61,7 +61,7 @@ for (const count of [1, 50, 51, 251]) {
 }
 {
   const result = await run(["a", "a", "", "   ", null, undefined, "b"]);
-  assert.deepEqual(result.calls.map(call => call.ids), [["a", "b"]], "IDs must be stringified, filtered and deduplicated");
+  assert.equal(JSON.stringify(result.calls.map(call => Array.from(call.ids))), JSON.stringify([["a", "b"]]), "IDs must be stringified, filtered and deduplicated");
 }
 {
   const ids = Array.from({ length: 120 }, (_, i) => "proposal-" + i);
