@@ -182,3 +182,26 @@ Der Katalogabgleich ist ein zusätzlicher Dry-Run-Schritt und keine Freigabe zur
 6. bei Datenkorrekturen trotz der derzeit vollständigen ID-Auflösung zusätzlich die Feld-Allowlist und Wertebereiche prüfen.
 
 Die Abfrage war ausschließlich lesend. Es wurden weder Vorschläge geändert noch Events oder Strecken veröffentlicht.
+
+
+## Read-only Dry-Run-Klassifizierer
+
+Unter `scripts/proposal_publication_dry_run.py` liegt ein lokaler, ausschließlich lesender Klassifizierer. Er liest den bestehenden `EVENTS`-Block aus `index.html` und eine separat exportierte JSON-Datei. Er besitzt keine Supabase-Verbindung und keine Schreibfunktion.
+
+### Export und Ausführung
+
+1. Die Abfrage `scripts/export-approved-proposals.sql` im Supabase SQL Editor ausführen und das JSON-Ergebnis als `approved-proposals.json` speichern.
+2. Im Repository-Root ausführen:
+
+```bash
+python3 scripts/proposal_publication_dry_run.py \
+  --catalog index.html \
+  --proposals approved-proposals.json \
+  --output proposal-dry-run-report.json
+```
+
+3. Die Ausgabe enthält pro Vorschlag `valid`, `needs_review` oder `unsupported`, die aufgelösten Ziel-IDs und konkrete Blocker.
+
+`valid` bedeutet ausschließlich, dass die derzeit implementierten Struktur- und Referenzprüfungen bestanden wurden. Es ist **keine Veröffentlichungsfreigabe**. Event-, Routen- und Datenkorrekturen bleiben bis zur Feld-Allowlist bzw. typisierten Merge-Regel auf `needs_review`. Ein neuer Streckenvorschlag darf auf ein bestehendes Event oder ein im selben Export enthaltenes neues Event verweisen. Neue Event-IDs, die bereits im Katalog existieren, werden als Dubletten-/Änderungsfall zurückgestellt.
+
+Die Tests liegen in `scripts/test_proposal_publication_dry_run.py` und werden von der bestehenden Python-Unittest-Suite ausgeführt. Die Prüfung verändert weder Supabase noch `index.html`.
