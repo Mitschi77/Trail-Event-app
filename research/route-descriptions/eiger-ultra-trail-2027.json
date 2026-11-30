@@ -1,0 +1,843 @@
+{
+  "schemaVersion": 1,
+  "researchType": "route-descriptions",
+  "preparedAt": "2026-11-30T02:47:37+01:00",
+  "integrationStatus": "research_only_draft_pending_rights_and_current_2027_gpx_assets",
+  "organizer": {
+    "name": "Verein Running Grindelwald (OK Eiger Ultra Trail)",
+    "eventBrand": "Eiger Ultra Trail by UTMB",
+    "country": "Switzerland",
+    "officialContactEmail": "eigerultratrail@service.byutmb.world",
+    "officialContactSource": "https://eiger.utmb.world/de/get-involved/join-the-adventure/contact-us",
+    "contactVerifiedFromOfficialEventContactPage": true,
+    "rightsHolderNote": "Das offizielle Wettkampfreglement 2026 beschreibt den Anlass als im Auftrag der Ironman Switzerland AG durchgeführt und vom Verein Running Grindelwald organisiert. Die Rechteinhaberschaft für einzelne Texte, Karten, GPX-Dateien, Marken und Grafiken ist damit noch nicht abschließend geklärt."
+  },
+  "event": {
+    "eventId": "eiger-ultratrail",
+    "name": "Eiger Ultra Trail by UTMB",
+    "edition": 2027,
+    "eventPeriod": {
+      "start": "2027-07-14",
+      "end": "2027-07-18",
+      "status": "official_2027_event_pages_confirm"
+    },
+    "location": "Grindelwald, Bern, Switzerland",
+    "organizerGroupScope": {
+      "matchingCatalogEvents": [
+        "eiger-ultratrail"
+      ],
+      "otherCatalogEventsForSameOrganizerFound": [],
+      "catalogRouteIds": [
+        "panorama-trail-50-3100",
+        "ultratrail-100-6700",
+        "eiger-e250-261-18000",
+        "eiger-e35-35-2500",
+        "eiger-e16-16-950",
+        "eiger-trail-surprise-15-800",
+        "eiger-kids-race-2027"
+      ],
+      "note": "Der main-Branch event-dates.json enthält genau einen Eintrag mit der Eiger-Veranstalterdomain und sieben zugehörige Route-IDs. Dies ist eine Aussage zum vorhandenen App-Katalog, nicht die Behauptung, der Verein veranstalte außerhalb des Katalogs keine weiteren Events."
+    },
+    "officialAdultRaceCount": 5,
+    "additionalRaceFormats": [
+      {
+        "id": "eiger-trail-surprise-2027",
+        "name": "Trail Surprise",
+        "routeId": "eiger-trail-surprise-15-800",
+        "date": "2027-07-16",
+        "status": "official_race_variable_route",
+        "note": "Die konkrete Route, das Höhenprofil und die Lage des Verpflegungspostens werden laut Veranstalter erst drei Tage vor dem Start veröffentlicht."
+      },
+      {
+        "id": "eiger-kids-race-2027",
+        "name": "Kids Race",
+        "routeId": "eiger-kids-race-2027",
+        "date": "2027-07-16",
+        "status": "official_side_race_with_age_category_distances",
+        "note": "Minis und Rookies laufen ungefähr 350 m; Youngsters ungefähr 950 m. Die generischen Kennzahlen im Seitenkopf (0,3 km / 100 hm+) sind nicht als Distanz- und Höhenmeterangabe für alle Kategorien geeignet."
+      }
+    ]
+  },
+  "sourcePolicy": {
+    "officialOrganizerSourcesPrioritized": true,
+    "descriptions": "Alle deutschen Streckenzusammenfassungen sind eigenständig und sachlich formuliert. Kein offizieller Beschreibungstext wurde wortgetreu übernommen.",
+    "protectedMaterial": "Keine Logos, Bilder, Streckenkarten, Höhenprofilgrafiken oder GPX-Dateien wurden kopiert oder in die App übernommen.",
+    "officialLinksOnlyUntilWrittenPermission": true,
+    "thirdPartyRights": "Die E250-Karte verweist auf eut.ourheritage.ch. Die Rechte des Karten-/Plattformanbieters sind separat ungeklärt. Eine Veranstalterfreigabe wird nicht als automatische Unterlizenz für Drittanbieterinhalte behandelt."
+  },
+  "sources": [
+    {
+      "id": "official-race-list-de",
+      "url": "https://eiger.utmb.world/de/races",
+      "type": "official_2027_race_list",
+      "verified": true,
+      "notes": "Bestätigt Eventzeitraum 14.–18.07.2027 und die sieben Wettbewerbs-/Side-Event-Einträge."
+    },
+    {
+      "id": "official-home-en",
+      "url": "https://eiger.utmb.world/",
+      "type": "official_2027_event_homepage",
+      "verified": true
+    },
+    {
+      "id": "route-e250-en",
+      "url": "https://eiger.utmb.world/en/races/E250",
+      "type": "official_2027_route_page",
+      "verified": true,
+      "notes": "Seitenkopf 261 km / 18.000 hm; Fließtext nennt 250 km / 18.000 hm. Cut-off-Liste enthält englische Kandersteg-Angabe 93:00."
+    },
+    {
+      "id": "route-e250-de",
+      "url": "https://eiger.utmb.world/de/races/E250",
+      "type": "official_2027_route_page",
+      "verified": true,
+      "notes": "Deutsche Cut-off-Liste nennt Kandersteg 21:00; Widerspruch zur englischen Seite (93:00)."
+    },
+    {
+      "id": "route-e101",
+      "url": "https://eiger.utmb.world/races/E101",
+      "type": "official_2027_route_page",
+      "verified": true
+    },
+    {
+      "id": "route-e51",
+      "url": "https://eiger.utmb.world/races/E51",
+      "type": "official_2027_route_page",
+      "verified": true
+    },
+    {
+      "id": "route-e35",
+      "url": "https://eiger.utmb.world/races/E35",
+      "type": "official_2027_route_page",
+      "verified": true
+    },
+    {
+      "id": "route-e16",
+      "url": "https://eiger.utmb.world/races/E16",
+      "type": "official_2027_route_page",
+      "verified": true
+    },
+    {
+      "id": "route-trail-surprise",
+      "url": "https://eiger.utmb.world/races/trail-surprise",
+      "type": "official_2027_route_page",
+      "verified": true
+    },
+    {
+      "id": "route-kids-race",
+      "url": "https://eiger.utmb.world/races/kids-race",
+      "type": "official_2027_side_race_page",
+      "verified": true
+    },
+    {
+      "id": "refreshments",
+      "url": "https://eiger.utmb.world/races-info/runners/race-refreshments",
+      "type": "official_event_refreshment_information",
+      "verified": true,
+      "notes": "Nennt lokale Produkte, warme Speisen/Suppen, Getränkenachfüllung und Becherregel; genaue Zuordnung über die jeweiligen Supply Plans."
+    },
+    {
+      "id": "program-2027",
+      "url": "https://eiger.utmb.world/de/races-info/runners/program",
+      "type": "official_2027_event_program",
+      "verified": true,
+      "notes": "Bestätigt die konkreten Startzeiten der Kids-Kategorien und die Startwellen E51/E35/E16."
+    },
+    {
+      "id": "contact-page",
+      "url": "https://eiger.utmb.world/de/get-involved/join-the-adventure/contact-us",
+      "type": "official_event_contact_page",
+      "verified": true,
+      "notes": "Veröffentlicht Verein Running Grindelwald / OK Eiger Ultra Trail und eigerultratrail@service.byutmb.world."
+    },
+    {
+      "id": "winter-trail-conditions",
+      "url": "https://eiger.utmb.world/de/discover/discover-the-trails/conditions-on-the-original-trails",
+      "type": "official_trail_safety_notice",
+      "verified": true,
+      "notes": "E16, E35, E51 und E101 sind nach erstem Schneefall nicht mehr als Trailrunning-Strecken begehbar; Sommerwege sind im Winter nicht unterhalten/gesichert, Lawinen- und Absturzgefahr. Update der Verhältnisse angekündigt für April 2027."
+    },
+    {
+      "id": "regulation-2026-historical",
+      "url": "https://eiger.utmb.world/races-info/runners/regulation-2026",
+      "type": "official_historical_2026_regulation",
+      "verified": true,
+      "applicability": "historical_2026_only",
+      "notes": "Nur für Veranstalterstruktur und historische Vergleichswerte verwendet; keine 2026-Werte als 2027-Daten übernommen. Nennt Ironman Switzerland AG als Auftraggeber und Verein Running Grindelwald als Veranstalter."
+    },
+    {
+      "id": "e250-interactive-map",
+      "url": "https://eut.ourheritage.ch/",
+      "type": "third_party_interactive_map_linked_by_organizer",
+      "verified": true,
+      "notes": "Von der offiziellen E250-Seite verlinkte interaktive Karte. Drittanbieterrechte und Nutzung in einer unabhängigen App ungeklärt."
+    },
+    {
+      "id": "prior-gpx-audit-66",
+      "url": "https://github.com/Mitschi77/Trail-Event-app/blob/audit/gpx-next-events-eiger-oetscher-transgrancanaria-2026-11-21/gpx-batches/batch-66-2026-11-21-technical-next-events-eiger-oetscher-transgrancanaria.json",
+      "type": "prior_repository_gpx_link_audit",
+      "verified": true,
+      "notes": "Vorheriger Link-Abgleich dokumentierte E250/E101/E51/E35 als 2026-Assets und E16 als 2024-Asset. Keine GPX-Binärdateien wurden heruntergeladen oder geparst."
+    }
+  ],
+  "routeCount": 7,
+  "routes": [
+    {
+      "routeId": "eiger-e250-261-18000",
+      "catalogRouteId": "eiger-e250-261-18000",
+      "name": "E250 – UNESCO Trail",
+      "code": "E250",
+      "date": "2027-07-14",
+      "startTime": "08:00",
+      "startLocation": "Grindelwald",
+      "finishLocation": "Grindelwald",
+      "distanceKm": 261,
+      "narrativeDistanceKm": 250,
+      "elevationGainM": 18000,
+      "elevationLossM": null,
+      "maxTimeHours": 95,
+      "teamFormat": "2er- oder 3er-Teams",
+      "independentSummary": "Sehr lange hochalpine Mehrtagesroute rund um das UNESCO-Welterbe Jungfrau-Aletsch. Die Route führt über Sefinafurgga, Hohtürli bei der Blüemlisalphütte, Gasterental und Lötschepass, weiter über Suonenwege, Belalp, Aletsch- und Fieschergletscher, Goms und Grimselpass durch Haslital und Rosenlaui zurück nach Grindelwald.",
+      "terrain": "Hochalpine Berg- und Wanderwege mit mehreren Pass- und Gletscherregionen. Der Veranstalter beschreibt die Strecke als hochalpin und mit Abschnitten über 2.500 m; genaue Untergrundanteile (Fels, Schotter, Naturweg etc.) sind nicht veröffentlicht.",
+      "highlights": [
+        "Sefinafurgga und Hohtürli",
+        "Blüemlisalphütte",
+        "Lötschepass und Suonenwege",
+        "Belalp und Aletschgletscher",
+        "Goms und Grimselpass",
+        "Rückweg über Haslital und Rosenlaui"
+      ],
+      "aidStations": {
+        "status": "life_bases_and_refreshment_facilities_announced",
+        "details": "Der Veranstalter nennt Life Bases und Verpflegungsmöglichkeiten entlang der Strecke; regionale Spezialitäten werden auf der E250 angeboten. Der offizielle Supply Plan ist verlinkt, aber die einzelnen Stationen wurden hier nicht als vollständige Liste abgeschrieben.",
+        "supplyPlanAvailableOnOfficialPage": true,
+        "routeSpecificFood": "Regionale Spezialitäten entlang der E250; genaue Auswahl und Stationen laut offiziellem Supply Plan."
+      },
+      "cutoff": {
+        "maxTimeHours": 95,
+        "checkpoints": [
+          {
+            "name": "Stechelberg",
+            "elapsed": "06:00"
+          },
+          {
+            "name": "Kandersteg",
+            "elapsedEnglish": "93:00",
+            "elapsedGerman": "21:00",
+            "status": "official_source_conflict_needs_organizer_confirmation"
+          },
+          {
+            "name": "Jeizinen",
+            "elapsed": "34:00"
+          },
+          {
+            "name": "Finnen",
+            "elapsed": "43:00"
+          },
+          {
+            "name": "Belalp",
+            "elapsed": "49:00"
+          },
+          {
+            "name": "Bellwald",
+            "elapsed": "64:00"
+          },
+          {
+            "name": "Oberwald",
+            "elapsed": "73:00"
+          },
+          {
+            "name": "Guttannen",
+            "elapsed": "82:00"
+          }
+        ],
+        "rule": "Athleten müssen den Kontrollpunkt vor der angegebenen Cut-off-Zeit verlassen."
+      },
+      "map": {
+        "officialRoutePage": "https://eiger.utmb.world/en/races/E250",
+        "officialInteractiveMapUrl": "https://eut.ourheritage.ch/",
+        "status": "official_page_links_interactive_map",
+        "thirdPartyRightsUnverified": true
+      },
+      "elevationProfile": {
+        "officialButtonObserved": true,
+        "officialRoutePage": "https://eiger.utmb.world/en/races/E250",
+        "directAssetUrlNotRetained": true
+      },
+      "gpx": {
+        "officialDownloadButtonObserved": true,
+        "priorAssetVersion": "2026",
+        "current2027AssetVerified": false,
+        "permissionStatus": "not_granted",
+        "restrictionNoticeStatus": "no_route_specific_gpx_ban_visible_on_checked_page; rights_and_current_file_version_unverified",
+        "fetchAllowed": false,
+        "loadAllowed": false,
+        "importAllowed": false,
+        "storeAllowed": false,
+        "processAllowed": false,
+        "mapDisplayAllowed": false,
+        "userDownloadAllowed": false,
+        "officialPageLinkAllowed": false,
+        "binaryDownloaded": false,
+        "metadataInspected": false,
+        "note": "Der frühere Link-Abgleich identifizierte ein 2026-Asset. Keine GPX-Datei wurde geladen oder geparst."
+      },
+      "dataQuality": [
+        "Seitenkopf 261 km, Fließtext 250 km; Veranstalterbestätigung erforderlich.",
+        "Kandersteg-Cut-off: 93:00 auf der englischen Seite gegenüber 21:00 auf der deutschen Seite.",
+        "Abstiegs-Höhenmeter nicht auf der 2027-Streckenseite angegeben.",
+        "Die verlinkte GPX-Datei ist laut vorherigem Link-Abgleich ein 2026-Asset, kein bestätigter 2027-Track."
+      ]
+    },
+    {
+      "routeId": "ultratrail-100-6700",
+      "catalogRouteId": "ultratrail-100-6700",
+      "name": "E101 – Ultra Trail",
+      "code": "E101",
+      "date": "2027-07-17",
+      "startTime": "04:00",
+      "startLocation": "Grindelwald",
+      "finishLocation": "Grindelwald",
+      "distanceKm": 101,
+      "elevationGainM": 6700,
+      "elevationLossM": null,
+      "maxTimeHours": 25,
+      "independentSummary": "Hochalpine Runde von Grindelwald über Grosse Scheidegg, First, Bachalpsee, Berghotel Faulhorn und Schynige Platte. Danach führt die Strecke über Wengen und Männlichen zurück in Richtung Eiger-Nordwand und zum Ziel in Grindelwald.",
+      "terrain": "Ausgeprägt alpine Trails und offizielle Bergwanderwege, laut Veranstalter in Höhenlagen über 2.500 m. Detaillierte Untergrundanteile sind nicht veröffentlicht.",
+      "highlights": [
+        "Grosse Scheidegg",
+        "First und Bachalpsee",
+        "Faulhorn",
+        "Schynige Platte",
+        "Wengen und Männlichen",
+        "Traverse am Fuss der Eiger-Nordwand"
+      ],
+      "aidStations": {
+        "status": "official_supply_plan_linked",
+        "generalFood": "Warme Pasta und Salzkartoffeln in Burglauenen; an größeren Verpflegungsposten Trockenfleisch, Biberli, Nüsse, frisches und getrocknetes Obst, salzige Cracker und Grindelwalder Bergkäse. Warme vegetarische Suppe an First, Männlichen und Brandegg.",
+        "drinkRule": "Eigener Trinkbecher erforderlich; keine Einwegbecher an E101/E51/E35/E16. An Faulhorn und Egg sind je Nachfüllung maximal 0,8 Liter vorgesehen.",
+        "exactStationAssignments": "Supply Plan ist verlinkt; die vollständige km-Zuordnung wurde nicht aus dem PDF übernommen."
+      },
+      "cutoff": {
+        "maxTimeHours": 25,
+        "checkpoints": [
+          {
+            "name": "Grosse Scheidegg",
+            "time": "06:30"
+          },
+          {
+            "name": "Bort",
+            "time": "08:00"
+          },
+          {
+            "name": "First (2. Passage)",
+            "time": "09:30"
+          },
+          {
+            "name": "Feld",
+            "time": "11:00"
+          },
+          {
+            "name": "Faulhorn",
+            "time": "12:30"
+          },
+          {
+            "name": "Schwand",
+            "time": "15:30"
+          },
+          {
+            "name": "Burglauenen",
+            "time": "17:00"
+          },
+          {
+            "name": "Wengen",
+            "time": "19:30"
+          },
+          {
+            "name": "Männlichen",
+            "time": "21:30"
+          },
+          {
+            "name": "Kleine Scheidegg",
+            "time": "23:45"
+          },
+          {
+            "name": "Eigergletscher",
+            "time": "00:45"
+          },
+          {
+            "name": "Brandegg",
+            "time": "02:30"
+          },
+          {
+            "name": "Pfingstegg",
+            "time": "04:15"
+          },
+          {
+            "name": "Finish",
+            "time": "05:00"
+          }
+        ]
+      },
+      "map": {
+        "officialRoutePage": "https://eiger.utmb.world/races/E101",
+        "status": "map_plus_gpx_button_observed",
+        "directMapAssetUrlNotRetained": true
+      },
+      "elevationProfile": {
+        "officialButtonObserved": true,
+        "officialRoutePage": "https://eiger.utmb.world/races/E101"
+      },
+      "gpx": {
+        "officialDownloadButtonObserved": true,
+        "priorAssetVersion": "2026",
+        "current2027AssetVerified": false,
+        "permissionStatus": "not_granted",
+        "fetchAllowed": false,
+        "loadAllowed": false,
+        "importAllowed": false,
+        "storeAllowed": false,
+        "processAllowed": false,
+        "mapDisplayAllowed": false,
+        "userDownloadAllowed": false,
+        "officialPageLinkAllowed": false,
+        "binaryDownloaded": false,
+        "metadataInspected": false,
+        "note": "Der frühere Link-Abgleich identifizierte ein 2026-Asset; nicht als 2027-Strecke verwenden."
+      },
+      "dataQuality": [
+        "Abstiegs-Höhenmeter auf der 2027-Streckenseite nicht separat veröffentlicht.",
+        "Die GPX-Schaltfläche verweist laut vorherigem Link-Abgleich auf ein 2026-Asset.",
+        "Exakte Verpflegungs-km sind dem verlinkten Supply Plan vorbehalten."
+      ]
+    },
+    {
+      "routeId": "panorama-trail-50-3100",
+      "catalogRouteId": "panorama-trail-50-3100",
+      "name": "E51 – Panorama Trail",
+      "code": "E51",
+      "date": "2027-07-17",
+      "startTimes": [
+        "07:15",
+        "07:45"
+      ],
+      "startLocation": "Grindelwald",
+      "finishLocation": "Grindelwald",
+      "distanceKm": 51,
+      "elevationGainM": 3100,
+      "elevationLossM": null,
+      "maxTimeHours": 13,
+      "independentSummary": "Panoramarunde ab Grindelwald mit einem fordernden ersten Anstieg zur Grossen Scheidegg. Anschließend führt die Route über First und Bachalpsee nach Oberläger, zum Gipfel des Faulhorn auf 2.680 m und weiter in Richtung Schynige Platte.",
+      "terrain": "Hochalpine Panorama-Trails und Bergwanderwege in Höhenlagen über 2.500 m. Konkrete Anteile von Fels, Schotter oder Naturweg sind nicht veröffentlicht.",
+      "highlights": [
+        "Grosse Scheidegg",
+        "First und Bachalpsee",
+        "Faulhorn auf 2.680 m",
+        "Panoramablicke Richtung Schynige Platte"
+      ],
+      "aidStations": {
+        "status": "official_supply_plan_linked",
+        "generalFood": "Lokale Produkte, Trockenfleisch, Biberli, Nüsse, frisches/getrocknetes Obst, salzige Cracker und Grindelwalder Bergkäse; warme vegetarische Suppe an First, Männlichen und Brandegg.",
+        "drinkRule": "Eigener Trinkbecher erforderlich; keine Einwegbecher. An Faulhorn und Egg sind je Nachfüllung maximal 0,8 Liter vorgesehen.",
+        "exactStationAssignments": "Supply Plan ist verlinkt; vollständige km-Zuordnung nicht übernommen."
+      },
+      "cutoff": {
+        "maxTimeHours": 13,
+        "checkpoints": [
+          {
+            "name": "Grosse Scheidegg",
+            "time": "10:00"
+          },
+          {
+            "name": "First",
+            "time": "11:15"
+          },
+          {
+            "name": "Feld",
+            "time": "12:45"
+          },
+          {
+            "name": "Faulhorn",
+            "time": "14:15"
+          },
+          {
+            "name": "Schwand",
+            "time": "17:15"
+          },
+          {
+            "name": "Burglauenen",
+            "time": "19:15"
+          },
+          {
+            "name": "Finish",
+            "time": "20:15 / 20:45"
+          }
+        ]
+      },
+      "map": {
+        "officialRoutePage": "https://eiger.utmb.world/races/E51",
+        "status": "map_plus_gpx_button_observed",
+        "directMapAssetUrlNotRetained": true
+      },
+      "elevationProfile": {
+        "officialButtonObserved": true,
+        "officialRoutePage": "https://eiger.utmb.world/races/E51"
+      },
+      "gpx": {
+        "officialDownloadButtonObserved": true,
+        "priorAssetVersion": "2026",
+        "current2027AssetVerified": false,
+        "permissionStatus": "not_granted",
+        "fetchAllowed": false,
+        "loadAllowed": false,
+        "importAllowed": false,
+        "storeAllowed": false,
+        "processAllowed": false,
+        "mapDisplayAllowed": false,
+        "userDownloadAllowed": false,
+        "officialPageLinkAllowed": false,
+        "binaryDownloaded": false,
+        "metadataInspected": false,
+        "note": "Der frühere Link-Abgleich identifizierte ein 2026-Asset; nicht als 2027-Strecke verwenden."
+      },
+      "dataQuality": [
+        "Abstiegs-Höhenmeter auf der 2027-Streckenseite nicht separat veröffentlicht.",
+        "Die GPX-Schaltfläche verweist laut vorherigem Link-Abgleich auf ein 2026-Asset.",
+        "Exakte Verpflegungs-km sind dem verlinkten Supply Plan vorbehalten."
+      ]
+    },
+    {
+      "routeId": "eiger-e35-35-2500",
+      "catalogRouteId": "eiger-e35-35-2500",
+      "name": "E35 – North Face Trail",
+      "code": "E35",
+      "date": "2027-07-17",
+      "startTimes": [
+        "07:35",
+        "08:05"
+      ],
+      "startLocation": "Burglauenen",
+      "finishLocation": "Grindelwald",
+      "distanceKm": 35,
+      "elevationGainM": 2500,
+      "elevationLossM": null,
+      "maxTimeHours": 9,
+      "independentSummary": "Punkt-zu-Punkt-Strecke ab Burglauenen über Spätenalp und Wengen. Über den steilen Gemsenweg geht es auf den Männlichen-Grat, weiter Richtung Kleine Scheidegg und zur Gletschermoräne unterhalb des Eigergletschers. Danach quert die Route unter der Eiger-Nordwand und führt über den Eiger Trail und Trychelegg nach Grindelwald.",
+      "terrain": "Technisch anspruchsvoller hochalpiner Bergtrail mit steilen Anstiegen, Gratpassagen, Gletschermoräne und Abstieg auf dem Eiger Trail. Exakte Untergrundanteile sind nicht veröffentlicht.",
+      "highlights": [
+        "Spätenalp und Wengen",
+        "Steiler Gemsenweg",
+        "Männlichen-Grat",
+        "Kleine Scheidegg",
+        "Eigergletscher-Moräne",
+        "Traverse unter der Eiger-Nordwand",
+        "Eiger Trail"
+      ],
+      "aidStations": {
+        "status": "official_supply_plan_linked",
+        "generalFood": "Der Veranstalter beschreibt lokale Verpflegungsposten mit Bergkäse, Obst, Nüssen, Crackern und warmen Suppen an ausgewählten Stationen.",
+        "drinkRule": "Eigener Trinkbecher erforderlich; keine Einwegbecher auf E35.",
+        "exactStationAssignments": "Supply Plan ist verlinkt; genaue Stationen/km nicht übernommen."
+      },
+      "cutoff": {
+        "maxTimeHours": 9,
+        "checkpoints": [
+          {
+            "name": "Wengen",
+            "time": "10:30"
+          },
+          {
+            "name": "Männlichen",
+            "time": "12:15"
+          },
+          {
+            "name": "Kleine Scheidegg",
+            "time": "13:00"
+          },
+          {
+            "name": "Brandegg",
+            "time": "15:30"
+          },
+          {
+            "name": "Finish",
+            "time": "16:30 / 17:00"
+          }
+        ]
+      },
+      "map": {
+        "officialRoutePage": "https://eiger.utmb.world/races/E35",
+        "status": "map_plus_gpx_button_observed",
+        "directMapAssetUrlNotRetained": true
+      },
+      "elevationProfile": {
+        "officialButtonObserved": true,
+        "officialRoutePage": "https://eiger.utmb.world/races/E35"
+      },
+      "gpx": {
+        "officialDownloadButtonObserved": true,
+        "priorAssetVersion": "2026",
+        "current2027AssetVerified": false,
+        "permissionStatus": "not_granted",
+        "fetchAllowed": false,
+        "loadAllowed": false,
+        "importAllowed": false,
+        "storeAllowed": false,
+        "processAllowed": false,
+        "mapDisplayAllowed": false,
+        "userDownloadAllowed": false,
+        "officialPageLinkAllowed": false,
+        "binaryDownloaded": false,
+        "metadataInspected": false,
+        "note": "Der frühere Link-Abgleich identifizierte ein 2026-Asset; nicht als 2027-Strecke verwenden."
+      },
+      "dataQuality": [
+        "Abstiegs-Höhenmeter auf der 2027-Streckenseite nicht separat veröffentlicht.",
+        "Die GPX-Schaltfläche verweist laut vorherigem Link-Abgleich auf ein 2026-Asset.",
+        "Exakte Verpflegungs-km sind dem verlinkten Supply Plan vorbehalten."
+      ]
+    },
+    {
+      "routeId": "eiger-e16-16-950",
+      "catalogRouteId": "eiger-e16-16-950",
+      "name": "E16 – Pleasure Trail",
+      "code": "E16",
+      "date": "2027-07-17",
+      "startTimes": [
+        "09:00",
+        "09:30"
+      ],
+      "startLocation": "Grindelwald",
+      "finishLocation": "Grindelwald",
+      "distanceKm": 16,
+      "elevationGainM": 950,
+      "elevationLossM": null,
+      "maxTimeHours": 4,
+      "independentSummary": "Kürzere Rundstrecke in Richtung Wetterhorn. Der Anstieg führt bis Wittegg oberhalb von Bort auf etwa 1.600 m; danach verläuft die Route abwechslungsreich durch Wald, kleine Schluchten und Wiesen über Bort, Nodhalten und Holewang zurück nach Grindelwald.",
+      "terrain": "Waldwege, kleine Schluchten, Wiesen und alpine Trailabschnitte; konkrete Oberflächenanteile sind nicht veröffentlicht.",
+      "highlights": [
+        "Blick Richtung Wetterhorn",
+        "Wittegg oberhalb Bort auf ca. 1.600 m",
+        "Wald- und Schluchtpassagen",
+        "Abwechslungsreiche Wiesenwege",
+        "Abstieg nach Grindelwald"
+      ],
+      "aidStations": {
+        "status": "one_official_refreshment_checkpoint_named",
+        "checkpoints": [
+          "Bort"
+        ],
+        "drinkRule": "Mindestens 0,5 Liter Wasser mitführen; eigener Becher mindestens 15 cl, keine Einwegbecher."
+      },
+      "cutoff": {
+        "maxTimeHours": 4,
+        "checkpoints": [
+          {
+            "name": "Bort",
+            "time": "12:30"
+          },
+          {
+            "name": "Finish",
+            "time": "13:00 / 13:30"
+          }
+        ]
+      },
+      "map": {
+        "officialRoutePage": "https://eiger.utmb.world/races/E16",
+        "status": "map_plus_gpx_button_observed",
+        "directMapAssetUrlNotRetained": true
+      },
+      "elevationProfile": {
+        "officialButtonObserved": true,
+        "officialRoutePage": "https://eiger.utmb.world/races/E16"
+      },
+      "gpx": {
+        "officialDownloadButtonObserved": true,
+        "priorAssetVersion": "2024",
+        "current2027AssetVerified": false,
+        "permissionStatus": "not_granted",
+        "fetchAllowed": false,
+        "loadAllowed": false,
+        "importAllowed": false,
+        "storeAllowed": false,
+        "processAllowed": false,
+        "mapDisplayAllowed": false,
+        "userDownloadAllowed": false,
+        "officialPageLinkAllowed": false,
+        "binaryDownloaded": false,
+        "metadataInspected": false,
+        "note": "Der frühere Link-Abgleich identifizierte ein 2024-Asset; nicht als 2027-Strecke verwenden."
+      },
+      "dataQuality": [
+        "Die 2027-Seite nennt 950 hm; das Reglement 2026 nannte historisch 960 hm. Der 2026-Wert wird nicht als 2027-Datum übernommen.",
+        "Die GPX-Schaltfläche verweist laut vorherigem Link-Abgleich auf ein 2024-Asset."
+      ]
+    },
+    {
+      "routeId": "eiger-trail-surprise-15-800",
+      "catalogRouteId": "eiger-trail-surprise-15-800",
+      "name": "Trail Surprise",
+      "date": "2027-07-16",
+      "startTime": "12:30",
+      "startLocation": "Eventgelände Grindelwald",
+      "finishLocation": "Eventgelände Grindelwald",
+      "headlineDistanceKm": 15,
+      "headlineElevationGainM": 800,
+      "officialDistanceRangeKm": [
+        12,
+        18
+      ],
+      "officialElevationGainRangeM": [
+        500,
+        1000
+      ],
+      "maxTimeHours": 4,
+      "independentSummary": "Jährlich wechselnder Überraschungslauf auf weniger häufig genutzten Trails rund um Grindelwald. Die aktuelle Seite nennt im Kopf 15 km und 800 hm; die technische Beschreibung lässt je nach Ausgabe 12–18 km und 500–1.000 hm zu. Das konkrete Profil und die Lage des Verpflegungspostens werden erst drei Tage vor dem Start bekannt gegeben.",
+      "terrain": "Konkreter Verlauf und Untergrund für 2027 noch nicht veröffentlicht.",
+      "highlights": [
+        "Jährlich wechselnde Streckenführung",
+        "Weniger bekannte Trails rund um Grindelwald",
+        "Start und Ziel im Eventgelände"
+      ],
+      "aidStations": {
+        "status": "refreshment_point_announced_location_not_yet_published",
+        "publicationTiming": "3 days before race"
+      },
+      "cutoff": {
+        "maxTimeHours": 4,
+        "finishTime": "16:30"
+      },
+      "map": {
+        "officialRoutePage": "https://eiger.utmb.world/races/trail-surprise",
+        "status": "route_not_yet_published"
+      },
+      "elevationProfile": {
+        "officialButtonObserved": false,
+        "status": "published_three_days_before_race"
+      },
+      "gpx": {
+        "officialDownloadButtonObserved": false,
+        "current2027AssetVerified": false,
+        "permissionStatus": "not_granted",
+        "fetchAllowed": false,
+        "loadAllowed": false,
+        "importAllowed": false,
+        "storeAllowed": false,
+        "processAllowed": false,
+        "mapDisplayAllowed": false,
+        "userDownloadAllowed": false,
+        "officialPageLinkAllowed": false,
+        "binaryDownloaded": false,
+        "metadataInspected": false,
+        "note": "Konkrete Strecke wird erst drei Tage vor dem Start veröffentlicht; derzeit kein GPX-Link festgestellt."
+      },
+      "dataQuality": [
+        "15 km / 800 hm im Seitenkopf gegenüber einer offiziellen Spanne von 12–18 km / 500–1.000 hm.",
+        "Konkreter Streckenverlauf, Profil und Verpflegungsort noch nicht veröffentlicht."
+      ]
+    },
+    {
+      "routeId": "eiger-kids-race-2027",
+      "catalogRouteId": "eiger-kids-race-2027",
+      "name": "Kids Race",
+      "date": "2027-07-16",
+      "startLocation": "Eventgelände Grindelwald",
+      "finishLocation": "Eventgelände Grindelwald",
+      "distanceKm": null,
+      "distanceVariants": [
+        {
+          "category": "Minis",
+          "ageYears": "2021–2023",
+          "distanceM": 350,
+          "startTime": "16:50"
+        },
+        {
+          "category": "Rookies",
+          "ageYears": "2018–2020",
+          "distanceM": 350,
+          "startTime": "17:05"
+        },
+        {
+          "category": "Youngsters",
+          "ageYears": "2014–2017",
+          "distanceM": 950,
+          "startTime": "17:20"
+        }
+      ],
+      "pageHeaderDistanceKm": 0.3,
+      "pageHeaderElevationGainM": 100,
+      "maxAllowedRaceTimeMinutes": 15,
+      "independentSummary": "Kinderlauf im Eventgelände vor der Willkommenszeremonie. Minis und Rookies laufen ungefähr 350 m, Youngsters ungefähr 950 m. Die Kinder müssen die Strecke selbstständig absolvieren; Begleitung durch Erwachsene auf der Laufstrecke ist nicht erlaubt.",
+      "terrain": "Kurzer Kinderkurs im Eventgelände; Untergrund und Höhenprofil der einzelnen Altersrunden nicht beschrieben.",
+      "highlights": [
+        "Drei Alterskategorien",
+        "Start vor vielen Zuschauern",
+        "Kleines Erinnerungsgeschenk und Glace für alle Teilnehmenden"
+      ],
+      "aidStations": {
+        "status": "not_published_not_applicable_to_short_kids_course"
+      },
+      "cutoff": {
+        "maxTimeMinutes": 15,
+        "status": "generic_page_header_only_category_specific_limits_not_published"
+      },
+      "map": {
+        "officialRoutePage": "https://eiger.utmb.world/races/kids-race",
+        "status": "route_map_image_observed_no_downloadable_map_url_retained"
+      },
+      "elevationProfile": {
+        "officialButtonObserved": false,
+        "status": "not_published"
+      },
+      "gpx": {
+        "officialDownloadButtonObserved": false,
+        "current2027AssetVerified": false,
+        "permissionStatus": "not_granted",
+        "fetchAllowed": false,
+        "loadAllowed": false,
+        "importAllowed": false,
+        "storeAllowed": false,
+        "processAllowed": false,
+        "mapDisplayAllowed": false,
+        "userDownloadAllowed": false,
+        "officialPageLinkAllowed": false,
+        "binaryDownloaded": false,
+        "metadataInspected": false,
+        "note": "Kein GPX-Download auf der Kids-Seite beobachtet; Default-Deny bleibt dennoch aktiv."
+      },
+      "dataQuality": [
+        "Seitenkopf nennt 0,3 km / 100 hm+ und 16:30 als generische Kennzahlen; die Kategorieabschnitte nennen 350 m bzw. 950 m und konkrete Starts 16:50/17:05/17:20.",
+        "100 hm sind nicht als kategoriespezifischer Wert bestätigt.",
+        "Keine GPX-Datei oder Höhenprofilseite veröffentlicht."
+      ]
+    }
+  ],
+  "catalogReconciliation": {
+    "mainBranchEventId": "eiger-ultratrail",
+    "mainBranchEventPeriod": {
+      "start": "2027-07-14",
+      "end": "2027-07-18"
+    },
+    "routeIdMappingMatchesCatalog": true,
+    "existingRouteIdsPreserved": true,
+    "newRouteIdsCreated": false,
+    "eventDatesChanged": false,
+    "note": "Die sieben vorhandenen routeIds werden nur angereichert. Es werden keine Route-IDs dupliziert und keine bestehenden event-dates.json-Werte geändert."
+  },
+  "safetyAndRights": {
+    "winterSafetyNotice": "Der Veranstalter erklärt, dass E16, E35, E51 und E101 nach dem ersten Schneefall nicht mehr als Trailrunning-Strecken begehbar sind. Sommerwege und Bergwege sind im Winter nicht unterhalten oder gesichert; Lawinen- und Absturzgefahr besteht. Das ist ein saisonaler Sicherheitsvermerk, kein GPX-Downloadverbot.",
+    "protectedAssetsCopied": false,
+    "gpxFilesDownloaded": false,
+    "gpxMetadataInspected": false,
+    "currentAllRoutesGpxDenied": true,
+    "runtimeGateImplementedInThisPackage": false,
+    "note": "Dieses Paket ist ein Recherche- und Integrationsentwurf. Es aktiviert keine produktive Laufzeitsperre; die technische App-Gate-Integration muss separat auf dem aktuellen main umgesetzt und getestet werden."
+  },
+  "unresolvedQuestions": [
+    "Ist die maßgebliche E250-Distanz 261 km (Seitenkopf) oder 250 km (Beschreibungstext)?",
+    "Welcher Kandersteg-Cut-off gilt auf der E250: 93:00 (englische Seite) oder 21:00 (deutsche Seite)?",
+    "Sind die verlinkten GPX-Dateien für E250/E101/E51/E35 (Asset-Jahr 2026) und E16 (Asset-Jahr 2024) historische Dateien, und wann werden aktuelle 2027-Dateien bereitgestellt?",
+    "Welche Partei ist für die Lizenzierung von Streckentexten, Karten, Höhenprofilen, GPX-Dateien, Eventmarken und Grafiken jeweils berechtigt?",
+    "Gilt die allgemeine Rechtefreigabe des Veranstalters auch für die interaktive E250-Karte auf eut.ourheritage.ch, oder ist eine separate Zustimmung des Kartenanbieters erforderlich?",
+    "Wie sind die generischen Kids-Race-Seitenkopfwerte 0,3 km / 100 hm+ im Verhältnis zu 350 m und 950 m je Kategorie zu verstehen?"
+  ]
+}
