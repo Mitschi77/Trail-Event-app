@@ -103,7 +103,9 @@ if (!html.includes("function updatePersonalUtmbIndexVisibility()") ||
 if (!html.includes("if(cloudUser?.id===user.id&&cloudReady){const authForm=document.getElementById('cloudAuthForm'),accountActions=document.getElementById('cloudAccountActions');") ||
     !html.includes("if(authForm)authForm.hidden=true;if(accountActions)accountActions.hidden=false;setCloudProfileIndicator(true);") ||
     !html.includes("async function connectPlannerCloud(){const authForm=document.getElementById('cloudAuthForm'),accountActions=document.getElementById('cloudAccountActions');setCloudProfileIndicator(!!cloudUser);") ||
-    !html.includes("if(authForm)authForm.hidden=false;if(accountActions)accountActions.hidden=true;cloudMessage('Nicht angemeldet.")) {
+    !html.includes("if(authForm)authForm.hidden=false;if(accountActions)accountActions.hidden=true;cloudMessage('Nicht angemeldet.") ||
+    !html.includes("id=\"cloudAccountIdentity\"") ||
+    !html.includes("identity.textContent='Angemeldet als '+(user.email||'dein Konto')")) {
   throw new Error("Account menu must preserve authenticated UI across reconnects and only show login fields when no session exists.");
 }
 
