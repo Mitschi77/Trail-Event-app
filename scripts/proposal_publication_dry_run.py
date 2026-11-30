@@ -119,8 +119,8 @@ def classify(rows, event_by_id, route_to_event):
                     review("Event-ID oder Strecken-ID fehlt bzw. ist kein Textwert.")
                 if isinstance(route_id, str) and route_id in route_to_event:
                     review("Strecken-ID existiert bereits im öffentlichen Katalog.")
-                parent_exists = event_id in event_by_id
-                parent_proposed = bool(event_id and proposed_events.get(event_id))
+                parent_exists = isinstance(event_id, str) and event_id in event_by_id
+                parent_proposed = bool(isinstance(event_id, str) and proposed_events.get(event_id))
                 if not parent_exists and not parent_proposed:
                     review("Eltern-Event-ID lässt sich weder im Katalog noch unter den mitgelieferten neuen Events auflösen.")
                 elif parent_proposed and not parent_exists:
