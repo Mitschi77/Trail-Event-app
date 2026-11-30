@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 
 const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+const contourSvg = await readFile(new URL("../mont-blanc-contours.svg", import.meta.url), "utf8");
 const pushFunction = await readFile(
   new URL("../supabase/functions/send-event-review-push/index.ts", import.meta.url),
   "utf8"
@@ -116,6 +117,21 @@ if (!html.includes("northboundLoggedOut") || !html.includes("event.persisted") |
   throw new Error("Logout must prevent private pages from reappearing from the browser back-forward cache.");
 }
 
+
+if (!html.includes("url('./mont-blanc-contours.svg')") ||
+    html.includes("M-80 75 C80 5") ||
+    html.includes("M-100 55 C40 -5")) {
+  throw new Error("The page background must use the dedicated Mont Blanc contour artwork, not decorative wave paths.");
+}
+if (!contourSvg.includes("Mont Blanc massif") ||
+    (contourSvg.match(/<path/g) || []).length < 10 ||
+    (contourSvg.match(/Z\"?\s*\/>/g) || []).length < 8) {
+  throw new Error("Mont Blanc background must contain multiple closed topographic contour lines.");
+}
+if (!html.includes("identity.textContent='Angemeldet als '+(user.email||'dein Konto')") ||
+    !html.includes("if(authForm)authForm.hidden=true;if(accountActions)accountActions.hidden=false;setCloudProfileIndicator(true);")) {
+  throw new Error("The authenticated account menu must display the signed-in identity and hide the login form.");
+}
 
 if (!html.includes("function plannerAccountBackupKey(userId)")) {
   throw new Error("Account-specific local planner backups are missing.");
