@@ -157,3 +157,28 @@ Die Feldnamen-Inventur zeigt, dass eine generische Patch-Funktion nicht sicher w
 Die Zielreferenzen sind bei den Feldänderungen zwar überwiegend vorhanden (Event- und Datenkorrekturen mit Event-ID; Routenänderungen mit Event- und Routen-ID), müssen aber zur Laufzeit gegen den veröffentlichten Katalog aufgelöst werden. Unbekannte oder zusammengesetzte Feldnamen, fehlende Referenzen, Konflikte mit manuell gepflegten Feldern und Sonderformen bleiben in manueller Prüfung. Die Patch-Allowlist wird erst nach Abgleich mit dem tatsächlichen Event-/Routen-Datenvertrag festgelegt.
 
 **Folgerung:** Die strukturelle Mindestfeldprüfung reduziert die Kandidatenzahl deutlich. Für die spätere Veröffentlichung braucht es zusätzlich einen typisierten Normalisierer, Schema- und Referenztests sowie einen Dry-Run, der pro Vorschlag die konkrete Änderung und mögliche Konflikte zeigt. Bis dahin bleibt jeder Vorschlag unveröffentlicht.
+
+
+## Dritte Validierungsstufe: Abgleich mit dem tatsächlichen Katalog (30.11.2026)
+
+Für den Abgleich wurde der vollständige `const EVENTS=[...]`-Block aus dem Branch-Stand von `index.html` ausgelesen und als JSON-Struktur ausgewertet. Das ist derselbe statische Katalog, den das Frontend derzeit ausliefert.
+
+- Katalogbestand: **335 Events mit stabiler Event-ID und 603 Strecken mit stabiler Strecken-ID**; in beiden Mengen waren die IDs innerhalb des Katalogs eindeutig.
+- `data_correction`: Alle 177 Vorschläge besitzen sowohl eine auflösbare Event-ID als auch eine auflösbare Strecken-ID im aktuellen Katalog.
+- `event_change`: 44 von 49 Event-Referenzen lösen auf; 5 Event-IDs fehlen im aktuellen Katalog. Diese 5 dürfen nicht automatisch angewendet werden.
+- `route_change`: 169 von 220 Strecken-Referenzen lösen auf; 51 Strecken-IDs fehlen. Diese 51 benötigen manuelle Zuordnung oder Korrektur.
+- `new_event`: Bei 16 der 334 Vorschläge entspricht die vorgeschlagene Event-ID bereits einer Event-ID im aktuellen Katalog. Das sind mögliche Dubletten bzw. Änderungen an bestehenden Events und keine automatisch anzulegenden neuen Events.
+- `new_route`: 468 Vorschläge enthalten eine `routeId`; diese IDs kollidieren nicht mit den aktuell veröffentlichten Strecken-IDs. Die Eltern-Event-Zuordnung ist jedoch nicht einheitlich: teils steht sie in `payload.eventId`, teils in `proposedValue.eventId`. Die Referenz muss deshalb pro Vorschlag aus beiden zulässigen Stellen normalisiert und anschließend gegen den Katalog oder ein im selben Veröffentlichungsbatch neu angelegtes Event geprüft werden. Ein fehlender Treffer im bestehenden Katalog ist bei einer neuen Veranstaltung nicht automatisch ein Fehler, aber ohne auflösbare Eltern-ID ein Blocker.
+
+### Konsequenz für die Veröffentlichung
+
+Der Katalogabgleich ist ein zusätzlicher Dry-Run-Schritt und keine Freigabe zur Übernahme. Die Implementierung muss vor jedem Schreibvorgang:
+
+1. die Event- und Strecken-ID aus dem typisierten Payload-Vertrag normalisieren;
+2. bestehende Ziele von neuen Zielen unterscheiden;
+3. neue Strecken auf ein vorhandenes Event oder ein im selben atomaren Vorgang neu angelegtes Event beziehen;
+4. mögliche Event-Dubletten (hier mindestens 16 ID-Kollisionen) blockieren und als Update-/Duplikatfall prüfen;
+5. fehlende Event-/Streckenreferenzen (5 Eventänderungen und 51 Streckenänderungen) in die manuelle Klärung leiten;
+6. bei Datenkorrekturen trotz der derzeit vollständigen ID-Auflösung zusätzlich die Feld-Allowlist und Wertebereiche prüfen.
+
+Die Abfrage war ausschließlich lesend. Es wurden weder Vorschläge geändert noch Events oder Strecken veröffentlicht.
