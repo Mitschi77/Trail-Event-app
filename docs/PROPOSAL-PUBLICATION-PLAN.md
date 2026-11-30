@@ -71,3 +71,15 @@ Freigegebene Vorschläge sollen nach einer expliziten Veröffentlichung in den �
 - Wiederholte Aufrufe erzeugen keine Duplikate.
 - Bestehende Events und Strecken bleiben bei nicht betroffenen Feldern unverändert.
 - UI-Status „Veröffentlicht“ erscheint erst nach erfolgreicher Datenübernahme und bestätigtem Release.
+
+
+## Ergänzende Payload-Inventur aus der Produktivdatenbank
+
+Die Payloads sind derzeit nicht einheitlich genug für eine pauschale Übernahme:
+
+- `new_event`: 334 freigegebene Datensätze, aber nur 262 Payloads enthalten das Objekt `event`; weitere Datensätze verwenden andere Felder wie `eventId`, `proposedValue` oder abweichende Formen.
+- `new_route`: 470 freigegebene Datensätze; die Payloads enthalten überwiegend `proposedValue`, vereinzelt aber auch ein separates `route`-Objekt.
+- `data_correction`: 177 freigegebene Datensätze mit gemischten Formen aus `field`, `newValue`, `proposedValue`, `routeId` und weiteren Metadaten.
+- `event_change` und `route_change`: Feldänderungen und strukturierte `proposedValue`-Objekte kommen nebeneinander vor.
+
+Daraus folgt: Vor einer automatischen Veröffentlichung muss jede einzelne freigegebene Payload klassifiziert und gegen einen typisierten Vertrag geprüft werden. Unbekannte oder mehrdeutige Payloads müssen in einer Fehler-/Klärungswarteschlange bleiben; sie dürfen nicht stillschweigend übersprungen oder pauschal in den Eventbestand geschrieben werden.
