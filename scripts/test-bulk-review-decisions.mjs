@@ -55,12 +55,12 @@ for (const count of [1, 50, 51, 251]) {
   const expectedSizes = Array.from({ length: Math.ceil(count / 50) }, (_, i) => Math.min(50, count - i * 50));
   assert.deepEqual(result.calls.map(call => call.ids.length), expectedSizes, count + " selections must be processed in batches of at most 50");
   assert.ok(result.calls.every(call => call.payload.status === "approved" && call.payload.decided_by === "owner-test"));
-  assert.deepEqual(result.selection, [], "selection clears only after all batches succeed");
+  assert.equal(result.selection.length, 0, "selection clears only after all batches succeed");
   assert.equal(result.rendered, 1);
   assert.equal(result.alerts.length, 0);
 }
 {
-  const result = await run(["a", "a", "", null, "b"]);
+  const result = await run(["a", "a", "", "   ", null, undefined, "b"]);
   assert.deepEqual(result.calls.map(call => call.ids), [["a", "b"]], "IDs must be stringified, filtered and deduplicated");
 }
 {
