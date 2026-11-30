@@ -92,9 +92,12 @@ if (!logoutCode.includes("CLOUD_KEYS") || !logoutCode.includes("trailPlannerAcco
 }
 if (!html.includes("function updatePersonalUtmbIndexVisibility()") ||
     !html.includes("personalUtmbIndexStat") ||
-    !html.includes("if(!(cloudUser&&cloudReady))") ||
-    !html.includes("deine persönliche Saisonplanung, Laufhistorie und deinen UTMB Index zu sehen")) {
-  throw new Error("Logged-out cockpit must not expose personal race planning, running history, or UTMB Index.");
+    !html.includes("visible=Boolean(cloudUser);") ||
+    !html.includes("if(!cloudUser){") ||
+    !html.includes("Du bist angemeldet. Deine persönlichen Saison- und Laufdaten werden gerade geladen") ||
+    !html.includes("if(event==='SIGNED_IN'&&session?.user){") ||
+    !html.includes("activateCloudUser(session.user)")) {
+  throw new Error("Auth state must restore the signed-in cockpit and UTMB Index without exposing private data when signed out.");
 }
 
 if (!html.includes("northboundLoggedOut") || !html.includes("event.persisted") ||
