@@ -61,6 +61,15 @@ if (!html.includes("const PRE_RESTORE_DB_NAME='trail-event-local-backups-v1'") |
 if (!html.includes("async function readPreRestoreBackup()") || !html.includes("backup=await readPreRestoreBackup()") || !html.includes("if(indexedBackup)return indexedBackup;const legacy=localStorage.getItem")) {
   throw new Error("The pre-restore backup export must read the IndexedDB snapshot, with legacy fallback.");
 }
+const cloudActivationStart = html.indexOf("async function activateCloudUserInternal(user)");
+const cloudActivationEnd = html.indexOf("async function plannerLogin(e)", cloudActivationStart);
+const cloudActivationCode = cloudActivationStart >= 0 && cloudActivationEnd > cloudActivationStart ? html.slice(cloudActivationStart, cloudActivationEnd) : "";
+if ((cloudActivationCode.match(/await savePreRestoreBackup\(\{createdAt:new Date\(\)\.toISOString\(\),keys:local\}\)/g) || []).length !== 2 ||
+    cloudActivationCode.includes("localStorage.setItem('trailEventPreRestoreBackup',JSON.stringify({createdAt:new Date().toISOString(),keys:local}))") ||
+    !cloudActivationCode.includes("lokale Vorher-Sicherung in IndexedDB fehlgeschlagen") ||
+    !cloudActivationCode.includes("Lokale Daten bleiben unverändert")) {
+  throw new Error("Automatic cloud reconciliation must save both pre-apply snapshots in IndexedDB, not localStorage, and preserve local data on backup failure.");
+}
 const restoreStart = html.indexOf("async function useCloudDataLocally()");
 const restoreEnd = html.indexOf("function setCloudProfileIndicator", restoreStart);
 const restoreCode = restoreStart >= 0 && restoreEnd > restoreStart ? html.slice(restoreStart, restoreEnd) : "";
