@@ -107,3 +107,29 @@ Die erneute Aggregation der tatsächlichen JSON-Objektschlüssel bestätigt, das
 - Vor jeder Übernahme ist zusätzlich der Payload-Inhalt zu validieren (JSON-Typen, leere Werte, Zahlen-/Datumsbereiche, URL-Schema, Referenzintegrität und Dubletten). Schlüsselhäufigkeiten allein rechtfertigen keine Veröffentlichung.
 
 **Implementierungsentscheidung:** Zuerst wird ein read-only Klassifizierer mit Ergebnis `valid`, `needs_review` oder `unsupported` gebaut und gegen alle 1.250 freigegebenen Datensätze ausgeführt. Erst nach manueller Prüfung der Klassifizierer-Ergebnisse darf eine Schreibfunktion folgen. Dieser Schritt verändert keine Produktivdaten.
+
+
+## Reproduzierbare Read-only-Formklassifizierung
+
+Unter `scripts/audit-approved-proposal-shapes.sql` liegt jetzt eine wiederholbare, ausschließlich lesende SQL-Abfrage. Sie klassifiziert nur die äußere Payload-Form; `candidate` bedeutet ausdrücklich **nicht**, dass Pflichtfelder, Werte, Referenzen oder Quellen bereits fachlich gültig sind.
+
+Ausführung gegen die Produktivdatenbank am 30.11.2026 ergab:
+
+| Typ | Formklasse | Anzahl |
+|---|---|---:|
+| `new_event` | `event_object_candidate` | 261 |
+| `new_event` | `proposed_value_candidate` | 70 |
+| `new_event` | `unsupported_shape` | 3 |
+| `new_route` | `proposed_value_candidate` | 449 |
+| `new_route` | `route_object_candidate` | 2 |
+| `new_route` | `unsupported_shape` | 19 |
+| `event_change` | `field_patch_candidate` | 31 |
+| `event_change` | `proposed_value_candidate` | 17 |
+| `event_change` | `unsupported_shape` | 1 |
+| `route_change` | `field_patch_candidate` | 64 |
+| `route_change` | `proposed_value_candidate` | 154 |
+| `route_change` | `unsupported_shape` | 2 |
+| `data_correction` | `field_patch_candidate` | 159 |
+| `data_correction` | `proposed_value_candidate` | 18 |
+
+Damit sind 25 Vorschläge bereits auf Ebene der äußeren Form nicht eindeutig dem vorgesehenen Vertrag zuzuordnen (3 neue Events, 19 neue Strecken, 1 Eventänderung und 2 Streckenänderungen). Diese bleiben zwingend in manueller Klärung. Die übrigen 1.225 sind lediglich Form-Kandidaten und benötigen noch die vollständige Feld-, Referenz-, Wertebereichs-, Quellen- und Dublettenprüfung. Die Abfrage hat keinerlei Schreiboperationen ausgeführt.
