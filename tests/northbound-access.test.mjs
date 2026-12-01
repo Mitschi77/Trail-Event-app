@@ -1,0 +1,55 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const [html, edge, migration] = await Promise.all([
+  readFile(new URL("../index.html", import.meta.url), "utf8"),
+  readFile(new URL("../supabase/functions/manage-northbound-access/index.ts", import.meta.url), "utf8"),
+  readFile(new URL("../supabase/migrations/20261201100000_northbound_manual_account_approval.sql", import.meta.url), "utf8"),
+]);
+
+test("registration requests approval and enforces a 12-character password", () => {
+  assert.match(html, /NORTHBOUND_REGISTRATION_MODE\s*=\s*'approval'/);
+  assert.match(html, /password\.length\s*<\s*12/);
+  assert.match(html, /mindestens 12 Zeichen/);
+});
+
+test("pending signup never activates planner data", () => {
+  assert.match(html, /if\(data\.session&&data\.user\)\{await northboundShowPending\(\);await cloudClient\.auth\.signOut\(\{scope:'local'\}\);\}/);
+  assert.match(html, /async function northboundShowPending\(\)/);
+});
+
+test("restored and newly signed-in sessions are checked before activation", () => {
+  assert.match(html, /const access=await northboundCheckAccess\(data\.session\.user\)/);
+  assert.match(html, /const access=await northboundCheckAccess\(session\.user\)/);
+  assert.match(html, /if\(access\.status!=='approved'\)/);
+});
+
+test("owner queue is guarded in the UI and on the server", () => {
+  assert.match(html, /if\(!panel\|\|!list\|\|!isReviewOwner\(\)\)return/);
+  assert.match(edge, /if \(caller\.id !== OWNER_ID\)/);
+  assert.match(edge, /callerClient\.auth\.getUser\(token\)/);
+});
+
+test("server requires confirmed email and only approves pending accounts", () => {
+  assert.match(edge, /target\.app_metadata\?\.northbound_access !== "pending"/);
+  assert.match(edge, /body\.action === "approve" && !target\.email_confirmed_at/);
+  assert.match(edge, /northbound_reviewed_by: OWNER_ID/);
+});
+
+test("database defaults new accounts to pending and checks server-maintained app metadata", () => {
+  assert.match(migration, /jsonb_build_object\('northbound_access', 'pending'\)/);
+  assert.match(migration, /raw_app_meta_data ->> 'northbound_access' = 'approved'/);
+  assert.match(migration, /create policy northbound_approved_access_required[\s\S]*?as restrictive/);
+  assert.match(migration, /create policy northbound_approved_storage_access_required[\s\S]*?as restrictive/);
+});
+
+test("owner identity is consistent across browser, Edge Function and database policy", () => {
+  const ids = [
+    html.match(/REVIEW_OWNER_ID\s*=\s*['"]([0-9a-f-]{36})['"]/i)?.[1],
+    edge.match(/const OWNER_ID = "([0-9a-f-]{36})"/i)?.[1],
+    migration.match(/auth\.uid\(\) = '([0-9a-f-]{36})'::uuid/i)?.[1],
+  ];
+  assert.ok(ids.every(Boolean), "owner ID must be explicitly defined in all three layers");
+  assert.equal(new Set(ids).size, 1, "owner ID differs between application layers");
+});
