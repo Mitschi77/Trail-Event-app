@@ -7,31 +7,39 @@ const corsHeaders = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
-async function listUserFiles(admin: any, userId: string) {
+async function listUserFiles(admin: any, bucket: string, prefix: string) {
   const files: string[] = [];
-  const walk = async (prefix: string): Promise<void> => {
+  const walk = async (folder: string): Promise<void> => {
     let offset = 0;
     while (true) {
       const { data, error } = await admin.storage
-        .from("trail-private-documents")
-        .list(prefix, { limit: 100, offset, sortBy: { column: "name", order: "asc" } });
-      if (error) throw new Error("Private Dokumente konnten nicht vollständig ermittelt werden.");
+        .from(bucket)
+        .list(folder, { limit: 100, offset, sortBy: { column: "name", order: "asc" } });
+      if (error) throw new Error("Private Dateien konnten nicht vollständig ermittelt werden.");
       const entries = data || [];
       for (const entry of entries) {
         if (!entry.name || entry.name === "." || entry.name === "..") continue;
-        const path = prefix ? prefix + "/" + entry.name : entry.name;
+        const objectPath = folder ? folder + "/" + entry.name : entry.name;
         if (entry.id === null || entry.metadata === null) {
-          await walk(path);
+          await walk(objectPath);
         } else {
-          files.push(path);
+          files.push(objectPath);
         }
       }
       if (entries.length < 100) break;
       offset += entries.length;
     }
   };
-  await walk(userId);
+  await walk(prefix);
   return files;
+}
+
+async function removeStorageFiles(admin: any, bucket: string, files: string[]) {
+  for (let offset = 0; offset < files.length; offset += 100) {
+    const batch = files.slice(offset, offset + 100);
+    const { error } = await admin.storage.from(bucket).remove(batch);
+    if (error) throw new Error("Private Dateien konnten nicht vollständig gelöscht werden.");
+  }
 }
 
 Deno.serve(async (req: Request) => {
@@ -74,23 +82,61 @@ Deno.serve(async (req: Request) => {
   });
 
   try {
-    // Storage objects are not removed automatically with the Auth user.
-    // Only the current user's own folder is enumerated and deleted.
-    const files = await listUserFiles(admin, user.id);
-    for (let offset = 0; offset < files.length; offset += 100) {
-      const batch = files.slice(offset, offset + 100);
-      const { error } = await admin.storage.from("trail-private-documents").remove(batch);
-      if (error) throw new Error("Private Buchungs- und E-Mail-Belege konnten nicht vollständig gelöscht werden.");
+    const privateFiles = await listUserFiles(admin, "trail-private-documents", user.id);
+    const { data: communityAssets, error: assetLookupError } = await admin
+      .from("community_trail_assets")
+      .select("bucket_id,storage_path")
+      .eq("owner_id", user.id);
+    if (assetLookupError) throw new Error("Community-Dateien konnten nicht vollständig ermittelt werden.");
+
+    const communityFiles = (communityAssets || [])
+      .filter((asset: any) => asset.bucket_id === "community-trail-assets" && typeof asset.storage_path === "string")
+      .map((asset: any) => asset.storage_path);
+
+    await removeStorageFiles(admin, "trail-private-documents", privateFiles);
+    await removeStorageFiles(admin, "community-trail-assets", communityFiles);
+
+    const remainingPrivateFiles = await listUserFiles(admin, "trail-private-documents", user.id);
+    if (remainingPrivateFiles.length) {
+      throw new Error("Es sind noch private Buchungs- oder E-Mail-Belege vorhanden. Das Konto wurde deshalb nicht gelöscht.");
     }
 
-    const remaining = await listUserFiles(admin, user.id);
-    if (remaining.length) {
-      throw new Error("Es sind noch private Dateien vorhanden. Das Konto wurde deshalb nicht gelöscht.");
+    const { data: remainingAssets, error: remainingAssetsError } = await admin
+      .from("community_trail_assets")
+      .select("storage_path")
+      .eq("owner_id", user.id);
+    if (remainingAssetsError || (remainingAssets || []).length) {
+      throw new Error("Es sind noch Community-Dateieinträge vorhanden. Das Konto wurde deshalb nicht gelöscht.");
     }
+
+    // Remove explicit activity links first: their FK to strava_activities is RESTRICT.
+    const { error: raceLinksError } = await admin
+      .from("strava_race_activity_links")
+      .delete()
+      .eq("user_id", user.id);
+    if (raceLinksError) throw new Error("Strava-Wettkampfzuordnungen konnten nicht vollständig gelöscht werden.");
+
+    // Keep published/reviewed proposal records intact while removing the account reference.
+    const { error: decidedError } = await admin
+      .from("event_change_proposals")
+      .update({ decided_by: null })
+      .eq("decided_by", user.id);
+    if (decidedError) throw new Error("Prüfverweise konnten nicht anonymisiert werden.");
+
+    const { error: publishedError } = await admin
+      .from("event_change_proposals")
+      .update({ published_by: null })
+      .eq("published_by", user.id);
+    if (publishedError) throw new Error("Veröffentlichungsverweise konnten nicht anonymisiert werden.");
 
     const { error: deleteError } = await admin.auth.admin.deleteUser(user.id);
     if (deleteError) throw new Error("Konto konnte nicht gelöscht werden.");
-    return new Response(JSON.stringify({ success: true, deleted_private_files: files.length }), {
+
+    return new Response(JSON.stringify({
+      success: true,
+      deleted_private_files: privateFiles.length,
+      deleted_community_files: communityFiles.length,
+    }), {
       status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (error) {
