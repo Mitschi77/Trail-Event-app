@@ -122,6 +122,7 @@ test("account deletion removes only the user's private Storage files before dele
 test("account deletion removes community assets and restricted Strava race links first", () => {
   assert.match(deleteAccount, /\.from\("community_trail_assets"\)/);
   assert.match(deleteAccount, /\.from\("community-trail-assets"\)/);
+  assert.match(deleteAccount, /\.from\("community_trail_assets"\)[\s\S]*?\.delete\(\)/);
   assert.match(deleteAccount, /\.from\("strava_race_activity_links"\)[\s\S]*?\.delete\(\)/);
   assert.match(deleteAccount, /\.update\(\{ decided_by: null \}\)/);
   assert.match(deleteAccount, /\.update\(\{ published_by: null \}\)/);
