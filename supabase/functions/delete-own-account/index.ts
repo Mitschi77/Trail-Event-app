@@ -82,7 +82,6 @@ Deno.serve(async (req: Request) => {
   });
 
   try {
-    // Collect and remove both private booking/email documents and community assets.
     const privateFiles = await listUserFiles(admin, "trail-private-documents", user.id);
     const { data: communityAssets, error: assetLookupError } = await admin
       .from("community_trail_assets")
@@ -90,9 +89,14 @@ Deno.serve(async (req: Request) => {
       .eq("owner_id", user.id);
     if (assetLookupError) throw new Error("Community-Dateien konnten nicht vollständig ermittelt werden.");
 
-    const communityFiles = (communityAssets || [])
+    const communityMetadataFiles = (communityAssets || [])
       .filter((asset: any) => asset.bucket_id === "community-trail-assets" && typeof asset.storage_path === "string")
       .map((asset: any) => asset.storage_path);
+
+    // Community uploads use the authenticated user's ID as their Storage prefix.
+    // Scan the whole prefix as well as metadata so orphaned objects are not left behind.
+    const communityStorageFiles = await listUserFiles(admin, "community-trail-assets", user.id);
+    const communityFiles = Array.from(new Set([...communityStorageFiles, ...communityMetadataFiles]));
 
     await removeStorageFiles(admin, "trail-private-documents", privateFiles);
     await removeStorageFiles(admin, "community-trail-assets", communityFiles);
@@ -106,6 +110,10 @@ Deno.serve(async (req: Request) => {
     const remainingPrivateFiles = await listUserFiles(admin, "trail-private-documents", user.id);
     if (remainingPrivateFiles.length) {
       throw new Error("Es sind noch private Buchungs- oder E-Mail-Belege vorhanden. Das Konto wurde deshalb nicht gelöscht.");
+    }
+    const remainingCommunityFiles = await listUserFiles(admin, "community-trail-assets", user.id);
+    if (remainingCommunityFiles.length) {
+      throw new Error("Es sind noch Community-Dateien im Storage vorhanden. Das Konto wurde deshalb nicht gelöscht.");
     }
 
     const { data: remainingAssets, error: remainingAssetsError } = await admin
@@ -136,8 +144,6 @@ Deno.serve(async (req: Request) => {
       .eq("published_by", user.id);
     if (publishedError) throw new Error("Veröffentlichungsverweise konnten nicht anonymisiert werden.");
 
-    // Remaining user-owned rows are removed by their verified ON DELETE CASCADE
-    // foreign keys when the Auth account is deleted.
     const { error: deleteError } = await admin.auth.admin.deleteUser(user.id);
     if (deleteError) throw new Error("Konto konnte nicht gelöscht werden.");
 
