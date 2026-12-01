@@ -98,3 +98,13 @@ test("registration confirmation redirects to the NORTHBOUND custom domain", () =
   assert.match(html, /emailRedirectTo:'https:\/\/northbound-endurance\.de\//);
   assert.doesNotMatch(html, /emailRedirectTo:'https:\/\/mitschi77\.github\.io\/Trail-Event-app\//);
 });
+
+
+test("account approval Edge Function allows only the configured NORTHBOUND origins", () => {
+  assert.match(edge, /"https:\\/\\/northbound-endurance\\.de"/);
+  assert.match(edge, /"https:\\/\\/www\\.northbound-endurance\\.de"/);
+  assert.match(edge, /"https:\\/\\/mitschi77\\.github\\.io"/);
+  assert.match(edge, /allowedOrigins\\.has\\(origin\\)/);
+  assert.match(edge, /corsHeadersFor\\(req\\)/);
+  assert.doesNotMatch(edge, /"Access-Control-Allow-Origin": "https:\\/\\/mitschi77\\.github\\.io"/);
+});
