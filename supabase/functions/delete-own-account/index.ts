@@ -7,7 +7,7 @@ const corsHeaders = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
-async function listUserFiles(admin: ReturnType<typeof createClient>, userId: string) {
+async function listUserFiles(admin: any, userId: string) {
   const files: string[] = [];
   const walk = async (prefix: string): Promise<void> => {
     let offset = 0;
