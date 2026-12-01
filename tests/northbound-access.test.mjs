@@ -192,3 +192,35 @@ test("account switching preserves private booking documents in the correct accou
   assert.ok(keys.includes("'trailPrivateInvoices'"));
   assert.ok(keys.includes("'trailPrivateTravelCosts'"));
 });
+
+
+test("Strava activity and route caches are cleared between accounts and on logout", () => {
+  assert.ok(html.includes("function resetStravaUserData()"));
+  const resetStart=html.indexOf("function resetStravaUserData()");
+  const resetEnd=html.indexOf("async function loadStravaRoutePreview",resetStart);
+  const reset=html.slice(resetStart,resetEnd);
+  assert.ok(reset.includes("stravaDataGeneration++"));
+  assert.ok(reset.includes("stravaActivityCache=[]"));
+  assert.ok(reset.includes("stravaRoutePreviewCache.clear()"));
+  assert.ok(reset.includes("stravaRoutePreviewMaps.clear()"));
+  assert.ok(reset.includes("map.remove()"));
+  const switchingStart=html.indexOf("function switchPlannerAccountData(previousUserId,nextUserId)");
+  const switchingEnd=html.indexOf("let cloudActivationInFlight",switchingStart);
+  assert.ok(html.slice(switchingStart,switchingEnd).includes("resetStravaUserData()"));
+  const logoutStart=html.indexOf("async function clearPersonalDeviceDataAfterLogout()");
+  const logoutEnd=html.indexOf("async function plannerLogout()",logoutStart);
+  assert.ok(html.slice(logoutStart,logoutEnd).includes("resetStravaUserData()"));
+});
+
+test("late Strava responses cannot repopulate the previous account's activity cache", () => {
+  const start=html.indexOf("async function renderStravaActivities()");
+  const end=html.indexOf("function stravaDecodePolyline",start);
+  const render=html.slice(start,end);
+  assert.ok(render.includes("const userId=cloudUser.id,generation=stravaDataGeneration"));
+  assert.ok(render.includes("eq('user_id',userId)"));
+  assert.ok(render.includes("generation!==stravaDataGeneration||cloudUser?.id!==userId||stravaDataUserId!==userId"));
+  const previewStart=html.indexOf("async function loadStravaRoutePreview");
+  const previewEnd=html.indexOf("function observeStravaRoutePreviews",previewStart);
+  const preview=html.slice(previewStart,previewEnd);
+  assert.ok(preview.includes("generation!==stravaDataGeneration||cloudUser?.id!==userId||stravaDataUserId!==userId"));
+});
