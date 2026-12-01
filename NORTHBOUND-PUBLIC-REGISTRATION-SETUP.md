@@ -21,6 +21,7 @@ Vor der öffentlichen Aktivierung im bestehenden Projekt `oycfmdovrnvhcwxmpanl` 
 - **Confirm email eingeschaltet lassen.**
 - Kein Auto-Confirm für öffentliche Registrierungen.
 - Passwort-Mindestlänge mindestens 12 Zeichen.
+- Supabase Leaked Password Protection aktivieren (der aktuelle Security Advisor meldet sie derzeit als deaktiviert).
 - CAPTCHA-Schutz aktivieren, sobald Frontend-Sitekey und Secret konfiguriert sind.
 
 Die Freigabe-Edge-Function akzeptiert nur Konten mit bestätigter E-Mail-Adresse und dem serverseitigen Status `pending`.
@@ -67,6 +68,7 @@ Verantwortlicher, Anschrift/Kontakt, Rechtsgrundlagen und Aufbewahrungsfristen d
 
 - [ ] SMTP für externe Empfänger eingerichtet und getestet.
 - [ ] E-Mail-Bestätigung aktiv.
+- [ ] Leaked Password Protection aktiv.
 - [ ] Turnstile-Widget und serverseitige Prüfung aktiv.
 - [ ] Impressum, Datenschutz und Nutzungsbedingungen verlinkt und geprüft.
 - [ ] PRs #476, #477, #478 und #480 geprüft und freigegeben.
