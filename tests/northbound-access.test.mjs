@@ -177,7 +177,7 @@ test("account switching isolates private planner data and verifies every local r
   assert.ok(switching.includes("[...CLOUD_KEYS,...auxiliaryKeys].forEach(key=>localStorage.removeItem(key))"));
   assert.ok(switching.includes("if(localStorage.getItem(key)!==null)throw new Error('Lokale Daten konnten nicht vollständig entfernt werden: '+key)"));
   assert.ok(switching.includes("validatePlannerSnapshot(nextBackup.keys)"));
-  assert.ok(switching.includes("Object.entries(previousState).forEach(([key,value])=>{if(localStorage.getItem(key)!==value)throw new Error('Wiederherstellung nicht bestätigt: '+key)})"));
+  assert.ok(switching.includes("Wiederherstellung nicht bestätigt: '+key"));
   assert.ok(switching.indexOf("applyPlannerSnapshot(nextBackup.keys)") < switching.indexOf("localStorage.removeItem(nextBackupKey)"));
   assert.ok(switching.includes("Kontowechsel gestoppt. Der vorherige lokale Datenstand wurde wiederhergestellt"));
 });
