@@ -143,3 +143,23 @@ test("service worker caches only the public app shell and event dates", () => {
   assert.match(sw, /Do not cache arbitrary same-origin GET responses/);
   assert.doesNotMatch(sw, /caches\.match\(request\)\.then\(cached => \{/);
 });
+
+
+test("logout removes private accommodation data and account-specific local backups", () => {
+  assert.match(html, /const CLOUD_KEYS=\\[[^\\]]*'trailPrivateBookingDocuments'/);
+  assert.match(html, /const CLOUD_KEYS=\\[[^\\]]*'trailPrivateBookings'/);
+  const start = html.indexOf("async function clearPersonalDeviceDataAfterLogout()");
+  const end = html.indexOf("async function plannerLogout()", start);
+  assert.ok(start >= 0 && end > start);
+  const cleanup = html.slice(start, end);
+  assert.match(cleanup, /const personalKeys=\\[\\.\\.\\.CLOUD_KEYS/);
+  assert.match(cleanup, /localStorage\\.removeItem\\(key\\)/);
+  assert.match(cleanup, /key\\?\\.startsWith\\('trailPlannerAccountBackup_v1_'\\)/);
+  assert.match(cleanup, /sessionStorage\\.clear\\(\\)/);
+  assert.match(cleanup, /retryPendingPreRestoreBackupDbDelete\\(\\)/);
+});
+
+test("blocked IndexedDB cleanup is marked for retry instead of silently forgotten", () => {
+  assert.match(html, /request\\.onblocked=\\(\\)=>\\{try\\{localStorage\\.setItem\\('northboundPendingBackupDbDelete','1'\\)/);
+  assert.match(html, /localStorage\\.removeItem\\('northboundPendingBackupDbDelete'\\)/);
+});
