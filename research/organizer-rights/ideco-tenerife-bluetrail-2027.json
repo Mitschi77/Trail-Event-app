@@ -270,5 +270,21 @@
     "blockOfficialLinkUntilSeparatelyAllowed": true,
     "noticeText": "GPX durch Veranstalter eingeschränkt – kein Download möglich",
     "note": "Diese Sperren sind Forschungs-/Integrationsdaten im Draft. Die veröffentlichte App-Laufzeitprüfung wird dadurch nicht aktiviert."
+  },
+  "runtimeGuardIntegration": {
+    "relatedPullRequest": 245,
+    "url": "https://github.com/Mitschi77/Trail-Event-app/pull/245",
+    "branch": "feature/gpx-rights-fail-closed-2026-11-22",
+    "status": "13_Tenerife_route_ids_added_to_draft_runtime_registry_and_policy/runtime_tests",
+    "registryRouteCount": 22,
+    "allTenerifeRoutesExplicitlyPending": true,
+    "permissionsAllFalse": true,
+    "testsAdded": [
+      "policy test checks all 13 Tenerife route IDs deny all organizer GPX operations and official links",
+      "runtime test checks fetch is blocked before GPX network request, map display is blocked, remote import is blocked, and no download/page link is exposed"
+    ],
+    "githubActionsStatus": "No workflow run registered for the latest runtime-guard commit at time of this check; tests are committed but not yet CI-verified.",
+    "merged": false,
+    "productionActive": false
   }
 }
