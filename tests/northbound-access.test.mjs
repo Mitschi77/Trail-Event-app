@@ -112,7 +112,7 @@ test("account approval Edge Function allows only the configured NORTHBOUND origi
 
 test("account deletion removes only the user's private Storage files before deleting Auth", () => {
   assert.match(deleteAccount, /removeStorageFiles\(admin, "trail-private-documents", privateFiles\)/);
-  assert.match(deleteAccount, /\.list\(prefix/);
+  assert.match(deleteAccount, /\.list\(folder/);
   assert.match(deleteAccount, /\.remove\(batch\)/);
   assert.match(deleteAccount, /const remainingPrivateFiles = await listUserFiles\(admin, user\.id\)/);
   assert.ok(deleteAccount.indexOf("admin.storage") < deleteAccount.indexOf("admin.auth.admin.deleteUser"));
