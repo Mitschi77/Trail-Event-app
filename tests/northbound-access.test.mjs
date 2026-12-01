@@ -83,5 +83,5 @@ test("privileged Strava endpoints reject accounts without server-side approval",
 test("Strava OAuth callback rechecks approval before privileged token storage", () => {
   assert.match(stravaCallback, /admin\.auth\.admin\.getUserById\(stateRow\.user_id\)/);
   assert.match(stravaCallback, /accountData\.user\.app_metadata\?\.northbound_access !== "approved"/);
-  assert.ok(stravaCallback.indexOf("account_not_approved") < stravaCallback.indexOf("exchangeStravaToken"), "approval must be checked before exchanging and storing provider tokens");
+  assert.ok(stravaCallback.indexOf("account_not_approved") < stravaCallback.indexOf("const token = await exchangeStravaToken"), "approval must be checked before exchanging and storing provider tokens");
 });
