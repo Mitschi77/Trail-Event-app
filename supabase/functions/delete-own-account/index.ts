@@ -97,6 +97,12 @@ Deno.serve(async (req: Request) => {
     await removeStorageFiles(admin, "trail-private-documents", privateFiles);
     await removeStorageFiles(admin, "community-trail-assets", communityFiles);
 
+    const { error: assetDeleteError } = await admin
+      .from("community_trail_assets")
+      .delete()
+      .eq("owner_id", user.id);
+    if (assetDeleteError) throw new Error("Community-Dateieinträge konnten nicht vollständig gelöscht werden.");
+
     const remainingPrivateFiles = await listUserFiles(admin, "trail-private-documents", user.id);
     if (remainingPrivateFiles.length) {
       throw new Error("Es sind noch private Buchungs- oder E-Mail-Belege vorhanden. Das Konto wurde deshalb nicht gelöscht.");
