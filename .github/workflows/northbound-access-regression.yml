@@ -52,7 +52,7 @@ jobs:
           deno-version: v2.x
       - name: Type-check privileged Edge Functions
         run: >-
-          deno check
+          deno check --node-modules-dir=auto
           supabase/functions/manage-northbound-access/index.ts
           supabase/functions/strava-connect/index.ts
           supabase/functions/strava-sync/index.ts
