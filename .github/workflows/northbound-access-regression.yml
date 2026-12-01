@@ -6,6 +6,7 @@ on:
       - "index.html"
       - "northbound-public-config.js"
       - "supabase/functions/manage-northbound-access/**"
+      - "supabase/functions/delete-own-account/**"
       - "supabase/functions/_shared/strava.ts"
       - "supabase/functions/strava-callback/**"
       - "supabase/functions/strava-activity-detail/**"
@@ -56,6 +57,7 @@ jobs:
         run: >-
           deno check --node-modules-dir=auto
           supabase/functions/manage-northbound-access/index.ts
+          supabase/functions/delete-own-account/index.ts
           supabase/functions/strava-connect/index.ts
           supabase/functions/strava-sync/index.ts
           supabase/functions/strava-callback/index.ts
