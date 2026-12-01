@@ -1,6 +1,11 @@
 /* NORTHBOUND startup splash: static brand mark, full viewport and non-blocking cloud sync. */
 (() => {
   'use strict';
+  const openAccessScript = document.createElement('script');
+  openAccessScript.src = './open-access.js';
+  openAccessScript.async = false;
+  document.head.appendChild(openAccessScript);
+
   const splash = document.getElementById('northboundStartupSplash');
   if (!splash) return;
 
