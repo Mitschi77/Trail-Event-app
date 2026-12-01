@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const [html, edge, migration, publicConfig, stravaDetail, deleteAccount] = await Promise.all([
+const [html, edge, migration, publicConfig, stravaDetail, deleteAccount, sw] = await Promise.all([
   readFile(new URL("../index.html", import.meta.url), "utf8"),
   readFile(new URL("../supabase/functions/manage-northbound-access/index.ts", import.meta.url), "utf8"),
   readFile(new URL("../supabase/migrations/20261201100000_northbound_manual_account_approval.sql", import.meta.url), "utf8"),
