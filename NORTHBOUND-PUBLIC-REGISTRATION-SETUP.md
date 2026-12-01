@@ -38,7 +38,7 @@ Ein eigener SMTP-Anbieter ist deshalb erforderlich. Für NORTHBOUND ist **Brevo 
 Einrichtung:
 1. Ein kostenloses Brevo-Konto anlegen und unter **Einstellungen → SMTP & API → SMTP** die SMTP-Zugangsdaten abrufen.
 2. Als separate Versanddomain möglichst `mail.northbound-endurance.de` anlegen und in Brevo authentifizieren. So bleiben bestehende MX-Einträge der Hauptdomain unangetastet.
-3. Nur die von Brevo konkret angezeigten SPF-/DKIM-DNS-Einträge bei Checkdomain ergänzen. Keine vorhandenen MX-Einträge löschen oder ersetzen; bei bereits vorhandenem SPF-Eintrag keinen zweiten SPF-TXT-Eintrag anlegen.
+3. Bei Checkdomain anmelden → **Domains → northbound-endurance.de → Konfiguration → Checkdomain Nameserver → DNS-Einträge / Profi-Einstellungen**. Nur die von Brevo konkret angezeigten SPF-/DKIM-Einträge für `mail.northbound-endurance.de` ergänzen. Keine vorhandenen MX-Einträge der Hauptdomain löschen oder ersetzen; bei bereits vorhandenem SPF-Eintrag keinen zweiten SPF-TXT-Eintrag anlegen. Den bestehenden Mail-Empfang nicht umstellen.
 4. In Supabase unter Authentication / SMTP Settings eintragen: Host `smtp-relay.brevo.com`, Port `587`, SMTP-Login aus Brevo, SMTP-Key als Passwort, TLS. Nicht das Brevo-Kontopasswort oder den API-Key verwenden.
 5. Absenderadresse auf eine tatsächlich verifizierte Adresse der Versanddomain setzen, z. B. `noreply@mail.northbound-endurance.de`.
 6. Test-E-Mail an eine externe Adresse senden und Zustellung prüfen. Das Free-Paket ist auf 300 E-Mails pro Tag begrenzt.
