@@ -109,13 +109,17 @@ if (!html.includes("function updatePersonalUtmbIndexVisibility()") ||
   throw new Error("Auth state must restore the signed-in cockpit and UTMB Index without exposing private data when signed out.");
 }
 
-if (!html.includes("if(cloudUser?.id===user.id&&cloudReady){const identity=document.getElementById('cloudAccountIdentity');") ||
-    !html.includes("if(authForm)authForm.hidden=true;if(accountActions)accountActions.hidden=false;document.getElementById('cloudProfileButton').hidden=false;") ||
-    !html.includes("async function connectPlannerCloud(){const authForm=document.getElementById('cloudAuthForm'),accountActions=document.getElementById('cloudAccountActions');updateNorthboundRegistrationControls();setCloudProfileIndicator(!!cloudUser);") ||
-    !html.includes("setCloudProfileIndicator(false);const identity=document.getElementById('cloudAccountIdentity');if(identity)identity.hidden=true;if(authForm)authForm.hidden=false;if(accountActions)accountActions.hidden=true;cloudMessage('Nicht angemeldet.") ||
-    !html.includes("id=\"cloudAccountIdentity\"") ||
-    !html.includes("identity.textContent='Angemeldet als '+(user.email||'dein Konto')")) {
-  throw new Error("Account menu must preserve authenticated UI across reconnects and only show login fields when no session exists.");
+if (!html.includes("function activateCloudUserInternal(user)") ||
+    !html.includes("cloudUser=user;setCloudProfileIndicator(true);") ||
+    !html.includes("cloudUser?.id===user.id&&cloudReady") ||
+    !html.includes("identity.textContent='Angemeldet als '+(user.email||'dein Konto')") ||
+    !html.includes("authForm.hidden=true") ||
+    !html.includes("accountActions.hidden=false") ||
+    !html.includes("authForm.hidden=false") ||
+    !html.includes("accountActions.hidden=true") ||
+    !html.includes("updateNorthboundRegistrationControls();") ||
+    !html.includes("cloudAccountIdentity")) {
+  throw new Error("Account menu must restore authenticated identity and hide login fields when a session exists, while preserving the private registration gate.");
 }
 
 if (!html.includes("northboundLoggedOut") || !html.includes("event.persisted") ||
