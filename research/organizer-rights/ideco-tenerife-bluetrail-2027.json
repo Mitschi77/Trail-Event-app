@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "preparedAt": "2026-12-01",
+  "organizer": "IDECO, S.A.",
+  "eventScope": [
+    {
+      "eventId": "tenerife-bluetrail",
+      "name": "Tenerife Bluetrail by UTMB 2027",
+      "routeIds": [
+        "tenerife-bluetrail-110k-2027",
+        "tenerife-bluetrail-82k-2027",
+        "tenerife-bluetrail-68k-2027",
+        "tenerife-bluetrail-47k-2027",
+        "tenerife-bluetrail-24k-2027",
+        "tenerife-bluetrail-47k-relay-2027",
+        "tenerife-bluetrail-vertical-night-2027",
+        "tenerife-bluetrail-reto-8k-2027",
+        "tenerife-bluetrail-reto-5k-2027",
+        "tenerife-bluetrail-reto-1k-2027",
+        "tenerife-bluetrail-joelette-8k-2027",
+        "tenerife-bluetrail-family-race-5k-2027",
+        "tenerife-bluetrail-peque-race-1k-2027"
+      ],
+      "routeCount": 13
+    }
+  ],
+  "legalOrganizerStructure": {
+    "organizer": "IDECO, S.A.",
+    "technicalOperationalAssistance": "UTMB Iberia S.L.",
+    "supportingEntities": [
+      "Cabildo Insular de Tenerife",
+      "Ayuntamientos on route"
+    ],
+    "source": "https://pdf.utmb.world/image/upload/v1780042781/tenerife/DOCUMENTOS/Reglamento%202027/Reglamento_TBT_2027_DEFINITIVO_es_ae4b5e7367.pdf.pdf",
+    "rightsHolderClarificationRequired": [
+      "Tenerife Bluetrail event content and route materials",
+      "UTMB World Series and UTMB trademarks/brand assets",
+      "Maps, profiles, GPX and third-party material, including any external map provider content"
+    ]
+  },
+  "verifiedContact": {
+    "email": "info@idecogestion.net",
+    "source": "https://www.idecogestion.net/compliance/",
+    "additionalSource": "https://www.idecogestion.net/",
+    "status": "verified_on_official_IDECO_website"
+  },
+  "previousCorrespondence": [
+    {
+      "date": "2026-11-19",
+      "to": "inscripciones@tenerifebluetrail.com",
+      "subject": "Solicitud de autorización para utilizar contenidos oficiales – Tenerife Bluetrail by UTMB",
+      "status": "sent_copy_found_in_iCloud_Sent",
+      "scope": "general request for logo, event data, descriptions, profiles, maps, photos and GPX; asked private/noncommercial initial phase and possible future public/commercial use, but did not contain the new itemised 12-category and detailed GPX restriction questions",
+      "inboxReply": "no reply found in checked Inbox search",
+      "recipientVerification": "not found on current official IDECO contact source; not reused as recipient"
+    }
+  ],
+  "latestRequest": {
+    "date": "2026-12-01",
+    "to": "info@idecogestion.net",
+    "subject": "Tenerife Bluetrail 2027 – solicitud agrupada de permisos de uso y aclaración de restricciones GPX",
+    "status": "submitted",
+    "sentCopy": "filed",
+    "deliveryConfirmation": "not_available",
+    "language": "Spanish",
+    "note": "Postausgang und Posteingang vor Versand geprüft. Keine frühere Nachricht an info@idecogestion.net gefunden. Neue Nachricht an den im offiziellen 2027-Reglement genannten Veranstalter IDECO; sie ergänzt die allgemeine Anfrage vom 19.11. und wiederholt sie nicht unverändert."
+  },
+  "requestedUseCategories": [
+    {
+      "use": "official_route_text_verbatim",
+      "label": "offizielle Streckenbeschreibungen im Wortlaut",
+      "status": "requested_no_reply_yet"
+    },
+    {
+      "use": "edited_or_shortened_route_text",
+      "label": "gekürzte oder redaktionell bearbeitete Streckenbeschreibungen",
+      "status": "requested_no_reply_yet"
+    },
+    {
+      "use": "independent_factual_summaries",
+      "label": "eigene sachliche Zusammenfassungen auf Basis bereitgestellter oder autorisierter Informationen",
+      "status": "requested_no_reply_yet"
+    },
+    {
+      "use": "route_facts",
+      "label": "Streckenfakten wie Distanz, Höhenmeter, Start, Ziel und Kontrollpunkte",
+      "status": "requested_no_reply_yet"
+    },
+    {
+      "use": "maps_and_route_geometry",
+      "label": "Karten und Streckenverläufe",
+      "status": "requested_no_reply_yet"
+    },
+    {
+      "use": "elevation_profiles",
+      "label": "Höhenprofile",
+      "status": "requested_no_reply_yet"
+    },
+    {
+      "use": "gpx_file_operations",
+      "label": "GPX-Dateien selbst einschließlich Abruf, Import, Speicherung/Hosting, Verarbeitung, Kartendarstellung und Nutzerdownload; jede Operation getrennt",
+      "status": "requested_no_reply_yet"
+    },
+    {
+      "use": "official_gpx_link_only",
+      "label": "reine Verlinkung auf offizielle GPX-Downloadseite oder Datei",
+      "status": "requested_no_reply_yet"
+    },
+    {
+      "use": "event_names_and_marks",
+      "label": "Veranstaltungsnamen und Eventmarken",
+      "status": "requested_no_reply_yet"
+    },
+    {
+      "use": "logos_and_word_image_marks",
+      "label": "Logos und Wort-/Bildmarken",
+      "status": "requested_no_reply_yet"
+    },
+    {
+      "use": "icons_symbols_pictograms_emblems_mascots",
+      "label": "Symbole, Icons, Piktogramme, Embleme und Maskottchen",
+      "status": "requested_no_reply_yet"
+    },
+    {
+      "use": "other_event_specific_visuals",
+      "label": "sonstige veranstaltungsspezifische Grafiken und visuelle Gestaltungselemente",
+      "status": "requested_no_reply_yet"
+    }
+  ],
+  "gpxQuestions": {
+    "separateOperations": [
+      "fetch/download from official host",
+      "import into app",
+      "store/host",
+      "parse/process",
+      "display on map",
+      "offer file download to users",
+      "direct link to the GPX file",
+      "link only to the official GPX information/download page"
+    ],
+    "restrictionQuestions": [
+      "Does any GPX carry a download prohibition, copyright/licence notice, use reservation or other restriction?",
+      "Exact wording of each notice",
+      "Exact page/file/metadata location of the notice",
+      "Affected route(s)",
+      "Does the notice prohibit retrieval, download, import, storage, processing, map display or user download?",
+      "Is a simple link to the official GPX page still permitted?",
+      "How should the restriction be displayed in the app?"
+    ],
+    "organizerToldFailClosed": "Bei Sperrvermerk, Downloadverbot, fehlender ausdrücklicher Erlaubnis oder unklarer Rechtslage wird der GPX-Ladevorgang technisch blockiert; kein Abruf, Import, Speicherung, Verarbeitung, Kartendarstellung oder Download. Reine Verlinkung nur nach separater Erlaubnis.",
+    "fileVersionFindings": [
+      {
+        "routeId": "tenerife-bluetrail-110k-2027",
+        "officialFileYear": "2025",
+        "status": "stale_not_current_2027"
+      },
+      {
+        "routeId": "tenerife-bluetrail-82k-2027",
+        "officialFileYear": "2027",
+        "status": "current_year_label_visible_binary_not_inspected"
+      },
+      {
+        "routeId": "tenerife-bluetrail-68k-2027",
+        "officialFileYear": "2027",
+        "status": "current_year_label_visible_binary_not_inspected"
+      },
+      {
+        "routeId": "tenerife-bluetrail-47k-2027",
+        "officialFileYear": "2025",
+        "status": "stale_not_current_2027"
+      },
+      {
+        "routeId": "tenerife-bluetrail-24k-2027",
+        "officialFileYear": "2025",
+        "status": "stale_not_current_2027"
+      },
+      {
+        "routeId": "tenerife-bluetrail-47k-relay-2027",
+        "officialFileYear": null,
+        "status": "no_separate_file_confirmed"
+      },
+      {
+        "routeId": "tenerife-bluetrail-vertical-night-2027",
+        "officialFileYear": null,
+        "status": "no_separate_file_confirmed"
+      },
+      {
+        "routeId": "tenerife-bluetrail-reto-8k-2027",
+        "officialFileYear": "2024",
+        "status": "stale"
+      },
+      {
+        "routeId": "tenerife-bluetrail-reto-5k-2027",
+        "officialFileYear": "2024",
+        "status": "ambiguous_link_target_filename_says_8k"
+      },
+      {
+        "routeId": "tenerife-bluetrail-reto-1k-2027",
+        "officialFileYear": null,
+        "status": "no_separate_file_confirmed"
+      },
+      {
+        "routeId": "tenerife-bluetrail-joelette-8k-2027",
+        "officialFileYear": null,
+        "status": "KMZ_link_only_no_GPX_confirmed"
+      },
+      {
+        "routeId": "tenerife-bluetrail-family-race-5k-2027",
+        "officialFileYear": "2024",
+        "status": "stale"
+      },
+      {
+        "routeId": "tenerife-bluetrail-peque-race-1k-2027",
+        "officialFileYear": "2024",
+        "status": "stale"
+      }
+    ],
+    "metadataInspection": "not_performed; no GPX binary downloaded",
+    "explicitNoticeReview": "No explicit GPX download-ban or copyright restriction wording was found in the visible official download index or route page text. This is not permission; all file operations and links remain blocked pending written, route-specific permission."
+  },
+  "projectPhase": {
+    "current": "noncommercial_independent_information_app_in_development",
+    "noOfficialAffiliationClaimed": true,
+    "status": "requested_no_reply_yet"
+  },
+  "futureCommercialPhase": {
+    "askedSeparately": true,
+    "status": "requested_no_reply_yet",
+    "interpretation": "No future commercial permission is inferred from any current or earlier response."
+  },
+  "mediaAndBrandRequest": {
+    "mediaPack": true,
+    "logoFiles": true,
+    "brandGuidelines": true,
+    "askedFor": [
+      "permitted size",
+      "colour",
+      "placement",
+      "attribution",
+      "duration",
+      "excluded assets",
+      "conditions and limitations"
+    ],
+    "status": "requested_no_reply_yet"
+  },
+  "responses": [],
+  "appEnforcement": {
+    "defaultPolicy": "deny_unless_explicit_route_specific_written_permission",
+    "allRouteIdsBlocked": [
+      "tenerife-bluetrail-110k-2027",
+      "tenerife-bluetrail-82k-2027",
+      "tenerife-bluetrail-68k-2027",
+      "tenerife-bluetrail-47k-2027",
+      "tenerife-bluetrail-24k-2027",
+      "tenerife-bluetrail-47k-relay-2027",
+      "tenerife-bluetrail-vertical-night-2027",
+      "tenerife-bluetrail-reto-8k-2027",
+      "tenerife-bluetrail-reto-5k-2027",
+      "tenerife-bluetrail-reto-1k-2027",
+      "tenerife-bluetrail-joelette-8k-2027",
+      "tenerife-bluetrail-family-race-5k-2027",
+      "tenerife-bluetrail-peque-race-1k-2027"
+    ],
+    "blockFetch": true,
+    "blockImport": true,
+    "blockStore": true,
+    "blockProcess": true,
+    "blockMapDisplay": true,
+    "blockUserDownload": true,
+    "blockOfficialLinkUntilSeparatelyAllowed": true,
+    "noticeText": "GPX durch Veranstalter eingeschränkt – kein Download möglich",
+    "note": "Diese Sperren sind Forschungs-/Integrationsdaten im Draft. Die veröffentlichte App-Laufzeitprüfung wird dadurch nicht aktiviert."
+  }
+}
