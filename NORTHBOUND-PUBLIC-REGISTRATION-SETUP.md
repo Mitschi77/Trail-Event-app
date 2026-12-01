@@ -49,8 +49,10 @@ Erforderlich:
 1. Turnstile-Widget für die tatsächlich genutzten App-Hostnames erstellen.
 2. Sitekey für die Browser-Oberfläche und Secret Key für die serverseitige Prüfung aufbewahren.
 3. Turnstile in Supabase Auth als CAPTCHA-Anbieter konfigurieren.
-4. Im Registrierungsformular das Token erzeugen und an Supabase Auth `signUp({ options: { captchaToken } })` übergeben.
-5. Mit einem echten Signup sicherstellen, dass fehlende, abgelaufene und ungültige Tokens abgelehnt werden.
+4. Den öffentlichen Site Key in `northbound-public-config.js` bei `NORTHBOUND_TURNSTILE_SITE_KEY` eintragen. Der Site Key darf öffentlich sein.
+5. Das Registrierungsformular lädt Turnstile, zeigt die Challenge und übergibt das Token an Supabase Auth `signUp({ options: { captchaToken } })`.
+6. Den Secret Key ausschließlich in Supabase Auth / CAPTCHA Settings hinterlegen.
+7. Mit einem echten Signup sicherstellen, dass fehlende, abgelaufene und ungültige Tokens serverseitig abgelehnt werden.
 
 Der Secret Key darf niemals im Browser oder Repository landen. Nur ein sichtbares Widget ohne serverseitige Token-Prüfung schützt nicht.
 
@@ -69,7 +71,9 @@ Verantwortlicher, Anschrift/Kontakt, Rechtsgrundlagen und Aufbewahrungsfristen d
 - [ ] SMTP für externe Empfänger eingerichtet und getestet.
 - [ ] E-Mail-Bestätigung aktiv.
 - [ ] Leaked Password Protection aktiv.
-- [ ] Turnstile-Widget und serverseitige Prüfung aktiv.
+- [ ] Turnstile-Site-Key in `northbound-public-config.js` eingetragen.
+- [ ] Turnstile-Secret-Key ausschließlich in Supabase Auth hinterlegt.
+- [ ] Turnstile-Widget und serverseitige Prüfung mit absichtlich ungültigem Token getestet.
 - [ ] Impressum, Datenschutz und Nutzungsbedingungen verlinkt und geprüft.
 - [ ] PRs #476, #477, #478 und #480 geprüft und freigegeben.
 - [ ] Migration angewendet und Edge Functions deployed.
