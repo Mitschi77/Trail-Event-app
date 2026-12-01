@@ -9,9 +9,9 @@ const start = raceTools.indexOf(marker);
 assert.notEqual(start, -1, "GPX rights gate must be present");
 const gateSource = raceTools.slice(start);
 
-async function harness(registry, routeUrl = "https://example.org/course.gpx", withStoredData = true) {
+async function harness(registry, routeUrl = "https://example.org/course.gpx", withStoredData = true, routeId = "test-route") {
   let networkCalls = 0, mapCalls = 0, persistCalls = 0, remoteCalls = 0, localRouteImports = 0, indexedRouteImports = 0, localWrites = 0, cloudSaves = 0, activityImports = 0;
-  const route = { id: "test-route", route: "Test route", gpxDownloadUrl: routeUrl, gpxAvailability: "downloadable" };
+  const route = { id: routeId, route: "Test route", gpxDownloadUrl: routeUrl, gpxAvailability: "downloadable" };
   if (withStoredData) {
     route.gpxTrack = [{ lat: 45, lon: 13 }];
     route.gpxFileName = "course.gpx";
@@ -43,7 +43,7 @@ async function harness(registry, routeUrl = "https://example.org/course.gpx", wi
   };
   class MutationObserver { observe() {} }
   const eventDataEdits = withStoredData ? {
-    "test-event::test-route": {
+    ["test-event::" + routeId]: {
       gpxTrack: [{ lat: 45, lon: 13 }],
       gpxFileName: "course.gpx",
       gpxDistanceKm: 10,
@@ -56,7 +56,7 @@ async function harness(registry, routeUrl = "https://example.org/course.gpx", wi
     window, document,
     EVENTS: [{ id: "test-event", routes: [route, { id: "unlisted-route", route: "Unlisted", gpxDownloadUrl: "https://example.org/legacy.gpx" }] }],
     eventDataEdits,
-    routeKey: () => "test-event::test-route",
+    routeKey: () => "test-event::" + routeId,
     queuePlannerCloudSave: () => { cloudSaves++; },
     localStorage: { setItem: () => { localWrites++; } },
     MutationObserver,
@@ -161,5 +161,24 @@ async function harness(registry, routeUrl = "https://example.org/course.gpx", wi
   assert.equal(restricted.networkCalls(), 1, "restriction must block before network");
   assert.equal(restricted.window.routeGpxIsOrganizerRestricted(restricted.route), true);
 
+  
+  const currentRegistry = require("../gpx-rights.json");
+  const tenerifeRouteIds = Object.keys(currentRegistry.routes).filter(id => id.startsWith("tenerife-bluetrail-"));
+  assert.equal(tenerifeRouteIds.length, 13, "runtime registry must include every Tenerife 2027 format");
+  for (const routeId of tenerifeRouteIds) {
+    const routeEntry = currentRegistry.routes[routeId];
+    const guarded = await harness({ schemaVersion: 1, defaultPolicy: "deny", routes: { [routeId]: routeEntry } }, "https://pdf.utmb.world/course.gpx", false, routeId);
+    await assert.rejects(guarded.window.fetch("https://pdf.utmb.world/course.gpx"), /GPX/);
+    assert.equal(guarded.networkCalls(), 1, routeId + " must be blocked before the GPX network request");
+    assert.match(guarded.window.renderGpxMap(guarded.route), /GPX/);
+    assert.equal(guarded.mapCalls(), 0, routeId + " must not render a map");
+    assert.equal(guarded.window.routeHasDownloadableGpx(guarded.route), false);
+    assert.equal(guarded.window.routeHasOfficialGpxPageLink(guarded.route), false);
+    const button = { disabled: false, textContent: "GPX laden" };
+    await guarded.window.importRemoteGpxForRoute(0, 0, "https://pdf.utmb.world/course.gpx", button);
+    assert.equal(guarded.remoteCalls(), 0, routeId + " must not reach remote importer");
+    assert.equal(button.disabled, true);
+    assert.equal(button.textContent, "GPX gesperrt");
+  }
   console.log("GPX runtime gate tests passed.");
 })().catch(error => { console.error(error); process.exitCode = 1; });
