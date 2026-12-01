@@ -84,6 +84,8 @@ test("privileged Strava endpoints reject accounts without server-side approval",
 test("Strava activity detail uses the shared server-side approval guard", () => {
   assert.match(stravaDetail, /from "\.\.\/\_shared\/strava\.ts"/);
   assert.match(stravaDetail, /requireUser\(req\)/);
+  assert.match(stravaDetail, /corsHeadersFor\(req\)/);
+  assert.match(stravaDetail, /json\(data, status, req\)/);
 });
 
 test("Strava OAuth callback rechecks approval before privileged token storage", () => {
