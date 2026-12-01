@@ -26,6 +26,8 @@ jobs:
           cache: npm
       - name: Install locked dependencies
         run: npm ci
+      - name: Report dependency audit details
+        run: npm audit --json || true
       - name: Set up Deno
         uses: denoland/setup-deno@v2
         with:
