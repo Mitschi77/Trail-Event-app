@@ -51,3 +51,24 @@ test("owner authorization is enforced in browser, Edge Function and database pol
   assert.ok(edgeOwner && dbOwner, "owner ID must be explicitly defined in server and database");
   assert.equal(edgeOwner, dbOwner, "owner ID differs between server and database");
 });
+test("all existing user-scoped Supabase tables are included in the approval gate", () => {
+  for (const table of [
+    "planner_data",
+    "event_change_proposals",
+    "event_push_subscriptions",
+    "event_push_rate_limits",
+    "strava_connections",
+    "strava_oauth_states",
+    "strava_activities",
+    "strava_race_activity_links",
+    "community_profiles",
+    "community_trails",
+    "community_trail_assets",
+    "community_trail_favorites",
+    "community_trail_reviews",
+    "community_trail_comments",
+    "community_reports",
+  ]) {
+    assert.match(migration, new RegExp("'" + table + "'"));
+  }
+});
