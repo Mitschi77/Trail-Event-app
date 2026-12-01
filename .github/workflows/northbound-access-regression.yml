@@ -1,0 +1,40 @@
+name: Northbound access regression
+
+on:
+  pull_request:
+    paths:
+      - "index.html"
+      - "supabase/functions/manage-northbound-access/**"
+      - "supabase/migrations/*northbound*"
+      - "tests/northbound-access.test.mjs"
+      - ".github/workflows/northbound-access-regression.yml"
+  push:
+    branches:
+      - "test/northbound-two-account-regression"
+    paths:
+      - "index.html"
+      - "supabase/functions/manage-northbound-access/**"
+      - "supabase/migrations/*northbound*"
+      - "tests/northbound-access.test.mjs"
+      - ".github/workflows/northbound-access-regression.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: northbound-access-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  regression:
+    name: Northbound access regression tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run access-control regression tests
+        run: node --test tests/northbound-access.test.mjs
