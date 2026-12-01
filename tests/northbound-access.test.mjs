@@ -19,9 +19,20 @@ test("registration requests approval and enforces a 12-character password", () =
 test("pending signup never activates planner data", () => {
   assert.match(html, /if\(data\.session&&data\.user\)\{await northboundShowPending\(\);await cloudClient\.auth\.signOut\(\{scope:'local'\}\);\}/);
   assert.match(html, /async function northboundShowPending\(\)/);
+  assert.doesNotMatch(html, /if\(data\.session&&data\.user\)\{await activateCloudUser\(data\.user\);\}/);
 });
 
-test("restored and newly signed-in sessions are checked before activation", () => {
+test("direct password login checks approval before activating planner data", () => {
+  const start = html.indexOf("async function plannerLogin(e)");
+  const end = html.indexOf("async function plannerLoginClick()", start);
+  assert.ok(start >= 0 && end > start, "direct password-login function must exist");
+  const login = html.slice(start, end);
+  assert.match(login, /northboundCheckAccess\(data\.user\)/);
+  assert.match(login, /access\.status!=='approved'/);
+  assert.ok(login.indexOf("northboundCheckAccess") < login.indexOf("activateCloudUser"), "approval must precede planner activation");
+});
+
+test("restored and auth-listener sessions are checked before activation", () => {
   assert.match(html, /const access=await northboundCheckAccess\(data\.session\.user\)/);
   assert.match(html, /const access=await northboundCheckAccess\(session\.user\)/);
   assert.match(html, /if\(access\.status!=='approved'\)/);
@@ -53,35 +64,24 @@ test("owner authorization is enforced in browser, Edge Function and database pol
   assert.ok(edgeOwner && dbOwner, "owner ID must be explicitly defined in server and database");
   assert.equal(edgeOwner, dbOwner, "owner ID differs between server and database");
 });
+
 test("all existing user-scoped Supabase tables are included in the approval gate", () => {
   for (const table of [
-    "planner_data",
-    "event_change_proposals",
-    "event_push_subscriptions",
-    "event_push_rate_limits",
-    "strava_connections",
-    "strava_oauth_states",
-    "strava_activities",
-    "strava_race_activity_links",
-    "community_profiles",
-    "community_trails",
-    "community_trail_assets",
-    "community_trail_favorites",
-    "community_trail_reviews",
-    "community_trail_comments",
-    "community_reports",
-  ]) {
-    assert.match(migration, new RegExp("'" + table + "'"));
-  }
+    "planner_data", "event_change_proposals", "event_push_subscriptions",
+    "event_push_rate_limits", "strava_connections", "strava_oauth_states",
+    "strava_activities", "strava_race_activity_links", "community_profiles",
+    "community_trails", "community_trail_assets", "community_trail_favorites",
+    "community_trail_reviews", "community_trail_comments", "community_reports",
+  ]) assert.match(migration, new RegExp("'" + table + "'"));
 });
 
 test("privileged Strava endpoints reject accounts without server-side approval", () => {
-  assert.match(stravaShared, /user\\.id !== ownerId && user\\.app_metadata\\?\\.northbound_access !== "approved"/);
-  assert.match(stravaShared, /if \\(error \\|\\| !data\\.user\\) return null/);
+  assert.match(stravaShared, /user\.id !== ownerId && user\.app_metadata\?\.northbound_access !== "approved"/);
+  assert.match(stravaShared, /if \(error \|\| !data\.user\) return null/);
 });
 
 test("Strava OAuth callback rechecks approval before privileged token storage", () => {
-  assert.match(stravaCallback, /admin\\.auth\\.admin\\.getUserById\\(stateRow\\.user_id\\)/);
-  assert.match(stravaCallback, /accountData\\.user\\.app_metadata\\?\\.northbound_access !== "approved"/);
+  assert.match(stravaCallback, /admin\.auth\.admin\.getUserById\(stateRow\.user_id\)/);
+  assert.match(stravaCallback, /accountData\.user\.app_metadata\?\.northbound_access !== "approved"/);
   assert.ok(stravaCallback.indexOf("account_not_approved") < stravaCallback.indexOf("exchangeStravaToken"), "approval must be checked before exchanging and storing provider tokens");
 });
