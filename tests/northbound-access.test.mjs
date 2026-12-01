@@ -9,6 +9,7 @@ const [html, edge, migration, publicConfig, stravaDetail, deleteAccount] = await
   readFile(new URL("../northbound-public-config.js", import.meta.url), "utf8"),
   readFile(new URL("../supabase/functions/strava-activity-detail/index.ts", import.meta.url), "utf8"),
   readFile(new URL("../supabase/functions/delete-own-account/index.ts", import.meta.url), "utf8"),
+  readFile(new URL("../sw.js", import.meta.url), "utf8"),
 ]);
 
 test("registration is in approval mode and requires a 12-character password", () => {
@@ -132,4 +133,13 @@ test("account deletion removes community assets and restricted Strava race links
   assert.match(deleteAccount, /\.update\(\{ published_by: null \}\)/);
   assert.ok(deleteAccount.indexOf("strava_race_activity_links") < deleteAccount.indexOf("admin.auth.admin.deleteUser"));
   assert.ok(deleteAccount.indexOf("community-trail-assets") < deleteAccount.indexOf("admin.auth.admin.deleteUser"));
+});
+
+
+test("service worker caches only the public app shell and event dates", () => {
+  assert.match(sw, /trail-event-planner-v121/);
+  assert.match(sw, /url\.pathname\.endsWith\('\/event-dates\.json'\)/);
+  assert.match(sw, /const isAppCode =/);
+  assert.match(sw, /Do not cache arbitrary same-origin GET responses/);
+  assert.doesNotMatch(sw, /caches\.match\(request\)\.then\(cached => \{/);
 });
