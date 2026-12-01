@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "index.html"
+      - "northbound-public-config.js"
       - "supabase/functions/manage-northbound-access/**"
       - "supabase/migrations/*northbound*"
       - "tests/northbound-access.test.mjs"
@@ -13,6 +14,7 @@ on:
       - "test/northbound-two-account-regression"
     paths:
       - "index.html"
+      - "northbound-public-config.js"
       - "supabase/functions/manage-northbound-access/**"
       - "supabase/migrations/*northbound*"
       - "tests/northbound-access.test.mjs"
