@@ -213,10 +213,10 @@ test("Strava activity and route caches are cleared between accounts and on logou
   assert.ok(reset.includes("disconnect.hidden=true"));
   const switchingStart=html.indexOf("function switchPlannerAccountData(previousUserId,nextUserId)");
   const switchingEnd=html.indexOf("let cloudActivationInFlight",switchingStart);
-  assert.ok(html.slice(switchingStart,switchingEnd).includes("resetStravaUserData()"));
+  assert.ok(html.slice(switchingStart,switchingEnd).includes("resetStravaUserData("));
   const logoutStart=html.indexOf("async function clearPersonalDeviceDataAfterLogout()");
   const logoutEnd=html.indexOf("async function plannerLogout()",logoutStart);
-  assert.ok(html.slice(logoutStart,logoutEnd).includes("resetStravaUserData()"));
+  assert.ok(html.slice(logoutStart,logoutEnd).includes("resetStravaUserData("));
 });
 
 test("late Strava responses cannot repopulate the previous account's activity cache", () => {
