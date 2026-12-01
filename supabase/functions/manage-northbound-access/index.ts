@@ -19,7 +19,7 @@ function corsHeadersFor(req: Request) {
   return headers;
 }
 
-function respond(body: Record<string, unknown>, status = 200, req: Request) {
+function respond(body: Record<string, unknown>, status: number, req: Request) {
   return new Response(JSON.stringify(body), {
     status,
     headers: { ...corsHeadersFor(req), "Content-Type": "application/json" },
@@ -43,7 +43,7 @@ Deno.serve(async (req: Request) => {
 
   const callerClient = createClient(url, anonKey, {
     auth: { autoRefreshToken: false, persistSession: false },
-  }, 200, req);
+  });
   const { data: { user: caller }, error: callerError } = await callerClient.auth.getUser(token);
   if (callerError || !caller) {
     return respond({ error: "Sitzung ungültig. Bitte erneut anmelden." }, 401, req);
@@ -71,7 +71,7 @@ Deno.serve(async (req: Request) => {
   }
   const admin = createClient(url, serviceRoleKey, {
     auth: { autoRefreshToken: false, persistSession: false },
-  }, 200, req);
+  });
 
   if (body.action === "list_pending") {
     const page = Number.isInteger(body.page) ? Math.max(1, Math.min(body.page!, 20)) : 1;
@@ -84,7 +84,7 @@ Deno.serve(async (req: Request) => {
         email: u.email ?? "",
         created_at: u.created_at,
         email_confirmed_at: u.email_confirmed_at,
-      }, 200, req));
+      }));
     return respond({ users: pending, page, has_more: (data.users || []).length === 100 }, 200, req);
   }
 
@@ -110,10 +110,10 @@ Deno.serve(async (req: Request) => {
         northbound_reviewed_at: new Date().toISOString(),
         northbound_reviewed_by: OWNER_ID,
       },
-    }, 200, req);
+    });
     if (updateError) return respond({ error: "Der Kontostatus konnte nicht gespeichert werden." }, 502, req);
     return respond({ success: true, user_id: userId, status: nextStatus }, 200, req);
   }
 
   return respond({ error: "Unbekannte Aktion." }, 400, req);
-}, 200, req);
+});
