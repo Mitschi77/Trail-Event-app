@@ -27,21 +27,17 @@ Deno.serve(async (req: Request) => {
   const url = Deno.env.get("SUPABASE_URL");
   const anonKey = Deno.env.get("SUPABASE_ANON_KEY");
   const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-  if (!url || !anonKey || !serviceRoleKey) {
-    return respond({ error: "Die Freischaltung ist serverseitig nicht konfiguriert." }, 503);
+  if (!url || !anonKey) {
+    return respond({ error: "Die Auth-Prüfung ist serverseitig nicht konfiguriert." }, 503);
   }
 
   const callerClient = createClient(url, anonKey, {
     auth: { autoRefreshToken: false, persistSession: false },
   });
   const { data: { user: caller }, error: callerError } = await callerClient.auth.getUser(token);
-  if (callerError || !caller || caller.id !== OWNER_ID) {
-    return respond({ error: "Keine Berechtigung für die Kontoverwaltung." }, 403);
+  if (callerError || !caller) {
+    return respond({ error: "Sitzung ungültig. Bitte erneut anmelden." }, 401);
   }
-
-  const admin = createClient(url, serviceRoleKey, {
-    auth: { autoRefreshToken: false, persistSession: false },
-  });
 
   let body: { action?: string; user_id?: string; page?: number };
   try {
@@ -49,6 +45,23 @@ Deno.serve(async (req: Request) => {
   } catch {
     return respond({ error: "Ungültige Anfrage." }, 400);
   }
+
+  if (body.action === "my_status") {
+    const status = caller.id === OWNER_ID
+      ? "approved"
+      : (caller.app_metadata?.northbound_access ?? "pending");
+    return respond({ status });
+  }
+
+  if (caller.id !== OWNER_ID) {
+    return respond({ error: "Keine Berechtigung für die Kontoverwaltung." }, 403);
+  }
+  if (!serviceRoleKey) {
+    return respond({ error: "Die Kontoverwaltung ist serverseitig nicht konfiguriert." }, 503);
+  }
+  const admin = createClient(url, serviceRoleKey, {
+    auth: { autoRefreshToken: false, persistSession: false },
+  });
 
   if (body.action === "list_pending") {
     const page = Number.isInteger(body.page) ? Math.max(1, Math.min(body.page!, 20)) : 1;
@@ -81,7 +94,12 @@ Deno.serve(async (req: Request) => {
     }
     const nextStatus = body.action === "approve" ? "approved" : "rejected";
     const { error: updateError } = await admin.auth.admin.updateUserById(userId, {
-      app_metadata: { ...target.app_metadata, northbound_access: nextStatus },
+      app_metadata: {
+        ...target.app_metadata,
+        northbound_access: nextStatus,
+        northbound_reviewed_at: new Date().toISOString(),
+        northbound_reviewed_by: OWNER_ID,
+      },
     });
     if (updateError) return respond({ error: "Der Kontostatus konnte nicht gespeichert werden." }, 502);
     return respond({ success: true, user_id: userId, status: nextStatus });
