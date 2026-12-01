@@ -92,3 +92,9 @@ test("Strava activity detail uses the central approval guard and custom-domain C
   assert.match(stravaDetail, /corsHeadersFor\(req\)/);
   assert.match(stravaDetail, /json\(data, status, req\)/);
 });
+
+
+test("registration confirmation redirects to the NORTHBOUND custom domain", () => {
+  assert.match(html, /emailRedirectTo:'https:\/\/northbound-endurance\.de\//);
+  assert.doesNotMatch(html, /emailRedirectTo:'https:\/\/mitschi77\.github\.io\/Trail-Event-app\//);
+});
