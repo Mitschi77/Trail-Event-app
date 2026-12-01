@@ -165,3 +165,30 @@ test("blocked IndexedDB cleanup is marked for retry instead of silently forgotte
   assert.ok(html.includes("localStorage.removeItem('northboundPendingBackupDbDelete')"));
   assert.ok(html.includes("if(localStorage.getItem('northboundPendingBackupDbDelete')==='1'){try{await retryPendingPreRestoreBackupDbDelete()"));
 });
+
+
+test("account switching isolates private planner data and verifies every local removal", () => {
+  const start = html.indexOf("function switchPlannerAccountData(previousUserId,nextUserId)");
+  const end = html.indexOf("let cloudActivationInFlight", start);
+  assert.ok(start >= 0 && end > start);
+  const switching = html.slice(start, end);
+  assert.ok(switching.includes("const currentKeys=collectLocalPlannerData()"));
+  assert.ok(switching.includes("const currentBackup={version:1,userId:previousUserId,keys:currentKeys"));
+  assert.ok(switching.includes("[...CLOUD_KEYS,...auxiliaryKeys].forEach(key=>localStorage.removeItem(key))"));
+  assert.ok(switching.includes("if(localStorage.getItem(key)!==null)throw new Error('Lokale Daten konnten nicht vollständig entfernt werden: '+key)"));
+  assert.ok(switching.includes("validatePlannerSnapshot(nextBackup.keys)"));
+  assert.ok(switching.includes("Object.entries(previousState).forEach(([key,value])=>{if(localStorage.getItem(key)!==value)throw new Error('Wiederherstellung nicht bestätigt: '+key)})"));
+  assert.ok(switching.indexOf("applyPlannerSnapshot(nextBackup.keys)") < switching.indexOf("localStorage.removeItem(nextBackupKey)"));
+  assert.ok(switching.includes("Kontowechsel gestoppt. Der vorherige lokale Datenstand wurde wiederhergestellt"));
+});
+
+test("account switching preserves private booking documents in the correct account snapshot", () => {
+  const start = html.indexOf("const CLOUD_KEYS=");
+  const end = html.indexOf("];", start);
+  assert.ok(start >= 0 && end > start);
+  const keys = html.slice(start, end);
+  assert.ok(keys.includes("'trailPrivateBookingDocuments'"));
+  assert.ok(keys.includes("'trailPrivateBookings'"));
+  assert.ok(keys.includes("'trailPrivateInvoices'"));
+  assert.ok(keys.includes("'trailPrivateTravelCosts'"));
+});
