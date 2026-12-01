@@ -75,7 +75,7 @@ Verantwortlicher, Anschrift/Kontakt, Rechtsgrundlagen und Aufbewahrungsfristen d
 - [ ] Turnstile-Secret-Key ausschließlich in Supabase Auth hinterlegt.
 - [ ] Turnstile-Widget und serverseitige Prüfung mit absichtlich ungültigem Token getestet.
 - [ ] Impressum, Datenschutz und Nutzungsbedingungen verlinkt und geprüft.
-- [ ] PRs #476, #477, #478 und #480 geprüft und freigegeben.
+- [ ] PRs #476, #477 und #478 geprüft und freigegeben.
 - [ ] Migration angewendet und Edge Functions deployed.
 - [ ] Registrierungsmodus in der Produktiv-App auf `approval`.
 - [ ] Betreiberkonto nach Migration weiterhin `approved`.
