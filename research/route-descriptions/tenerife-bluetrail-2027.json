@@ -1,0 +1,1051 @@
+{
+  "schemaVersion": 1,
+  "preparedAt": "2026-12-01",
+  "integrationStatus": "research_draft_not_published_pending_rights_and_route_file_validation",
+  "event": {
+    "eventId": "tenerife-bluetrail",
+    "name": "Tenerife Bluetrail by UTMB",
+    "edition": 2027,
+    "eventPeriod": {
+      "startDate": "2027-04-08",
+      "endDate": "2027-04-10",
+      "verified": true
+    },
+    "organizer": "IDECO, S.A.",
+    "technicalOperationalSupport": "UTMB Iberia S.L.",
+    "supportingEntities": [
+      "Cabildo Insular de Tenerife",
+      "Ayuntamientos on the route"
+    ],
+    "catalogRecord": {
+      "path": "event-dates.json",
+      "routeCountBeforeResearch": 0,
+      "liveRecordChanged": false
+    }
+  },
+  "routeCoverage": {
+    "publishedFormats": 13,
+    "uniqueRouteIds": 13,
+    "includesMainRaces": true,
+    "includesRelay": true,
+    "includesVertical": true,
+    "includesInclusiveFormats": true,
+    "duplicateGeometryAssumed": false
+  },
+  "sourceRegistry": {
+    "raceList": "https://tenerife.utmb.world/races",
+    "home": "https://tenerife.utmb.world/",
+    "regulations": "https://pdf.utmb.world/image/upload/v1780042781/tenerife/DOCUMENTOS/Reglamento%202027/Reglamento_TBT_2027_DEFINITIVO_es_ae4b5e7367.pdf.pdf",
+    "registrationConditions": "https://pdf.utmb.world/image/upload/v1780662418/tenerife/DOCUMENTOS/Condiciones%20de%20registro%202027/Condiciones_de_registro_DEFINITIVO_ES_BLUETRAIL_2027_utmb_en_119263a906.pdf.pdf",
+    "gpxIndex": "https://tenerife.utmb.world/race/tracks",
+    "nutritionGuide": "https://tenerife.utmb.world/nutrition-guide",
+    "kidsFamily": "https://tenerife.utmb.world/tbt-kids-family",
+    "retoJoelette": "https://tenerife.utmb.world/tbt-reto-joelette",
+    "inclusionNews": "https://tenerife.utmb.world/fr/news/tbt-inscripciones-otras-modalidades",
+    "idecoHome": "https://www.idecogestion.net/",
+    "idecoContact": "https://www.idecogestion.net/compliance/"
+  },
+  "generalCourseNotes": {
+    "semiAutonomy": "Alle Rennen werden in einer Etappe unter Semi-Selbstversorgung ausgetragen. Zwischen Verpflegungspunkten müssen Teilnehmende Essen, Trinken, Kleidung und Sicherheitsausrüstung selbst organisieren.",
+    "aidStations": "Das Reglement garantiert feste und flüssige Verpflegung zum Verzehr vor Ort sowie Wasser und Energie-/Isogetränke zum Auffüllen. Die genaue Liste und Zusammensetzung wird laut Reglement erst in Runner Guide/Webseite veröffentlicht.",
+    "longUnassistedSections": "Für langsamere Teilnehmende können Abschnitte ohne Verpflegung bei 110k, 82k und 68k länger als vier Stunden dauern.",
+    "cutoffPolicy": "Das Reglement nennt Gesamthöchstzeiten. Die verbindlichen Zwischenkontrollzeiten sollen später im Runner Guide und auf der Website veröffentlicht werden; daher wurden keine Zwischen-Cut-offs erfunden.",
+    "environment": "Im Teide-Nationalpark gelten besondere Regeln für Stockspitzen; bei 110k sind Stöcke im Bereich Roques de García zusätzlich vollständig verboten. Siehe offizielles Reglement.",
+    "mapProfileAvailability": "Die individuellen Rennseiten stellen Map/Profile-Bereiche bereit. Die Links in diesem Datensatz führen zur Originalseite; Karten oder Profilbilder wurden nicht kopiert."
+  },
+  "dataConflicts": [
+    {
+      "issue": "Vertical Night Challenge ascent",
+      "claims": [
+        {
+          "valueM": 850,
+          "source": "individual race page and race list"
+        },
+        {
+          "valueM": 870,
+          "source": "2027 regulations, approximate"
+        }
+      ],
+      "resolution": "Use 850 m as the current race-page figure; retain 870 m as conflicting approximate regulation figure; organizer confirmation requested."
+    },
+    {
+      "issue": "47k descent",
+      "claims": [
+        {
+          "valueM": 3300,
+          "source": "official race list"
+        },
+        {
+          "valueM": 3200,
+          "source": "individual 47k and relay pages"
+        }
+      ],
+      "resolution": "Do not select a single descent figure; elevationLossM remains null pending confirmation."
+    },
+    {
+      "issue": "24k descent",
+      "claims": [
+        {
+          "valueM": 2000,
+          "source": "official race list"
+        },
+        {
+          "valueM": 1900,
+          "source": "individual 24k page"
+        }
+      ],
+      "resolution": "Do not select a single descent figure; elevationLossM remains null pending confirmation."
+    },
+    {
+      "issue": "Family Race page date",
+      "claims": [
+        {
+          "value": "10 April 2027",
+          "source": "2027 official news and regulations"
+        },
+        {
+          "value": "21 March",
+          "source": "stale family page text"
+        }
+      ],
+      "resolution": "Use 10 April 2027; retain old page date as stale content requiring update."
+    },
+    {
+      "issue": "47k and 24k elevation loss",
+      "claims": [
+        {
+          "value": "official race list differs from individual race pages"
+        }
+      ],
+      "resolution": "Do not overwrite with one value until organizer confirms."
+    },
+    {
+      "issue": "Aid-station food on 82k page",
+      "claims": [
+        {
+          "value": "official 2027 regulations guarantee solid/liquid refreshments",
+          "source": "https://pdf.utmb.world/image/upload/v1780042781/tenerife/DOCUMENTOS/Reglamento%202027/Reglamento_TBT_2027_DEFINITIVO_es_ae4b5e7367.pdf.pdf"
+        },
+        {
+          "value": "82k individual page says no food supplies are provided",
+          "source": "https://tenerife.utmb.world/races/tbt-100K"
+        }
+      ],
+      "resolution": "Flag conflict; the 2027 regulations are the stronger event-wide source, but request confirmation of the individual-page wording."
+    }
+  ],
+  "routes": [
+    {
+      "routeId": "tenerife-bluetrail-110k-2027",
+      "name": "Tenerife Bluetrail 110k",
+      "format": "individual_ultra",
+      "date": "2027-04-09",
+      "startTimeLocal": "23:00",
+      "startLocation": "Playa de Los Cristianos, Arona",
+      "finishLocation": "Puerto de la Cruz",
+      "distanceKm": 110,
+      "elevationGainM": 6250,
+      "elevationLossM": 6250,
+      "courseSummary": "Punkt-zu-Punkt-Lauf von der Südküste über die Hochlagen des Teide bis zur Nordküste. Der Kurs führt über vulkanische Fels- und Kegelbereiche, Malpaís, in die Teide-Hochlage bis etwa 3.555 m und anschließend durch Kiefern- und Lorbeerwald sowie Küstenpfade nach Puerto de la Cruz.",
+      "surface": "Vulkanischer Fels und Geröll, Pfade in Malpaís, Wald- und Küstenwege; genaue Untergrundanteile nicht veröffentlicht.",
+      "highlights": [
+        "Start am Meer bei Los Cristianos",
+        "Teide-Nationalpark und Hochpunkt um 3.555 m",
+        "Sonnenaufgang in der Hochlage",
+        "Abstieg durch Kiefern- und Lorbeerwald bis zur Nordküste"
+      ],
+      "aidStations": {
+        "status": "route-specific_list_and_composition_pending_runner_guide",
+        "generalService": "Feste und flüssige Verpflegung an den Stationen; Wasser sowie Energie-/Isogetränke zum Auffüllen. Die genaue Stationsliste und Zusammensetzung soll in der Runner Guide/Webseite veröffentlicht werden.",
+        "longestSectionsMayExceedHours": 4,
+        "personalAssistanceAllowedAt": [
+          "Vilaflor",
+          "Portillo Alto",
+          "Tigaiga"
+        ]
+      },
+      "cutoffs": {
+        "maxRaceTimeMinutes": 1620,
+        "intermediateCutoffs": "Noch nicht veröffentlicht; laut Reglement später in Runner Guide/Webseite."
+      },
+      "mapProfileUrl": "https://tenerife.utmb.world/races/tbt-100M",
+      "gpxPageUrl": "https://tenerife.utmb.world/race/tracks",
+      "gpx": {
+        "permissionStatus": "not_granted",
+        "appPolicy": "blocked_fetch_import_store_process_map_display_download_and_link_until_separate_express_permission",
+        "fileOperations": {
+          "fetch": "blocked",
+          "import": "blocked",
+          "store": "blocked",
+          "process": "blocked",
+          "mapDisplay": "blocked",
+          "userDownload": "blocked",
+          "directFileLink": "blocked"
+        },
+        "officialPageLinkPermission": "not_granted",
+        "restrictionNotice": {
+          "status": "no_explicit_notice_found_in_visible_official_page_text",
+          "exactWording": null,
+          "sourceChecked": [
+            "https://tenerife.utmb.world/race/tracks",
+            "https://tenerife.utmb.world/races/tbt-100M"
+          ],
+          "affectedRoute": null
+        },
+        "metadataStatus": "not_inspected_no_binary_downloaded",
+        "officialFileVersion": "2025",
+        "directUrl": "https://pdf.utmb.world/raw/upload/v1740503518/tenerife/Races/TRACKS/DESCARGA%202025/Bluetrail_2025_Chanajiga_Directo_Ultra_Cristianos_e6e1f0a1ce.gpx",
+        "sourceChecked": [
+          "https://tenerife.utmb.world/race/tracks",
+          "https://tenerife.utmb.world/races/tbt-100M"
+        ],
+        "note": "Offizieller Download-Index verlinkt eine 2025-Datei, nicht als 2027-Strecke akzeptiert."
+      },
+      "sourceUrls": [
+        "https://tenerife.utmb.world/races/tbt-100M",
+        "https://tenerife.utmb.world/races",
+        "https://pdf.utmb.world/image/upload/v1780042781/tenerife/DOCUMENTOS/Reglamento%202027/Reglamento_TBT_2027_DEFINITIVO_es_ae4b5e7367.pdf.pdf"
+      ]
+    },
+    {
+      "routeId": "tenerife-bluetrail-82k-2027",
+      "name": "Tenerife Bluetrail 82k",
+      "format": "individual_ultra",
+      "date": "2027-04-10",
+      "startTimeLocal": "06:00",
+      "startLocation": "Vilaflor, nahe der Kirche San Pedro",
+      "finishLocation": "Puerto de la Cruz",
+      "distanceKm": 82,
+      "elevationGainM": 3300,
+      "elevationLossM": 4800,
+      "courseSummary": "Rund um Vilaflor führt der Kurs zunächst in die Corona-Forestal-Zone, hinunter zur Charca de Trevejos und auf den GR 131. Über Camino Real de Chasna und die erodierte Mondlandschaft geht es in den Teide-Nationalpark und auf dem Filo-Trail oberhalb von 2.100 m weiter; der Schlussabstieg verläuft durch Kiefernwald nach Puerto de la Cruz.",
+      "surface": "Historische Bergwege, GR 131, Waldpfade und vulkanisch geprägte Hochlandwege; genaue Untergrundanteile nicht veröffentlicht.",
+      "highlights": [
+        "Vilaflor und Corona-Forestal-Naturpark",
+        "Camino Real de Chasna",
+        "Lunar Landscape",
+        "Filo-Trail und Hochlage im Teide-Nationalpark"
+      ],
+      "aidStations": {
+        "status": "route-specific_list_and_composition_pending_runner_guide",
+        "generalService": "Reglement garantiert feste und flüssige Verpflegung; Wasser und Energie-/Isogetränke zum Auffüllen. Genaue Liste und Zusammensetzung noch offen.",
+        "longestSectionsMayExceedHours": 4,
+        "personalAssistanceAllowedAt": [
+          "Izaña",
+          "Tigaiga"
+        ],
+        "pageConflict": "Die einzelne 82k-Seite nennt unter empfohlenem Material fehlende Essensversorgung an Verpflegungsstellen; das Reglement 2027 sagt dagegen, dass Verpflegungspunkte feste und flüssige Verpflegung anbieten. Veranstalterklärung erforderlich."
+      },
+      "cutoffs": {
+        "maxRaceTimeMinutes": 1080,
+        "intermediateCutoffs": "Noch nicht veröffentlicht; laut Reglement später in Runner Guide/Webseite."
+      },
+      "mapProfileUrl": "https://tenerife.utmb.world/races/tbt-100K",
+      "gpxPageUrl": "https://tenerife.utmb.world/race/tracks",
+      "gpx": {
+        "permissionStatus": "not_granted",
+        "appPolicy": "blocked_fetch_import_store_process_map_display_download_and_link_until_separate_express_permission",
+        "fileOperations": {
+          "fetch": "blocked",
+          "import": "blocked",
+          "store": "blocked",
+          "process": "blocked",
+          "mapDisplay": "blocked",
+          "userDownload": "blocked",
+          "directFileLink": "blocked"
+        },
+        "officialPageLinkPermission": "not_granted",
+        "restrictionNotice": {
+          "status": "no_explicit_notice_found_in_visible_official_page_text",
+          "exactWording": null,
+          "sourceChecked": [
+            "https://tenerife.utmb.world/race/tracks",
+            "https://tenerife.utmb.world/races/tbt-100K"
+          ],
+          "affectedRoute": null
+        },
+        "metadataStatus": "not_inspected_no_binary_downloaded",
+        "officialFileVersion": "2027",
+        "directUrl": "https://pdf.utmb.world/raw/upload/v1779958614/tenerife/2027_TBT_VILAFLOR_82km_3300m_15dda65079.gpx",
+        "sourceChecked": [
+          "https://tenerife.utmb.world/race/tracks",
+          "https://tenerife.utmb.world/races/tbt-100K"
+        ],
+        "note": "Offizieller Link benennt 2027 und 82 km; Datei wurde nicht geladen oder metadatengeprüft."
+      },
+      "sourceUrls": [
+        "https://tenerife.utmb.world/races/tbt-100K",
+        "https://tenerife.utmb.world/races",
+        "https://pdf.utmb.world/image/upload/v1780042781/tenerife/DOCUMENTOS/Reglamento%202027/Reglamento_TBT_2027_DEFINITIVO_es_ae4b5e7367.pdf.pdf"
+      ]
+    },
+    {
+      "routeId": "tenerife-bluetrail-68k-2027",
+      "name": "Tenerife Bluetrail 68k",
+      "format": "individual_ultra",
+      "date": "2027-04-09",
+      "startTimeLocal": "08:00",
+      "startLocation": "Plaza del Adelantado, La Esperanza",
+      "finishLocation": "Puerto de la Cruz",
+      "distanceKm": 68,
+      "elevationGainM": 3600,
+      "elevationLossM": 4500,
+      "courseSummary": "Von La Esperanza folgt der Kurs dem GR 131 durch Kiefernwald und traditionelle Wege, vorbei an Las Lagunetas und dem Gaitero-Gebiet. Über Lomo de La Resbala und den Kiefernwald von La Orotava erreicht er La Caldera; schnelle Abschnitte wechseln mit technischen Trails, bevor der lange Abstieg nach Puerto de la Cruz führt.",
+      "surface": "Kiefernwald, traditionelle Wege, GR 131, schnelle und technische Trailabschnitte; genaue Untergrundanteile nicht veröffentlicht.",
+      "highlights": [
+        "Start in La Esperanza",
+        "GR 131 und Las Lagunetas",
+        "Gaitero mit Blick auf den Teide",
+        "La Caldera und Ausblicke über Orotava-Tal und Atlantik"
+      ],
+      "aidStations": {
+        "status": "route-specific_list_and_composition_pending_runner_guide",
+        "generalService": "Feste und flüssige Verpflegung an den Stationen; Wasser und Energie-/Isogetränke zum Auffüllen. Genaue Liste und Zusammensetzung noch offen.",
+        "longestSectionsMayExceedHours": 4,
+        "personalAssistanceAllowedAt": [
+          "La Caldera",
+          "Tigaiga"
+        ]
+      },
+      "cutoffs": {
+        "maxRaceTimeMinutes": 960,
+        "intermediateCutoffs": "Noch nicht veröffentlicht; laut Reglement später in Runner Guide/Webseite."
+      },
+      "mapProfileUrl": "https://tenerife.utmb.world/races/tbt-100K-68k",
+      "gpxPageUrl": "https://tenerife.utmb.world/race/tracks",
+      "gpx": {
+        "permissionStatus": "not_granted",
+        "appPolicy": "blocked_fetch_import_store_process_map_display_download_and_link_until_separate_express_permission",
+        "fileOperations": {
+          "fetch": "blocked",
+          "import": "blocked",
+          "store": "blocked",
+          "process": "blocked",
+          "mapDisplay": "blocked",
+          "userDownload": "blocked",
+          "directFileLink": "blocked"
+        },
+        "officialPageLinkPermission": "not_granted",
+        "restrictionNotice": {
+          "status": "no_explicit_notice_found_in_visible_official_page_text",
+          "exactWording": null,
+          "sourceChecked": [
+            "https://tenerife.utmb.world/race/tracks",
+            "https://tenerife.utmb.world/races/tbt-100K-68k"
+          ],
+          "affectedRoute": null
+        },
+        "metadataStatus": "not_inspected_no_binary_downloaded",
+        "officialFileVersion": "2027",
+        "directUrl": "https://pdf.utmb.world/raw/upload/v1779958611/tenerife/2027_TBT_LA_ESPERANZA_68km_3600m_d784b08256.gpx",
+        "sourceChecked": [
+          "https://tenerife.utmb.world/race/tracks",
+          "https://tenerife.utmb.world/races/tbt-100K-68k"
+        ],
+        "note": "Offizieller Link benennt 2027 und 68 km; Datei wurde nicht geladen oder metadatengeprüft."
+      },
+      "sourceUrls": [
+        "https://tenerife.utmb.world/races/tbt-100K-68k",
+        "https://tenerife.utmb.world/races",
+        "https://pdf.utmb.world/image/upload/v1780042781/tenerife/DOCUMENTOS/Reglamento%202027/Reglamento_TBT_2027_DEFINITIVO_es_ae4b5e7367.pdf.pdf"
+      ]
+    },
+    {
+      "routeId": "tenerife-bluetrail-47k-2027",
+      "name": "Tenerife Bluetrail 47k",
+      "format": "individual_trail",
+      "date": "2027-04-10",
+      "startTimeLocal": "08:30",
+      "startLocation": "Parque Etnográfico de Pinolere, La Orotava",
+      "finishLocation": "Puerto de la Cruz",
+      "distanceKm": 47,
+      "elevationGainM": 2600,
+      "elevationLossM": null,
+      "elevationLossClaims": [
+        {
+          "valueM": 3300,
+          "source": "https://tenerife.utmb.world/races"
+        },
+        {
+          "valueM": 3200,
+          "source": "https://tenerife.utmb.world/races/tbt-50K"
+        }
+      ],
+      "courseSummary": "Der Start liegt im ethnografischen Park von Pinolere. Die Route quert Kiefern-, Heide- und Lorbeerwald und führt über den markanten Anstieg zum Asomadero – mehr als 600 Höhenmeter auf gut zwei Kilometern – zum Ziel an der Küste von Puerto de la Cruz.",
+      "surface": "Waldpfade in Kiefern-, Heide- und Lorbeerwald sowie steile Bergtrails; genaue Untergrundanteile nicht veröffentlicht.",
+      "highlights": [
+        "Pinolere und La Orotava",
+        "Kiefern-, Heide- und Lorbeerwald",
+        "Asomadero-Anstieg mit mehr als 600 hm auf gut 2 km",
+        "Ziel in Puerto de la Cruz"
+      ],
+      "aidStations": {
+        "status": "route_specific_details_pending_runner_guide",
+        "generalService": "Reglement garantiert feste und flüssige Verpflegung; genaue Stationen und Zusammensetzung noch offen.",
+        "personalAssistance": "Für 47k ist persönliche Unterstützung an allen Streckenpunkten untersagt."
+      },
+      "cutoffs": {
+        "maxRaceTimeMinutes": 690,
+        "intermediateCutoffs": "Noch nicht veröffentlicht; laut Reglement später in Runner Guide/Webseite."
+      },
+      "mapProfileUrl": "https://tenerife.utmb.world/races/tbt-50K",
+      "gpxPageUrl": "https://tenerife.utmb.world/race/tracks",
+      "gpx": {
+        "permissionStatus": "not_granted",
+        "appPolicy": "blocked_fetch_import_store_process_map_display_download_and_link_until_separate_express_permission",
+        "fileOperations": {
+          "fetch": "blocked",
+          "import": "blocked",
+          "store": "blocked",
+          "process": "blocked",
+          "mapDisplay": "blocked",
+          "userDownload": "blocked",
+          "directFileLink": "blocked"
+        },
+        "officialPageLinkPermission": "not_granted",
+        "restrictionNotice": {
+          "status": "no_explicit_notice_found_in_visible_official_page_text",
+          "exactWording": null,
+          "sourceChecked": [
+            "https://tenerife.utmb.world/race/tracks",
+            "https://tenerife.utmb.world/races/tbt-50K"
+          ],
+          "affectedRoute": null
+        },
+        "metadataStatus": "not_inspected_no_binary_downloaded",
+        "officialFileVersion": "2025",
+        "directUrl": "https://pdf.utmb.world/raw/upload/v1740503514/tenerife/Races/TRACKS/DESCARGA%202025/Bluetrail_2025_Chanajiga_Directo_Maraton_cf28ffb9d4.gpx",
+        "sourceChecked": [
+          "https://tenerife.utmb.world/race/tracks",
+          "https://tenerife.utmb.world/races/tbt-50K"
+        ],
+        "note": "Offizieller Download-Index verlinkt eine 2025-Datei, nicht als 2027-Strecke akzeptiert."
+      },
+      "sourceUrls": [
+        "https://tenerife.utmb.world/races/tbt-50K",
+        "https://tenerife.utmb.world/races",
+        "https://pdf.utmb.world/image/upload/v1780042781/tenerife/DOCUMENTOS/Reglamento%202027/Reglamento_TBT_2027_DEFINITIVO_es_ae4b5e7367.pdf.pdf"
+      ]
+    },
+    {
+      "routeId": "tenerife-bluetrail-24k-2027",
+      "name": "Tenerife Bluetrail 24k",
+      "format": "individual_trail",
+      "date": "2027-04-10",
+      "startTimeLocal": "17:30",
+      "startLocation": "Palo Blanco, Los Realejos",
+      "finishLocation": "Puerto de la Cruz",
+      "distanceKm": 24,
+      "elevationGainM": 1300,
+      "elevationLossM": null,
+      "elevationLossClaims": [
+        {
+          "valueM": 2000,
+          "source": "https://tenerife.utmb.world/races"
+        },
+        {
+          "valueM": 1900,
+          "source": "https://tenerife.utmb.world/races/tbt-20K"
+        }
+      ],
+      "courseSummary": "Die 24-km-Strecke startet in Palo Blanco im Norden Teneriffas. Sie führt über den Bereich El Asomadero und den Küstenweg Rambla de Castro durch grüne Berglandschaft mit Blick auf den Atlantik; durch den späten Start ist ein Teil des Laufs bei Dunkelheit zu erwarten.",
+      "surface": "Bergpfade und Küstenweg; genaue Untergrundanteile nicht veröffentlicht.",
+      "highlights": [
+        "Palo Blanco und Los Realejos",
+        "El Asomadero",
+        "Rambla de Castro mit Küstenblick",
+        "Später Start um 17:30 Uhr, Dämmerungs-/Nachtabschnitt möglich"
+      ],
+      "aidStations": {
+        "status": "route_specific_details_pending_runner_guide",
+        "generalService": "Reglement garantiert feste und flüssige Verpflegung; genaue Stationen und Zusammensetzung noch offen.",
+        "personalAssistance": "Für 24k ist persönliche Unterstützung an allen Streckenpunkten untersagt."
+      },
+      "cutoffs": {
+        "maxRaceTimeMinutes": 360,
+        "intermediateCutoffs": "Noch nicht veröffentlicht; laut Reglement später in Runner Guide/Webseite."
+      },
+      "mapProfileUrl": "https://tenerife.utmb.world/races/tbt-20K",
+      "gpxPageUrl": "https://tenerife.utmb.world/race/tracks",
+      "gpx": {
+        "permissionStatus": "not_granted",
+        "appPolicy": "blocked_fetch_import_store_process_map_display_download_and_link_until_separate_express_permission",
+        "fileOperations": {
+          "fetch": "blocked",
+          "import": "blocked",
+          "store": "blocked",
+          "process": "blocked",
+          "mapDisplay": "blocked",
+          "userDownload": "blocked",
+          "directFileLink": "blocked"
+        },
+        "officialPageLinkPermission": "not_granted",
+        "restrictionNotice": {
+          "status": "no_explicit_notice_found_in_visible_official_page_text",
+          "exactWording": null,
+          "sourceChecked": [
+            "https://tenerife.utmb.world/race/tracks",
+            "https://tenerife.utmb.world/races/tbt-20K"
+          ],
+          "affectedRoute": null
+        },
+        "metadataStatus": "not_inspected_no_binary_downloaded",
+        "officialFileVersion": "2025",
+        "directUrl": "https://pdf.utmb.world/raw/upload/v1740510019/tenerife/Races/TRACKS/DESCARGA%202025/Bluetrail_2025_24k_75757e7711.gpx",
+        "sourceChecked": [
+          "https://tenerife.utmb.world/race/tracks",
+          "https://tenerife.utmb.world/races/tbt-20K"
+        ],
+        "note": "Offizieller Download-Index verlinkt eine 2025-Datei, nicht als 2027-Strecke akzeptiert."
+      },
+      "sourceUrls": [
+        "https://tenerife.utmb.world/races/tbt-20K",
+        "https://tenerife.utmb.world/races",
+        "https://pdf.utmb.world/image/upload/v1780042781/tenerife/DOCUMENTOS/Reglamento%202027/Reglamento_TBT_2027_DEFINITIVO_es_ae4b5e7367.pdf.pdf"
+      ]
+    },
+    {
+      "routeId": "tenerife-bluetrail-47k-relay-2027",
+      "name": "Tenerife Bluetrail 47k Relay",
+      "format": "two_person_relay",
+      "date": "2027-04-10",
+      "startTimeLocal": "08:30",
+      "startLocation": "Parque Etnográfico de Pinolere, La Orotava",
+      "finishLocation": "Puerto de la Cruz",
+      "distanceKm": 47,
+      "elevationGainM": 2600,
+      "elevationLossM": null,
+      "elevationLossClaims": [
+        {
+          "valueM": 3300,
+          "source": "https://tenerife.utmb.world/races"
+        },
+        {
+          "valueM": 3200,
+          "source": "https://tenerife.utmb.world/races/tbt-relay-50K"
+        }
+      ],
+      "courseSummary": "Zweierstaffel auf der 47-km-Verbindung von Pinolere nach Puerto de la Cruz. Läufer 1 bewältigt 22,5 km durch Lorbeer- und Kiefernwald bis zum Wechsel in Chanajiga; Läufer 2 übernimmt dort, steigt zum Asomadero auf und läuft über den langen Abstieg zum Ziel an der Küste.",
+      "surface": "Erster Abschnitt durch Lorbeer- und Kiefernwald; zweiter Abschnitt mit steilem Bergtrail am Asomadero und Abstieg; genaue Untergrundanteile nicht veröffentlicht.",
+      "highlights": [
+        "Zwei Läufer teilen sich die 47 km",
+        "Wechselpunkt Chanajiga nach 22,5 km",
+        "Asomadero-Anstieg im zweiten Abschnitt",
+        "Gemeinsames Ziel in Puerto de la Cruz"
+      ],
+      "relayLegs": [
+        {
+          "leg": 1,
+          "distanceKm": 22.5,
+          "start": "Pinolere",
+          "finish": "Chanajiga",
+          "maxTimeMinutes": 300
+        },
+        {
+          "leg": 2,
+          "distanceKm": 24.5,
+          "start": "Chanajiga",
+          "finish": "Puerto de la Cruz",
+          "maxTimeMinutes": 390
+        }
+      ],
+      "aidStations": {
+        "status": "route_specific_details_pending_runner_guide",
+        "generalService": "Reglement garantiert feste und flüssige Verpflegung; genaue Stationen und Zusammensetzung noch offen.",
+        "personalAssistance": "Für 47k Relay ist persönliche Unterstützung an allen Streckenpunkten untersagt."
+      },
+      "cutoffs": {
+        "maxRaceTimeMinutes": 690,
+        "intermediateCutoffs": "5 Stunden für den ersten und 6 Stunden 30 Minuten für den zweiten Staffelläufer; weitere Kontrollpunktzeiten noch nicht veröffentlicht."
+      },
+      "mapProfileUrl": "https://tenerife.utmb.world/races/tbt-relay-50K",
+      "gpxPageUrl": "https://tenerife.utmb.world/race/tracks",
+      "gpx": {
+        "permissionStatus": "not_granted",
+        "appPolicy": "blocked_fetch_import_store_process_map_display_download_and_link_until_separate_express_permission",
+        "fileOperations": {
+          "fetch": "blocked",
+          "import": "blocked",
+          "store": "blocked",
+          "process": "blocked",
+          "mapDisplay": "blocked",
+          "userDownload": "blocked",
+          "directFileLink": "blocked"
+        },
+        "officialPageLinkPermission": "not_granted",
+        "restrictionNotice": {
+          "status": "no_explicit_notice_found_in_visible_official_page_text",
+          "exactWording": null,
+          "sourceChecked": [
+            "https://tenerife.utmb.world/race/tracks",
+            "https://tenerife.utmb.world/races/tbt-relay-50K"
+          ],
+          "affectedRoute": null
+        },
+        "metadataStatus": "not_inspected_no_binary_downloaded",
+        "sourceChecked": [
+          "https://tenerife.utmb.world/race/tracks",
+          "https://tenerife.utmb.world/races/tbt-relay-50K"
+        ],
+        "note": "Die Relay-Seite bietet Map/Profile/GPX-Reiter, aber im offiziellen Track-Index ist kein eigener Relay-Download aufgeführt. Eine separate Datei oder die Erlaubnis zur Verwendung der 47k-Datei wurde nicht bestätigt."
+      },
+      "sourceUrls": [
+        "https://tenerife.utmb.world/races/tbt-relay-50K",
+        "https://tenerife.utmb.world/races",
+        "https://pdf.utmb.world/image/upload/v1780042781/tenerife/DOCUMENTOS/Reglamento%202027/Reglamento_TBT_2027_DEFINITIVO_es_ae4b5e7367.pdf.pdf"
+      ]
+    },
+    {
+      "routeId": "tenerife-bluetrail-vertical-night-2027",
+      "name": "Vertical Night Challenge",
+      "format": "vertical_night",
+      "date": "2027-04-08",
+      "startTimeLocal": "20:30",
+      "startLocation": "Playa del Socorro, Los Realejos",
+      "finishLocation": "Mirador de La Corona",
+      "distanceKm": 6.5,
+      "elevationGainM": 850,
+      "elevationLossM": 120,
+      "elevationGainClaims": [
+        {
+          "valueM": 850,
+          "source": "https://tenerife.utmb.world/races/tbt-VK"
+        },
+        {
+          "valueM": 870,
+          "source": "https://pdf.utmb.world/image/upload/v1780042781/tenerife/DOCUMENTOS/Reglamento%202027/Reglamento_TBT_2027_DEFINITIVO_es_ae4b5e7367.pdf.pdf"
+        }
+      ],
+      "courseSummary": "Nächtlicher, steiler Aufstieg direkt von der Küste. Die Strecke folgt zunächst einem Abschnitt der Route 040 und anschließend dem Madre-Juana-Trail bis zum Mirador de La Corona, mit Blick auf das Orotava-Tal.",
+      "surface": "Steile, technische Bergpfade; Startbereich an vulkanischem Strandsand. Genaue Untergrundanteile nicht veröffentlicht.",
+      "highlights": [
+        "Start am Playa del Socorro",
+        "Abschnitt auf der Route 040",
+        "Madre-Juana-Trail",
+        "Ziel am Mirador de La Corona"
+      ],
+      "aidStations": {
+        "status": "not_published",
+        "details": "Keine Streckenverpflegungspunkte im geprüften Reglement ausgewiesen."
+      },
+      "cutoffs": {
+        "maxRaceTimeMinutes": 90,
+        "intermediateCutoffs": null
+      },
+      "mapProfileUrl": "https://tenerife.utmb.world/races/tbt-VK",
+      "gpxPageUrl": "https://tenerife.utmb.world/races/tbt-VK",
+      "gpx": {
+        "permissionStatus": "not_granted",
+        "appPolicy": "blocked_fetch_import_store_process_map_display_download_and_link_until_separate_express_permission",
+        "fileOperations": {
+          "fetch": "blocked",
+          "import": "blocked",
+          "store": "blocked",
+          "process": "blocked",
+          "mapDisplay": "blocked",
+          "userDownload": "blocked",
+          "directFileLink": "blocked"
+        },
+        "officialPageLinkPermission": "not_granted",
+        "restrictionNotice": {
+          "status": "no_explicit_notice_found_in_visible_official_page_text",
+          "exactWording": null,
+          "sourceChecked": [
+            "https://tenerife.utmb.world/races/tbt-VK",
+            "https://tenerife.utmb.world/race/tracks"
+          ],
+          "affectedRoute": null
+        },
+        "metadataStatus": "not_inspected_no_binary_downloaded",
+        "sourceChecked": [
+          "https://tenerife.utmb.world/races/tbt-VK",
+          "https://tenerife.utmb.world/race/tracks"
+        ],
+        "note": "Die Streckenseite zeigt Map + GPX-Reiter, aber im offiziellen Download-Index wurde kein separater Vertical-Download gefunden. Kein Binärfile geladen."
+      },
+      "sourceUrls": [
+        "https://tenerife.utmb.world/races/tbt-VK",
+        "https://tenerife.utmb.world/races",
+        "https://pdf.utmb.world/image/upload/v1780042781/tenerife/DOCUMENTOS/Reglamento%202027/Reglamento_TBT_2027_DEFINITIVO_es_ae4b5e7367.pdf.pdf"
+      ]
+    },
+    {
+      "routeId": "tenerife-bluetrail-reto-8k-2027",
+      "name": "Reto – 8 km",
+      "format": "inclusive_challenge",
+      "date": "2027-04-10",
+      "startTimeLocal": "10:00",
+      "startLocation": "Mirador de San Pedro",
+      "finishLocation": "Puerto de la Cruz / Martiánez beach",
+      "distanceKm": 8,
+      "elevationGainM": null,
+      "elevationLossM": null,
+      "courseSummary": "Inklusive 8-km-Distanz für Teilnehmende, die aufgrund einer Behinderung nicht an den übrigen Wettbewerben teilnehmen können. Der Start liegt am Mirador de San Pedro; das Ziel befindet sich in Puerto de la Cruz.",
+      "surface": "Streckenuntergrund und genaue Streckenführung nicht ausreichend beschrieben; offizielle Karte verlinkt.",
+      "highlights": [
+        "Inklusives Format",
+        "Start am Mirador de San Pedro",
+        "Gemeinsames Ziel in Puerto de la Cruz"
+      ],
+      "aidStations": {
+        "status": "not_published",
+        "details": "Keine separaten Verpflegungsangaben gefunden."
+      },
+      "cutoffs": {
+        "maxRaceTimeMinutes": null,
+        "intermediateCutoffs": null
+      },
+      "mapProfileUrl": "https://tenerife.utmb.world/tbt-reto-joelette",
+      "gpxPageUrl": "https://tenerife.utmb.world/tbt-reto-joelette",
+      "gpx": {
+        "permissionStatus": "not_granted",
+        "appPolicy": "blocked_fetch_import_store_process_map_display_download_and_link_until_separate_express_permission",
+        "fileOperations": {
+          "fetch": "blocked",
+          "import": "blocked",
+          "store": "blocked",
+          "process": "blocked",
+          "mapDisplay": "blocked",
+          "userDownload": "blocked",
+          "directFileLink": "blocked"
+        },
+        "officialPageLinkPermission": "not_granted",
+        "restrictionNotice": {
+          "status": "no_explicit_notice_found_in_visible_official_page_text",
+          "exactWording": null,
+          "sourceChecked": [
+            "https://tenerife.utmb.world/tbt-reto-joelette"
+          ],
+          "affectedRoute": null
+        },
+        "metadataStatus": "not_inspected_no_binary_downloaded",
+        "officialFileVersion": "2024",
+        "directUrl": "https://pdf.utmb.world/raw/upload/v1706193627/tenerife/Races/GPX/RETO_8_KM_1520951e6b.gpx",
+        "sourceChecked": [
+          "https://tenerife.utmb.world/tbt-reto-joelette"
+        ],
+        "note": "Seitenlink bezeichnet GPX 8 & 5 km, direkter Dateiname nennt nur RETO_8_KM; Datei-URL ist aus 2024. Kein 2027-File bestätigt."
+      },
+      "sourceUrls": [
+        "https://tenerife.utmb.world/tbt-reto-joelette",
+        "https://tenerife.utmb.world/fr/news/tbt-inscripciones-otras-modalidades",
+        "https://pdf.utmb.world/image/upload/v1780042781/tenerife/DOCUMENTOS/Reglamento%202027/Reglamento_TBT_2027_DEFINITIVO_es_ae4b5e7367.pdf.pdf"
+      ]
+    },
+    {
+      "routeId": "tenerife-bluetrail-reto-5k-2027",
+      "name": "Reto – 5 km",
+      "format": "inclusive_challenge",
+      "date": "2027-04-10",
+      "startTimeLocal": "10:00",
+      "startLocation": "Barranco de San Felipe",
+      "finishLocation": "Puerto de la Cruz / Martiánez beach",
+      "distanceKm": 5,
+      "elevationGainM": null,
+      "elevationLossM": null,
+      "courseSummary": "Inklusive 5-km-Distanz mit Start im Barranco de San Felipe und Ziel in Puerto de la Cruz. Die offizielle Seite nennt die Distanz und den Startpunkt, veröffentlicht aber keine detaillierte Streckenbeschreibung.",
+      "surface": "Nicht ausreichend veröffentlicht; keine Untergrundanteile bestätigt.",
+      "highlights": [
+        "Inklusives Format",
+        "Start im Barranco de San Felipe",
+        "Ziel an der Küste von Puerto de la Cruz"
+      ],
+      "aidStations": {
+        "status": "not_published",
+        "details": "Keine separaten Verpflegungsangaben gefunden."
+      },
+      "cutoffs": {
+        "maxRaceTimeMinutes": null,
+        "intermediateCutoffs": null
+      },
+      "mapProfileUrl": "https://tenerife.utmb.world/tbt-reto-joelette",
+      "gpxPageUrl": "https://tenerife.utmb.world/tbt-reto-joelette",
+      "gpx": {
+        "permissionStatus": "not_granted",
+        "appPolicy": "blocked_fetch_import_store_process_map_display_download_and_link_until_separate_express_permission",
+        "fileOperations": {
+          "fetch": "blocked",
+          "import": "blocked",
+          "store": "blocked",
+          "process": "blocked",
+          "mapDisplay": "blocked",
+          "userDownload": "blocked",
+          "directFileLink": "blocked"
+        },
+        "officialPageLinkPermission": "not_granted",
+        "restrictionNotice": {
+          "status": "no_explicit_notice_found_in_visible_official_page_text",
+          "exactWording": null,
+          "sourceChecked": [
+            "https://tenerife.utmb.world/tbt-reto-joelette"
+          ],
+          "affectedRoute": null
+        },
+        "metadataStatus": "not_inspected_no_binary_downloaded",
+        "officialFileVersion": "2024",
+        "directUrl": "https://pdf.utmb.world/raw/upload/v1706193627/tenerife/Races/GPX/RETO_8_KM_1520951e6b.gpx",
+        "sourceChecked": [
+          "https://tenerife.utmb.world/tbt-reto-joelette"
+        ],
+        "note": "Die offizielle Schaltfläche heißt GPX 8 & 5 km, der aufgelöste Dateiname nennt RETO_8_KM. Kein eindeutiger separater 5-km-Track für 2027 bestätigt."
+      },
+      "sourceUrls": [
+        "https://tenerife.utmb.world/tbt-reto-joelette",
+        "https://tenerife.utmb.world/fr/news/tbt-inscripciones-otras-modalidades",
+        "https://pdf.utmb.world/image/upload/v1780042781/tenerife/DOCUMENTOS/Reglamento%202027/Reglamento_TBT_2027_DEFINITIVO_es_ae4b5e7367.pdf.pdf"
+      ]
+    },
+    {
+      "routeId": "tenerife-bluetrail-reto-1k-2027",
+      "name": "Reto – 1 km",
+      "format": "inclusive_challenge",
+      "date": "2027-04-10",
+      "startTimeLocal": "10:00",
+      "startLocation": "Casa de la Aduana, Puerto de la Cruz",
+      "finishLocation": "Puerto de la Cruz / Martiánez beach",
+      "distanceKm": 1,
+      "elevationGainM": null,
+      "elevationLossM": null,
+      "courseSummary": "Kurze inklusive 1-km-Distanz mit Start an der Casa de la Aduana und Ziel an der Playa de Martiánez. Eine detaillierte Streckenführung ist nicht veröffentlicht.",
+      "surface": "Städtischer Verlauf laut Reglement; genauer Untergrund nicht weiter spezifiziert.",
+      "highlights": [
+        "Inklusives Format",
+        "Start an der Casa de la Aduana",
+        "Ziel an der Playa de Martiánez"
+      ],
+      "aidStations": {
+        "status": "not_published",
+        "details": "Keine separaten Verpflegungsangaben gefunden."
+      },
+      "cutoffs": {
+        "maxRaceTimeMinutes": null,
+        "intermediateCutoffs": null
+      },
+      "mapProfileUrl": "https://tenerife.utmb.world/tbt-reto-joelette",
+      "gpxPageUrl": "https://tenerife.utmb.world/tbt-reto-joelette",
+      "gpx": {
+        "permissionStatus": "not_granted",
+        "appPolicy": "blocked_fetch_import_store_process_map_display_download_and_link_until_separate_express_permission",
+        "fileOperations": {
+          "fetch": "blocked",
+          "import": "blocked",
+          "store": "blocked",
+          "process": "blocked",
+          "mapDisplay": "blocked",
+          "userDownload": "blocked",
+          "directFileLink": "blocked"
+        },
+        "officialPageLinkPermission": "not_granted",
+        "restrictionNotice": {
+          "status": "no_explicit_notice_found_in_visible_official_page_text",
+          "exactWording": null,
+          "sourceChecked": [
+            "https://tenerife.utmb.world/tbt-reto-joelette",
+            "https://tenerife.utmb.world/race/tracks"
+          ],
+          "affectedRoute": null
+        },
+        "metadataStatus": "not_inspected_no_binary_downloaded",
+        "sourceChecked": [
+          "https://tenerife.utmb.world/tbt-reto-joelette",
+          "https://tenerife.utmb.world/race/tracks"
+        ],
+        "note": "Die sichtbare GPX-Schaltfläche nennt 8 & 5 km; kein 1-km-GPX-Link gefunden."
+      },
+      "sourceUrls": [
+        "https://tenerife.utmb.world/tbt-reto-joelette",
+        "https://tenerife.utmb.world/fr/news/tbt-inscripciones-otras-modalidades",
+        "https://pdf.utmb.world/image/upload/v1780042781/tenerife/DOCUMENTOS/Reglamento%202027/Reglamento_TBT_2027_DEFINITIVO_es_ae4b5e7367.pdf.pdf"
+      ]
+    },
+    {
+      "routeId": "tenerife-bluetrail-joelette-8k-2027",
+      "name": "Joëlettes – 8 km",
+      "format": "inclusive_adaptive_team",
+      "date": "2027-04-10",
+      "startTimeLocal": "10:00",
+      "startLocation": "Mirador de San Pedro",
+      "finishLocation": "Puerto de la Cruz / Martiánez beach",
+      "distanceKm": 8,
+      "elevationGainM": null,
+      "elevationLossM": null,
+      "courseSummary": "Angepasstes Teamformat für Sportlerinnen und Sportler, die technische Unterstützung benötigen. Bis zu zehn Teams mit je fünf Teilnehmenden absolvieren etwa acht Kilometer vom Mirador de San Pedro bis zur Playa de Martiánez.",
+      "surface": "Die Seite verweist auf einen mit längeren Rennen geteilten Verlauf; exakte Streckenoberfläche und barrierebezogene Streckenmerkmale sind nicht veröffentlicht.",
+      "highlights": [
+        "Adaptives Teamformat",
+        "Maximal zehn Teams mit je fünf Personen",
+        "Start am Mirador de San Pedro",
+        "Ziel an der Playa de Martiánez"
+      ],
+      "aidStations": {
+        "status": "not_published",
+        "details": "Keine separaten Verpflegungsangaben gefunden."
+      },
+      "cutoffs": {
+        "maxRaceTimeMinutes": null,
+        "intermediateCutoffs": null
+      },
+      "mapProfileUrl": "https://tenerife.utmb.world/tbt-reto-joelette",
+      "gpxPageUrl": "https://tenerife.utmb.world/tbt-reto-joelette",
+      "gpx": {
+        "permissionStatus": "not_granted",
+        "appPolicy": "blocked_fetch_import_store_process_map_display_download_and_link_until_separate_express_permission",
+        "fileOperations": {
+          "fetch": "blocked",
+          "import": "blocked",
+          "store": "blocked",
+          "process": "blocked",
+          "mapDisplay": "blocked",
+          "userDownload": "blocked",
+          "directFileLink": "blocked"
+        },
+        "officialPageLinkPermission": "not_granted",
+        "restrictionNotice": {
+          "status": "no_explicit_notice_found_in_visible_official_page_text",
+          "exactWording": null,
+          "sourceChecked": [
+            "https://tenerife.utmb.world/tbt-reto-joelette"
+          ],
+          "affectedRoute": null
+        },
+        "metadataStatus": "not_inspected_no_binary_downloaded",
+        "sourceChecked": [
+          "https://tenerife.utmb.world/tbt-reto-joelette"
+        ],
+        "note": "Die Joëlettes-Seite verlinkt eine Karte und KMZ, aber keinen separaten GPX-Download."
+      },
+      "sourceUrls": [
+        "https://tenerife.utmb.world/tbt-reto-joelette",
+        "https://tenerife.utmb.world/fr/news/tbt-inscripciones-otras-modalidades",
+        "https://pdf.utmb.world/image/upload/v1780042781/tenerife/DOCUMENTOS/Reglamento%202027/Reglamento_TBT_2027_DEFINITIVO_es_ae4b5e7367.pdf.pdf"
+      ]
+    },
+    {
+      "routeId": "tenerife-bluetrail-family-race-5k-2027",
+      "name": "Family Race – 5 km",
+      "format": "family_team",
+      "date": "2027-04-10",
+      "startTimeLocal": "10:00",
+      "startLocation": "Barranco de San Felipe, Puerto de la Cruz",
+      "finishLocation": "Playa de Martiánez, Puerto de la Cruz",
+      "distanceKm": 5,
+      "elevationGainM": null,
+      "elevationLossM": null,
+      "courseSummary": "Familienlauf über fünf Kilometer vom Barranco de San Felipe zur Playa de Martiánez. Ein Team darf bis zu fünf Personen umfassen und muss mindestens eine erwachsene Person und ein minderjähriges Familienmitglied enthalten.",
+      "surface": "Laut Reglement etwa 60 % Piste/Weg und 40 % städtischer Untergrund.",
+      "highlights": [
+        "Gemeinsames Familienformat",
+        "Bis zu fünf Personen je Team",
+        "Start am Barranco de San Felipe",
+        "Ziel an der Playa de Martiánez"
+      ],
+      "aidStations": {
+        "status": "not_published",
+        "details": "Keine separaten Verpflegungsangaben gefunden."
+      },
+      "cutoffs": {
+        "maxRaceTimeMinutes": null,
+        "intermediateCutoffs": null
+      },
+      "mapProfileUrl": "https://tenerife.utmb.world/tbt-kids-family",
+      "gpxPageUrl": "https://tenerife.utmb.world/tbt-kids-family",
+      "gpx": {
+        "permissionStatus": "not_granted",
+        "appPolicy": "blocked_fetch_import_store_process_map_display_download_and_link_until_separate_express_permission",
+        "fileOperations": {
+          "fetch": "blocked",
+          "import": "blocked",
+          "store": "blocked",
+          "process": "blocked",
+          "mapDisplay": "blocked",
+          "userDownload": "blocked",
+          "directFileLink": "blocked"
+        },
+        "officialPageLinkPermission": "not_granted",
+        "restrictionNotice": {
+          "status": "no_explicit_notice_found_in_visible_official_page_text",
+          "exactWording": null,
+          "sourceChecked": [
+            "https://tenerife.utmb.world/tbt-kids-family"
+          ],
+          "affectedRoute": null
+        },
+        "metadataStatus": "not_inspected_no_binary_downloaded",
+        "officialFileVersion": "2024",
+        "directUrl": "https://pdf.utmb.world/raw/upload/v1706193627/tenerife/Races/GPX/FAMILY_RACE_01c8ec5ebe.gpx",
+        "sourceChecked": [
+          "https://tenerife.utmb.world/tbt-kids-family"
+        ],
+        "note": "Die Family-Race-Seite verlinkt eine 2024-Datei. Der Seiteninhalt nennt an anderer Stelle noch einen alten Märztermin; 2027-Datum 10. April ist durch 2027-News und Reglement bestätigt."
+      },
+      "sourceUrls": [
+        "https://tenerife.utmb.world/tbt-kids-family",
+        "https://tenerife.utmb.world/fr/news/tbt-inscripciones-otras-modalidades",
+        "https://pdf.utmb.world/image/upload/v1780042781/tenerife/DOCUMENTOS/Reglamento%202027/Reglamento_TBT_2027_DEFINITIVO_es_ae4b5e7367.pdf.pdf"
+      ]
+    },
+    {
+      "routeId": "tenerife-bluetrail-peque-race-1k-2027",
+      "name": "Peque Race – 1 km",
+      "format": "kids_adult_pair",
+      "date": "2027-04-10",
+      "startTimeLocal": "10:00",
+      "startLocation": "Casa de la Aduana, Puerto de la Cruz",
+      "finishLocation": "Playa de Martiánez, Puerto de la Cruz",
+      "distanceKm": 1,
+      "elevationGainM": null,
+      "elevationLossM": null,
+      "courseSummary": "Begleiteter Kinderlauf für Kinder unter sieben Jahren mit einer erwachsenen Begleitperson. Die etwa einen Kilometer lange Strecke führt von der Casa de la Aduana zur Playa de Martiánez.",
+      "surface": "Städtischer Verlauf; genaue Untergrundanteile nicht veröffentlicht.",
+      "highlights": [
+        "Kinder unter sieben Jahren mit erwachsener Begleitperson",
+        "Start an der Casa de la Aduana",
+        "Ziel an der Playa de Martiánez"
+      ],
+      "aidStations": {
+        "status": "not_published",
+        "details": "Keine separaten Verpflegungsangaben gefunden."
+      },
+      "cutoffs": {
+        "maxRaceTimeMinutes": null,
+        "intermediateCutoffs": null
+      },
+      "mapProfileUrl": "https://tenerife.utmb.world/tbt-kids-family",
+      "gpxPageUrl": "https://tenerife.utmb.world/tbt-kids-family",
+      "gpx": {
+        "permissionStatus": "not_granted",
+        "appPolicy": "blocked_fetch_import_store_process_map_display_download_and_link_until_separate_express_permission",
+        "fileOperations": {
+          "fetch": "blocked",
+          "import": "blocked",
+          "store": "blocked",
+          "process": "blocked",
+          "mapDisplay": "blocked",
+          "userDownload": "blocked",
+          "directFileLink": "blocked"
+        },
+        "officialPageLinkPermission": "not_granted",
+        "restrictionNotice": {
+          "status": "no_explicit_notice_found_in_visible_official_page_text",
+          "exactWording": null,
+          "sourceChecked": [
+            "https://tenerife.utmb.world/tbt-kids-family"
+          ],
+          "affectedRoute": null
+        },
+        "metadataStatus": "not_inspected_no_binary_downloaded",
+        "officialFileVersion": "2024",
+        "directUrl": "https://pdf.utmb.world/raw/upload/v1706193627/tenerife/Races/GPX/PEQUE_RACE_880435485a.gpx",
+        "sourceChecked": [
+          "https://tenerife.utmb.world/tbt-kids-family"
+        ],
+        "note": "Die Peque-Race-Seite verlinkt eine 2024-Datei. 2027-Datum 10. April wird durch die offizielle 2027-News und das Reglement bestätigt."
+      },
+      "sourceUrls": [
+        "https://tenerife.utmb.world/tbt-kids-family",
+        "https://tenerife.utmb.world/fr/news/tbt-inscripciones-otras-modalidades",
+        "https://pdf.utmb.world/image/upload/v1780042781/tenerife/DOCUMENTOS/Reglamento%202027/Reglamento_TBT_2027_DEFINITIVO_es_ae4b5e7367.pdf.pdf"
+      ]
+    }
+  ]
+}
