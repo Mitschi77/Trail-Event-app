@@ -65,7 +65,10 @@ begin
     'community_trails',
     'event_change_proposals',
     'event_push_subscriptions',
+    'event_push_rate_limits',
     'planner_data',
+    'strava_connections',
+    'strava_oauth_states',
     'strava_activities',
     'strava_race_activity_links'
   ]
