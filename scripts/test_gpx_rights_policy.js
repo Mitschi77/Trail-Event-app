@@ -42,4 +42,17 @@ assert.equal(policy.shouldBlockFetch("https://example.org/course.gpx", withheld)
 const missingMapPermission = { ...approved, permissions: { ...approved.permissions, gpxFileMapDisplay: false } };
 assert.equal(policy.canProcess(missingMapPermission), false);
 
+
+const tenerifeRouteIds = Object.keys(registry.routes).filter(id => id.startsWith("tenerife-bluetrail-"));
+assert.equal(tenerifeRouteIds.length, 13, "all Tenerife Bluetrail 2027 formats must have explicit registry entries");
+for (const routeId of tenerifeRouteIds) {
+  const entry = registry.routes[routeId];
+  assert.equal(entry.status, "pending", routeId + " must remain pending");
+  for (const action of policy.PROCESS_ACTIONS) {
+    assert.equal(policy.allows(entry, action), false, routeId + " must block " + action);
+  }
+  assert.equal(policy.canDownload(entry), false, routeId + " must block user downloads");
+  assert.equal(policy.canLink(entry), false, routeId + " must block official links until separately cleared");
+  assert.equal(policy.shouldBlockFetch("https://pdf.utmb.world/course.gpx", entry, true), true, routeId + " must block before GPX fetch");
+}
 console.log("GPX rights policy tests passed.");
