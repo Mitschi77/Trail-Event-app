@@ -76,7 +76,7 @@
 
       const emailValue = email.value.trim();
       const passwordValue = password.value;
-      if (!emailValue || !passwordValue || passwordValue.length < 8) {
+      if (!emailValue || !email.checkValidity() || !passwordValue || passwordValue.length < 8) {
         if (status) status.textContent = 'Bitte gib eine gültige E-Mail-Adresse und ein Passwort mit mindestens 8 Zeichen ein.';
         return;
       }
@@ -97,6 +97,13 @@
         signupButton.disabled = false;
       }
     };
+
+    form.addEventListener('submit', event => {
+      if (!registrationMode) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      window.plannerSignupClick();
+    }, true);
 
     cancelButton.addEventListener('click', resetRegistrationMode);
     if (loginButton) loginButton.addEventListener('click', resetRegistrationMode, true);
