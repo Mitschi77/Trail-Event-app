@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const [html, edge, migration, publicConfig, stravaDetail, deleteAccount, sw] = await Promise.all([
+const [html, edge, migration, publicConfig, stravaDetail, deleteAccount, sw, stravaConnect, stravaSync, stravaCallback] = await Promise.all([
   readFile(new URL("../index.html", import.meta.url), "utf8"),
   readFile(new URL("../supabase/functions/manage-northbound-access/index.ts", import.meta.url), "utf8"),
   readFile(new URL("../supabase/migrations/20261201100000_northbound_manual_account_approval.sql", import.meta.url), "utf8"),
@@ -10,6 +10,9 @@ const [html, edge, migration, publicConfig, stravaDetail, deleteAccount, sw] = a
   readFile(new URL("../supabase/functions/strava-activity-detail/index.ts", import.meta.url), "utf8"),
   readFile(new URL("../supabase/functions/delete-own-account/index.ts", import.meta.url), "utf8"),
   readFile(new URL("../sw.js", import.meta.url), "utf8"),
+  readFile(new URL("../supabase/functions/strava-connect/index.ts", import.meta.url), "utf8"),
+  readFile(new URL("../supabase/functions/strava-sync/index.ts", import.meta.url), "utf8"),
+  readFile(new URL("../supabase/functions/strava-callback/index.ts", import.meta.url), "utf8"),
 ]);
 
 test("registration is in approval mode and requires a 12-character password", () => {
@@ -223,4 +226,24 @@ test("late Strava responses cannot repopulate the previous account's activity ca
   const previewEnd=html.indexOf("function observeStravaRoutePreviews",previewStart);
   const preview=html.slice(previewStart,previewEnd);
   assert.ok(preview.includes("generation!==stravaDataGeneration||cloudUser?.id!==userId||stravaDataUserId!==userId"));
+});
+
+
+test("Strava connection status and disconnect operate only on the authenticated user's connection", () => {
+  const statusStart=stravaConnect.indexOf('if (action === "status")');
+  const disconnectStart=stravaConnect.indexOf('if (action === "disconnect")');
+  assert.ok(statusStart>=0&&disconnectStart>statusStart);
+  const status=stravaConnect.slice(statusStart,disconnectStart);
+  const disconnect=stravaConnect.slice(disconnectStart);
+  assert.ok(status.includes('.eq("user_id", user.id)'));
+  assert.ok(disconnect.includes('.eq("user_id", user.id)'));
+  assert.ok(disconnect.includes('.delete().eq("user_id", user.id)'));
+});
+
+test("Strava imports and OAuth callbacks remain bound to the initiating user", () => {
+  assert.ok(stravaSync.includes("const user = await requireUser(req)"));
+  assert.ok(stravaSync.includes("user_id: user.id"));
+  assert.ok(stravaSync.includes('.eq("user_id", user.id)'));
+  assert.ok(stravaCallback.includes("user_id: stateRow.user_id"));
+  assert.ok(stravaCallback.includes("stateRow.user_id"));
 });
