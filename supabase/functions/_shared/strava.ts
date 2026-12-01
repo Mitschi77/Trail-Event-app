@@ -79,7 +79,11 @@ export async function requireUser(req: Request) {
   });
   const { data, error } = await client.auth.getUser();
   if (error || !data.user) return null;
-  return data.user;
+  // Service-role operations bypass RLS, so enforce the approval gate here too.
+  const user = data.user;
+  const ownerId = "a5d10e85-e559-4d44-9ee0-d8b8de08262f";
+  if (user.id !== ownerId && user.app_metadata?.northbound_access !== "approved") return null;
+  return user;
 }
 
 export function getStravaCredentials() {
