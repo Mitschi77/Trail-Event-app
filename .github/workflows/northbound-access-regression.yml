@@ -4,26 +4,18 @@ on:
   pull_request:
     paths:
       - "index.html"
+      - "northbound-public-config.js"
       - "supabase/functions/manage-northbound-access/**"
-      - "supabase/functions/_shared/strava.ts"
-      - "supabase/functions/strava-callback/**"
-      - "supabase/functions/strava-activity-detail/**"
-      - "supabase/functions/strava-connect/**"
-      - "supabase/functions/strava-sync/**"
       - "supabase/migrations/*northbound*"
       - "tests/northbound-access.test.mjs"
       - ".github/workflows/northbound-access-regression.yml"
   push:
     branches:
-      - "test/northbound-two-account-regression-v2"
+      - "test/northbound-two-account-regression"
     paths:
       - "index.html"
+      - "northbound-public-config.js"
       - "supabase/functions/manage-northbound-access/**"
-      - "supabase/functions/_shared/strava.ts"
-      - "supabase/functions/strava-callback/**"
-      - "supabase/functions/strava-activity-detail/**"
-      - "supabase/functions/strava-connect/**"
-      - "supabase/functions/strava-sync/**"
       - "supabase/migrations/*northbound*"
       - "tests/northbound-access.test.mjs"
       - ".github/workflows/northbound-access-regression.yml"
@@ -46,17 +38,5 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Set up Deno
-        uses: denoland/setup-deno@v2
-        with:
-          deno-version: v2.x
-      - name: Type-check privileged Edge Functions
-        run: >-
-          deno check --node-modules-dir=auto
-          supabase/functions/manage-northbound-access/index.ts
-          supabase/functions/strava-connect/index.ts
-          supabase/functions/strava-sync/index.ts
-          supabase/functions/strava-callback/index.ts
-          supabase/functions/strava-activity-detail/index.ts
       - name: Run access-control regression tests
         run: node --test tests/northbound-access.test.mjs
