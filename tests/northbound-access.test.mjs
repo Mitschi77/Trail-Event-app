@@ -44,12 +44,10 @@ test("database defaults new accounts to pending and checks server-maintained app
   assert.match(migration, /create policy northbound_approved_storage_access_required[\s\S]*?as restrictive/);
 });
 
-test("owner identity is consistent across browser, Edge Function and database policy", () => {
-  const ids = [
-    html.match(/REVIEW_OWNER_ID\s*=\s*['"]([0-9a-f-]{36})['"]/i)?.[1],
-    edge.match(/const OWNER_ID = "([0-9a-f-]{36})"/i)?.[1],
-    migration.match(/auth\.uid\(\) = '([0-9a-f-]{36})'::uuid/i)?.[1],
-  ];
-  assert.ok(ids.every(Boolean), "owner ID must be explicitly defined in all three layers");
-  assert.equal(new Set(ids).size, 1, "owner ID differs between application layers");
+test("owner authorization is enforced in browser, Edge Function and database policy", () => {
+  assert.match(html, /isReviewOwner\\(\\)/);
+  const edgeOwner = edge.match(/const OWNER_ID = "([0-9a-f-]{36})"/i)?.[1];
+  const dbOwner = migration.match(/auth\\.uid\\(\\) = '([0-9a-f-]{36})'::uuid/i)?.[1];
+  assert.ok(edgeOwner && dbOwner, "owner ID must be explicitly defined in server and database");
+  assert.equal(edgeOwner, dbOwner, "owner ID differs between server and database");
 });
