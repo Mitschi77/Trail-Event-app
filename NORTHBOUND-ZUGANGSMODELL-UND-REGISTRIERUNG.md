@@ -1,123 +1,89 @@
-# NORTHBOUND – Zugangsmodell, Einladungen und offener Zugang
+# NORTHBOUND – Offener Zugang und Selbstregistrierung
 
-**Status:** Architektur- und Umsetzungsdokumentation; keine Änderung an produktiven Auth-Einstellungen, Datenbanktabellen oder Nutzerkonten.  
-**Ziel:** NORTHBOUND soll zunächst privat betrieben werden, eingeladene Tester unterstützen und später ohne grundlegenden Umbau einen offenen Registrierungszugang erhalten.
+**Ziel:** NORTHBOUND soll nach der privaten Betreiberphase direkt einen offenen Registrierungszugang unterstützen. Eine separate Einladungs- oder Testphase ist ausdrücklich nicht vorgesehen.
 
-## 1. Verbindliches Zielbild
+**Status:** Vorbereitungs- und Prüfstand. Die bestehende App enthält bereits eine sichtbare Aktion „Konto erstellen“ und ruft Supabase `auth.signUp()` auf. Ob die produktive Supabase-Auth-Konfiguration neue Registrierungen tatsächlich zulässt und E-Mail-Bestätigungen erzwingt, ist über die verfügbare Projektverbindung noch nicht auslesbar. Dieses Dokument aktiviert oder verändert keine produktiven Auth-Einstellungen.
 
-NORTHBOUND unterstützt drei Betriebsphasen innerhalb derselben App und desselben Supabase-Projekts:
+## 1. Verbindliches Zugangsmodell
 
-1. **Privater Einzelbetrieb:** Der Betreiber nutzt NORTHBOUND allein.
-2. **Geschlossene Testphase:** Der Betreiber lädt ausgewählte Personen ein. Jeder Tester erhält ein eigenes Supabase-Auth-Konto und sieht ausschließlich seine eigenen privaten Planungs-, Lauf- und Kontodaten.
-3. **Offener Zugang:** Interessierte können sich selbst registrieren. Bestehende Konten und Daten bleiben erhalten; ein Wechsel des Zugangsmodus darf keine Nutzerdaten migrieren oder löschen.
+Es gibt nur zwei Betriebszustände:
 
-Der offene Zugang wird als vorgesehener Produktmodus bereits in Architektur, Oberfläche und Dokumentation berücksichtigt. Er wird nicht versehentlich durch einen Code- oder Datenbank-Deploy aktiviert. Die tatsächliche Freischaltung erfolgt später bewusst und nach Sicherheits-, Datenschutz- und Funktionstests.
+1. **Privat (jetzt):** Das bestehende Betreiberkonto bleibt erhalten. Neue Nutzer werden noch nicht aktiv auf die App aufmerksam gemacht bzw. die öffentliche Registrierung wird erst nach Abschluss der offenen-Zugang-Prüfung freigegeben.
+2. **Offen (Zielzustand):** Jede interessierte Person kann sich selbst mit E-Mail-Adresse und Passwort registrieren. Es gibt keine Einladungscodes, Warteliste oder manuelle Freischaltung.
 
-## 2. Zugangsmodi
+Die Umstellung auf offen darf weder bestehende Konten noch vorhandene Planungsdaten verändern. Der Betreiber behält seine bestehenden Inhaberrechte.
 
-| Modus | Registrierung | Zugang |
-|---|---|---|
-| Privat | Betreiberkonto bereits vorhanden; keine öffentliche Neuregistrierung | Betreiber |
-| Einladung | Nur Personen mit gültiger Einladung | Eingeladene E-Mail-Adresse |
-| Offen | Selbstregistrierung für alle Interessierten | Nach E-Mail-Bestätigung und erfolgreicher Anmeldung |
+## 2. Registrierung und Anmeldung
 
-Der aktive Modus muss zentral und eindeutig konfiguriert sein. Die App darf keine widersprüchliche Registrierung anbieten, wenn Supabase Auth die Registrierung serverseitig nicht zulässt.
+Die vorhandene Oberfläche und Supabase-Anbindung enthalten bereits:
+- E-Mail-/Passwort-Anmeldung über `signInWithPassword()`.
+- Selbstregistrierung über `auth.signUp()`.
+- E-Mail-Weiterleitungsziel zur NORTHBOUND-App.
+- Wiederherstellung persönlicher Daten nach erfolgreicher Anmeldung.
 
-## 3. Registrierung und Einladung
+Vor dem öffentlichen Einsatz sind folgende Punkte verbindlich abzusichern:
+- E-Mail-Bestätigung muss in Supabase Auth aktiviert und im realen Ablauf geprüft sein.
+- Registrierungsformular muss Passwortbestätigung, klare Mindestanforderungen und passende Autofill-Angaben für ein neues Passwort anbieten.
+- Fehlertexte dürfen nicht verraten, ob eine fremde E-Mail-Adresse bereits registriert ist.
+- Bestätigungs-, Wiederholungs- und abgelaufene Links sowie Passwort-Zurücksetzen müssen geprüft werden.
+- Die erlaubten Redirect-URLs müssen exakt auf die produktive NORTHBOUND-Adresse begrenzt sein.
+- Schutz gegen automatisierte Registrierungen (CAPTCHA/Anti-Abuse und Auth-Limits) muss vor öffentlicher Bewerbung eingerichtet und getestet werden.
+- Der Betreiber darf niemals über frei änderbare Nutzermetadaten Adminrechte erhalten oder verlieren.
 
-### Offene Registrierung (spätere Freischaltung)
+## 3. Persönliche Daten und Benutzertrennung
 
-- Registrierungsformular mit E-Mail-Adresse und Passwort sowie Passwortbestätigung.
-- Verständliche Hinweise zu Passwortanforderungen und E-Mail-Bestätigung.
-- Bestätigung der E-Mail-Adresse vor Freigabe persönlicher Cloud-Funktionen, sofern die Supabase-Auth-Konfiguration dies verlangt.
-- Links zu Datenschutz, Impressum und Nutzungsbedingungen vor dem Absenden.
-- Erfassung der jeweils gültigen Datenschutz-/Nutzungsbedingungen-Version und des Zeitpunkts einer erforderlichen Zustimmung; keine vorangekreuzten Einwilligungen.
-- Keine unnötigen Pflichtangaben wie Wohnadresse, Geburtsdatum oder Telefonnummer.
-- Sichere Fehlermeldungen, die keine Auskunft darüber geben, ob eine fremde E-Mail-Adresse bereits registriert ist.
-- Schutz gegen automatisierte Registrierungen (z. B. CAPTCHA/Anti-Abuse-Schutz und angemessene Auth-Limits), bevor offener Zugang aktiviert wird.
+Die aktuelle Datenbankprüfung am 1. Dezember 2026 ergab:
+- `public.planner_data`: RLS aktiviert und erzwungen; Lesen, Einfügen, Ändern und Löschen sind auf `auth.uid() = user_id` beschränkt.
+- `public.strava_activities`: RLS aktiviert; Lesen ist auf die eigene `user_id` begrenzt.
+- `public.strava_race_activity_links`: RLS aktiviert; alle Operationen sind auf die eigene `user_id` begrenzt.
+- Der private Dokumentenspeicher `trail-private-documents` begrenzt Lesen, Schreiben, Ändern und Löschen auf den eigenen Benutzerordner.
+- Die Inhaber-Prüfverwaltung verwendet eine fest hinterlegte Betreiber-ID und ist nicht für normale Nutzer sichtbar.
+- Das Supabase-Projekt enthält derzeit ein Auth-Konto.
 
-### Einladungen (geschlossene Testphase)
+Diese Prüfungen sind eine gute Grundlage, ersetzen aber keine vollständigen Zwei-Konten- und Storage-Isolationstests. Vor der Freigabe müssen zwei getrennte Nutzerkonten verwendet werden, um sicherzustellen, dass Nutzer A weder Daten noch Dateien von Nutzer B lesen, ändern oder löschen kann. Öffentliche Community-Inhalte bleiben davon getrennt und dürfen nur nach den dafür vorgesehenen Sichtbarkeitsregeln erscheinen.
 
-- Einladungen werden ausschließlich durch den Betreiber bzw. eine serverseitig autorisierte Admin-Rolle erstellt.
-- Einladung ist an eine konkrete E-Mail-Adresse gebunden, zeitlich begrenzt und nur einmal verwendbar.
-- Widerruf und Ablauf einer Einladung sind möglich.
-- Einladungs- und Adminrechte werden niemals aus frei änderbaren User-Metadaten abgeleitet. Autorisierung erfolgt serverseitig bzw. über vertrauenswürdige App-Metadaten.
-- Einladungstoken und Admin-Secrets dürfen nicht im Browser, in GitHub oder in öffentlichen Logs landen.
+**Öffentliche Registrierung bedeutet ausdrücklich nicht**, dass Laufhistorie, Trainingsdaten, GPS-/GPX-Dateien, private Dokumente oder Strava-Aktivitäten öffentlich werden.
 
-### Gemeinsame Kontoregeln
+## 4. Sicherheit – vor Freigabe zu erledigen
 
-- Anmeldung, Abmeldung, Passwort-Wiederherstellung und E-Mail-Verifizierung werden über Supabase Auth abgewickelt.
-- Kein Passwort wird von NORTHBOUND selbst gespeichert oder per Supportformular abgefragt.
-- Kontolöschung und Datenexport werden als Nutzerrechte und Produktfunktionen berücksichtigt.
-- Ein Moduswechsel darf bestehende Sessions nicht unkontrolliert erweitern und keine privaten lokalen Daten einem anderen Konto zuordnen.
+Der Supabase Security Check vom 1. Dezember 2026 meldet:
+- **Warnung:** Schutz vor kompromittierten/leaked Passwörtern ist derzeit deaktiviert. Dieser Schutz muss in Supabase Auth aktiviert werden.
+- Drei Tabellen haben RLS ohne Client-Policies: `event_push_rate_limits`, `strava_connections` und `strava_oauth_states`. Sie sind derzeit bewusst ohne direkte Client-Policies angelegt. Vor Freigabe muss bestätigt werden, dass sie ausschließlich über die vorgesehenen serverseitigen Funktionen verwendet werden; keine pauschalen Nutzer-Policies hinzufügen.
+- CAPTCHA/Anti-Abuse-Konfiguration und produktive E-Mail-Zustellung sind noch nicht verifiziert.
 
-## 4. Datentrennung und Sicherheit
+Der Browser darf ausschließlich den Supabase Publishable Key verwenden. Service-Role- oder Secret-Keys bleiben serverseitig.
 
-- Bestehende persönliche Daten in `planner_data` bleiben pro `auth.uid()` getrennt.
-- Bestehende Strava-Aktivitäten und Race-Verknüpfungen bleiben dem jeweiligen Eigentümerkonto zugeordnet.
-- RLS-Policies werden für jeden neu hinzukommenden Datenbereich separat geprüft und getestet.
-- Öffentliche Registrierung bedeutet **nicht**, dass persönliche Daten, Laufhistorien, GPX-Dateien, GPS-Tracks oder Gesundheits-/Trainingswerte öffentlich werden.
-- Community-Inhalte erhalten später eigene Sichtbarkeitsregeln; private Inhalte sind standardmäßig privat.
-- Der öffentliche Client verwendet ausschließlich den Publishable Key. Service-Role-/Secret-Keys bleiben ausschließlich serverseitig.
-- Adminrechte werden nicht über `user_metadata` oder vom Nutzer editierbare Profildaten vergeben.
+## 5. Datenschutz und Pflichtinformationen
 
-## 5. Datenschutz und rechtliche Vorbereitung
+Im Repository und in der aktuellen `index.html` wurden keine verlinkte Datenschutzerklärung und kein Impressum gefunden. Für einen offenen Zugang müssen diese Inhalte vorab erstellt, veröffentlicht und mit der tatsächlichen Datenverarbeitung abgeglichen werden.
 
-Vor der Einladung weiterer Tester müssen die Datenschutzhinweise die tatsächlichen Verarbeitungen für weitere Nutzer beschreiben. Vor offenem Zugang sind zusätzlich insbesondere zu prüfen:
+Die Datenschutzhinweise müssen insbesondere abdecken:
+- Verantwortlicher und Kontakt, Zwecke und Rechtsgrundlagen.
+- Supabase-Hosting in der Projektregion `eu-west-1`, Auftragsverarbeitung und Empfänger.
+- Authentifizierung, E-Mail-Bestätigung, Logs und Speicherdauer.
+- Lokale Speicherung, Cloud-Synchronisierung und Sicherungen.
+- Laufhistorie, GPX/FIT/TCX, GPS- und gegebenenfalls Herzfrequenz-/Trainingsdaten.
+- Aktive Strava-Integration und serverseitige Tokenverarbeitung.
+- Private Dokumente, Kontolöschung, Datenexport und Betroffenenrechte.
+- Service Worker, Local Storage und sonstige technische Speicherungen.
 
-- Verantwortlicher und Kontaktangaben sowie die rechtliche Einordnung des Angebots.
-- Zwecke, Rechtsgrundlagen, Empfänger/Auftragsverarbeiter und Speicherdauern.
-- Supabase als Hosting-/Datenbankdienst und die tatsächliche Region/Vertragskonfiguration.
-- Authentifizierungs-, Protokollierungs- und E-Mail-Verifizierungsdaten.
-- Lokale Speicherung, Cloud-Synchronisierung und Backup-Verhalten.
-- Importierte GPX-/FIT-/TCX-Daten sowie mögliche GPS-, Herzfrequenz- und Trainingsdaten.
-- Aktive Integrationen wie Strava; geplante Integrationen dürfen nicht als bereits aktiv dargestellt werden.
-- Betroffenenrechte, Kontolöschung, Datenexport und Kontaktweg.
-- Cookie-/Local-Storage- und Service-Worker-Verhalten.
-- Aufbewahrung und Zugriff auf Supportanfragen.
+Die vorhandenen Angaben reichen nicht aus, um ohne weitere Prüfung eine vollständige oder rechtlich belastbare Datenschutzerklärung zu behaupten. Rechtstexte müssen mit den tatsächlichen Prozessen vervollständigt und vor dem offenen Start rechtlich geprüft werden. Der nicht-kommerzielle Betrieb hebt Datenschutzpflichten nicht pauschal auf.
 
-Rechtstexte sind anhand des tatsächlich implementierten Systems zu erstellen und vor einer öffentlichen Freigabe rechtlich prüfen zu lassen. Ein privater oder nicht-kommerzieller Betrieb hebt Datenschutzpflichten nicht pauschal auf.
+## 6. Freigabe-Checkliste
 
-## 6. Oberfläche und Nutzerführung
+- [ ] Supabase-E-Mail-Bestätigung aktivieren und mit echter Bestätigungs-E-Mail testen.
+- [ ] Schutz vor kompromittierten Passwörtern aktivieren.
+- [ ] CAPTCHA/Anti-Abuse und Auth-Limits konfigurieren.
+- [ ] Produktive Redirect-URLs kontrollieren.
+- [ ] Registrierung um Passwortbestätigung und erforderliche Pflichtinformationen ergänzen.
+- [ ] Datenschutzerklärung, Impressum und Nutzungsbedingungen veröffentlichen und verlinken.
+- [ ] Datenschutz-/Nutzungsbedingungen-Version und erforderliche Zustimmung nachvollziehbar protokollieren; keine vorangekreuzten Einwilligungen.
+- [ ] Zwei-Konten-Tests für Planner, Strava, private Dokumente und Kontowechsel erfolgreich durchführen.
+- [ ] Kontolöschung, Datenexport, Passwort-Reset und E-Mail-Verifizierung testen.
+- [ ] Alle CI- und Regressionstests erfolgreich abschließen.
 
-Die Authentifizierungsoberfläche muss die drei Modi verständlich abbilden:
+Die App wird erst nach Abschluss dieser Punkte und ausdrücklicher Release-Freigabe öffentlich für Selbstregistrierung geöffnet. Es gibt keine separate Einladungsphase.
 
-- Privat: Anmeldeoberfläche für den Betreiber, keine irreführende öffentliche Registrierung.
-- Einladung: Hinweis „Zugang nur mit persönlicher Einladung“ und klarer Ablauf für eingeladene Personen.
-- Offen: sichtbare Aktion „Konto erstellen“ neben „Anmelden“, Passwort-Wiederherstellung und Datenschutz-/Impressumslinks.
+## 7. Abgrenzung
 
-Der aktive Modus wird aus einer kontrollierten Konfiguration abgeleitet und muss mit den Supabase-Auth-Einstellungen übereinstimmen. Der Moduswechsel wird nicht allein durch einen clientseitigen Schalter abgesichert.
-
-## 7. Freigabe- und Testplan
-
-Vor Freischaltung der Einladungsphase:
-- Einladung nur für autorisierte Betreiberrolle testen.
-- Abgelaufene, widerrufene und bereits verwendete Einladungen testen.
-- Fremde E-Mail-Adresse darf eine Einladung nicht übernehmen.
-- Zwei Testkonten dürfen weder Planner-Daten noch Aktivitäten oder private Dateien des jeweils anderen lesen oder ändern.
-
-Vor Freischaltung des offenen Zugangs:
-- Signup mit gültiger und ungültiger E-Mail-Adresse testen.
-- E-Mail-Bestätigung, erneuter Versand und abgelaufene Links testen.
-- Passwort-Wiederherstellung und Session-Wiederherstellung auf iPhone, iPad und Web testen.
-- Rate-Limits und Anti-Abuse-Schutz testen.
-- RLS-/Storage-Tests mit anonymem Zugriff, Nutzer A, Nutzer B und Betreiberrolle ausführen.
-- Kontolöschung, Datenexport und Widerruf verbundener Integrationen testen.
-- Datenschutzhinweise und Pflichtinformationen prüfen.
-- CI, Regressionstests und Sicherheitsreview erfolgreich abschließen.
-
-Die tatsächliche Freischaltung des offenen Zugangs erfolgt als separater, ausdrücklich freizugebender Release-Schritt. Keine produktive Auth-Konfiguration wird durch diese Dokumentation geändert.
-
-## 8. Umsetzungsschritte
-
-1. Bestehende Login-/Registrierungslogik und Supabase-Auth-Einstellungen vollständig erfassen.
-2. Zentrale Zugangsmodus-Konfiguration und passende UI-Zustände in der bestehenden NORTHBOUND-App ergänzen.
-3. Serverseitig abgesicherten Einladungsablauf für die geschlossene Testphase ergänzen.
-4. Offene Selbstregistrierung in derselben Oberfläche vollständig implementieren und zunächst deaktiviert bzw. nicht öffentlich freigeschaltet halten.
-5. Tests für Auth, RLS, Storage, Datenlöschung und Gerätewechsel ergänzen.
-6. Datenschutz- und Rechtstexte anhand der realen Implementierung vervollständigen.
-7. Erst nach ausdrücklicher Freigabe Einladungszugang bzw. später offenen Zugang produktiv aktivieren.
-
-## 9. Abgrenzung dieses Dokumentationsschritts
-
-Dieses Dokument ändert keine Supabase-Auth-Einstellung, erstellt keine Einladungs- oder Nutzerkonten, führt keine Datenbankmigration aus und schaltet keine öffentliche Registrierung frei. Die konkrete Implementierung und produktive Aktivierung erfolgen in getrennten, prüfbaren Schritten.
+Dieses Dokument aktualisiert das vereinbarte Zielbild. Es ändert keine produktive Supabase-Auth-Einstellung, erstellt keine Konten, verändert keine Datenbankrichtlinie und veröffentlicht keine App-Version. Die konkrete technische Umsetzung wird separat geprüft und in einem eigenen PR vorbereitet.
