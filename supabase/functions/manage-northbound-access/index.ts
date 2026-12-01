@@ -3,7 +3,9 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 
 const OWNER_ID = "a5d10e85-e559-4d44-9ee0-d8b8de08262f";
 const corsHeaders = {
-  "Access-Control-Allow-Origin": "https://mitschi77.github.io",
+  // Every request is authenticated with a Supabase user token; CORS is not authorization.
+  // Allow the GitHub Pages app and the NORTHBOUND custom domain.
+  "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Vary": "Origin",
