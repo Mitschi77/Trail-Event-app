@@ -24,7 +24,7 @@ Vor der öffentlichen Aktivierung im bestehenden Projekt `oycfmdovrnvhcwxmpanl` 
 - **Confirm email eingeschaltet lassen.**
 - Kein Auto-Confirm für öffentliche Registrierungen.
 - Passwort-Mindestlänge mindestens 12 Zeichen.
-- Supabase Leaked Password Protection aktivieren (der aktuelle Security Advisor meldet sie derzeit als deaktiviert).
+- Die Supabase-Warnung „Leaked Password Protection Disabled“ ist vom Betreiber mangels Pro-Tarif bewusst akzeptiert. Sie wird dokumentiert, ist aber kein Release-Blocker.
 - CAPTCHA-Schutz aktivieren, sobald Frontend-Sitekey und Secret konfiguriert sind.
 
 Die Freigabe-Edge-Function akzeptiert nur Konten mit bestätigter E-Mail-Adresse und dem serverseitigen Status `pending`.
@@ -74,7 +74,7 @@ Verantwortlicher, Anschrift/Kontakt, Rechtsgrundlagen und Aufbewahrungsfristen d
 
 - [ ] SMTP für externe Empfänger eingerichtet und getestet.
 - [ ] E-Mail-Bestätigung aktiv.
-- [ ] Leaked Password Protection aktiv.
+- [x] Leaked Password Protection: bekannte Einschränkung bewusst akzeptiert; kein Release-Blocker.
 - [ ] Turnstile-Site-Key in `northbound-public-config.js` eingetragen.
 - [ ] Turnstile-Secret-Key ausschließlich in Supabase Auth hinterlegt.
 - [ ] Turnstile-Widget und serverseitige Prüfung mit absichtlich ungültigem Token getestet.
