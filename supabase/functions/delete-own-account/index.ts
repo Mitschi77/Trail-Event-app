@@ -89,9 +89,14 @@ Deno.serve(async (req: Request) => {
       .eq("owner_id", user.id);
     if (assetLookupError) throw new Error("Community-Dateien konnten nicht vollständig ermittelt werden.");
 
-    const communityFiles = (communityAssets || [])
+    const communityMetadataFiles = (communityAssets || [])
       .filter((asset: any) => asset.bucket_id === "community-trail-assets" && typeof asset.storage_path === "string")
       .map((asset: any) => asset.storage_path);
+
+    // Community uploads use the authenticated user's ID as their Storage prefix.
+    // Scan the whole prefix as well as metadata so orphaned objects are not left behind.
+    const communityStorageFiles = await listUserFiles(admin, "community-trail-assets", user.id);
+    const communityFiles = Array.from(new Set([...communityStorageFiles, ...communityMetadataFiles]));
 
     await removeStorageFiles(admin, "trail-private-documents", privateFiles);
     await removeStorageFiles(admin, "community-trail-assets", communityFiles);
@@ -105,6 +110,10 @@ Deno.serve(async (req: Request) => {
     const remainingPrivateFiles = await listUserFiles(admin, "trail-private-documents", user.id);
     if (remainingPrivateFiles.length) {
       throw new Error("Es sind noch private Buchungs- oder E-Mail-Belege vorhanden. Das Konto wurde deshalb nicht gelöscht.");
+    }
+    const remainingCommunityFiles = await listUserFiles(admin, "community-trail-assets", user.id);
+    if (remainingCommunityFiles.length) {
+      throw new Error("Es sind noch Community-Dateien im Storage vorhanden. Das Konto wurde deshalb nicht gelöscht.");
     }
 
     const { data: remainingAssets, error: remainingAssetsError } = await admin
