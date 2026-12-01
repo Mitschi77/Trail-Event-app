@@ -5,6 +5,10 @@ on:
     paths:
       - "index.html"
       - "supabase/functions/manage-northbound-access/**"
+      - "supabase/functions/_shared/strava.ts"
+      - "supabase/functions/strava-callback/**"
+      - "supabase/functions/strava-connect/**"
+      - "supabase/functions/strava-sync/**"
       - "supabase/migrations/*northbound*"
       - "tests/northbound-access.test.mjs"
       - ".github/workflows/northbound-access-regression.yml"
