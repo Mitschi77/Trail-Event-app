@@ -118,3 +118,13 @@ test("account deletion removes only the user's private Storage files before dele
   assert.ok(deleteAccount.indexOf("admin.storage") < deleteAccount.indexOf("admin.auth.admin.deleteUser"));
   assert.match(html, /await clearPersonalDeviceDataAfterLogout\(\);await cloudClient\.auth\.signOut/);
 });
+
+test("account deletion removes community assets and restricted Strava race links first", () => {
+  assert.match(deleteAccount, /\.from\("community_trail_assets"\)/);
+  assert.match(deleteAccount, /\.from\("community-trail-assets"\)/);
+  assert.match(deleteAccount, /\.from\("strava_race_activity_links"\)[\s\S]*?\.delete\(\)/);
+  assert.match(deleteAccount, /\.update\(\{ decided_by: null \}\)/);
+  assert.match(deleteAccount, /\.update\(\{ published_by: null \}\)/);
+  assert.ok(deleteAccount.indexOf("strava_race_activity_links") < deleteAccount.indexOf("admin.auth.admin.deleteUser"));
+  assert.ok(deleteAccount.indexOf("community-trail-assets") < deleteAccount.indexOf("admin.auth.admin.deleteUser"));
+});
