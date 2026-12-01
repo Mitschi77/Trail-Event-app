@@ -218,3 +218,21 @@ if (!supabaseLoader.includes("https://unpkg.com/@supabase/supabase-js@2") || !su
 }
 
 console.log("Validated " + inlineScripts.length + " inline script(s), key app features, sold-out status UI, and matching Push VAPID keys.");
+
+const registrationClickStart = html.indexOf("async function plannerSignupClick()");
+const registrationClickEnd = html.indexOf("async function plannerSignup()", registrationClickStart);
+const registrationClickCode = registrationClickStart >= 0 && registrationClickEnd > registrationClickStart
+  ? html.slice(registrationClickStart, registrationClickEnd) : "";
+const registrationStart = html.indexOf("async function plannerSignup()");
+const registrationEnd = html.indexOf("async function deleteCloudAccount()", registrationStart);
+const registrationCode = registrationStart >= 0 && registrationEnd > registrationStart
+  ? html.slice(registrationStart, registrationEnd) : "";
+if (!html.includes("const NORTHBOUND_REGISTRATION_MODE='private'") ||
+    !html.includes("function northboundRegistrationIsOpen(){return NORTHBOUND_REGISTRATION_MODE==='open';}") ||
+    !html.includes("id=\"cloudSignup\" type=\"button\" hidden disabled aria-hidden=\"true\"") ||
+    !html.includes("function updateNorthboundRegistrationControls()") ||
+    !registrationClickCode.includes("if(!northboundRegistrationIsOpen())") ||
+    !registrationCode.includes("if(!northboundRegistrationIsOpen())") ||
+    !html.includes("updateNorthboundRegistrationControls();setCloudProfileIndicator(!!cloudUser);")) {
+  throw new Error("Self-registration must remain closed by default, hidden in the signed-out UI, and guarded in both registration entry points.");
+}
