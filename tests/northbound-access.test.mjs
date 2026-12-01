@@ -2,10 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const [html, edge, migration] = await Promise.all([
+const [html, edge, migration, publicConfig] = await Promise.all([
   readFile(new URL("../index.html", import.meta.url), "utf8"),
   readFile(new URL("../supabase/functions/manage-northbound-access/index.ts", import.meta.url), "utf8"),
   readFile(new URL("../supabase/migrations/20261201100000_northbound_manual_account_approval.sql", import.meta.url), "utf8"),
+  readFile(new URL("../northbound-public-config.js", import.meta.url), "utf8"),
 ]);
 
 test("registration is in approval mode and requires a 12-character password", () => {
@@ -72,7 +73,8 @@ test("restrictive database and Storage policies enforce approved access", () => 
 
 test("public signup requires a configured Turnstile widget before account creation", () => {
   assert.match(html, /NORTHBOUND_TURNSTILE_SITE_KEY/);
-  assert.match(html, /REPLACE_WITH_TURNSTILE_SITE_KEY/);
+  assert.match(publicConfig, /REPLACE_WITH_TURNSTILE_SITE_KEY/);
+  assert.doesNotMatch(publicConfig, /secret|smtp.*password/i);
   assert.match(html, /northboundPrepareCaptcha\(\)/);
   assert.match(html, /if\(!northboundCaptchaToken\)/);
 });
