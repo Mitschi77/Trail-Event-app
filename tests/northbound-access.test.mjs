@@ -1,0 +1,120 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+
+const [html, edge, migration, publicConfig, stravaDetail, deleteAccount] = await Promise.all([
+  readFile(new URL("../index.html", import.meta.url), "utf8"),
+  readFile(new URL("../supabase/functions/manage-northbound-access/index.ts", import.meta.url), "utf8"),
+  readFile(new URL("../supabase/migrations/20261201100000_northbound_manual_account_approval.sql", import.meta.url), "utf8"),
+  readFile(new URL("../northbound-public-config.js", import.meta.url), "utf8"),
+  readFile(new URL("../supabase/functions/strava-activity-detail/index.ts", import.meta.url), "utf8"),
+  readFile(new URL("../supabase/functions/delete-own-account/index.ts", import.meta.url), "utf8"),
+]);
+
+test("registration is in approval mode and requires a 12-character password", () => {
+  assert.match(html, /NORTHBOUND_REGISTRATION_MODE\s*=\s*'approval'/);
+  assert.match(html, /password\.length\s*<\s*12/);
+  assert.match(html, /mindestens 12 Zeichen/);
+});
+
+test("pending signup never activates personal planner data", () => {
+  assert.match(html, /await northboundShowPending\(\);await cloudClient\.auth\.signOut\(\{scope:'local'\}\)/);
+  assert.match(html, /async function northboundShowPending\(\)/);
+});
+
+test("direct password login checks approval before activating planner data", () => {
+  const start = html.indexOf("async function plannerLogin(e)");
+  const end = html.indexOf("async function plannerLoginClick()", start);
+  assert.ok(start >= 0 && end > start);
+  const login = html.slice(start, end);
+  assert.ok(login.indexOf("northboundCheckAccess") < login.indexOf("activateCloudUser"));
+});
+
+test("restored and auth-listener sessions are checked before activation", () => {
+  assert.match(html, /northboundCheckAccess\(data\.session\.user\)/);
+  assert.match(html, /northboundCheckAccess\(session\.user\)/);
+});
+
+test("owner queue is guarded in the browser and on the server", () => {
+  assert.match(html, /if\(!panel\|\|!list\|\|!isReviewOwner\(\)\)return/);
+  assert.match(edge, /if \(caller\.id !== OWNER_ID\)/);
+});
+
+test("server requires confirmed email and only approves pending accounts", () => {
+  assert.match(edge, /target\.app_metadata\?\.northbound_access !== "pending"/);
+  assert.match(edge, /body\.action === "approve" && !target\.email_confirmed_at/);
+});
+
+test("new Auth users are marked pending by a server-side trigger", () => {
+  assert.match(migration, /jsonb_build_object\('northbound_access', 'pending'\)/);
+  assert.match(migration, /create trigger northbound_new_user_pending/);
+});
+
+test("owner authorization matches between Edge Function and database", () => {
+  const edgeOwner = edge.match(/const OWNER_ID = "([0-9a-f-]{36})"/i)?.[1];
+  const dbOwner = migration.match(/auth\.uid\(\) = '([0-9a-f-]{36})'::uuid/i)?.[1];
+  assert.ok(edgeOwner && dbOwner);
+  assert.equal(edgeOwner, dbOwner);
+});
+
+test("all 15 existing user-scoped tables are covered by the approval gate", () => {
+  for (const table of [
+    "planner_data", "event_change_proposals", "event_push_subscriptions",
+    "event_push_rate_limits", "strava_connections", "strava_oauth_states",
+    "strava_activities", "strava_race_activity_links", "community_profiles",
+    "community_trails", "community_trail_assets", "community_trail_favorites",
+    "community_trail_reviews", "community_trail_comments", "community_reports",
+  ]) assert.match(migration, new RegExp("'" + table + "'"));
+});
+
+test("restrictive database and Storage policies enforce approved access", () => {
+  assert.match(migration, /create policy northbound_approved_access_required[\s\S]*?as restrictive/);
+  assert.match(migration, /create policy northbound_approved_storage_access_required[\s\S]*?as restrictive/);
+});
+
+
+test("public signup requires a configured Turnstile widget before account creation", () => {
+  assert.match(html, /NORTHBOUND_TURNSTILE_SITE_KEY/);
+  assert.match(publicConfig, /REPLACE_WITH_TURNSTILE_SITE_KEY/);
+  assert.doesNotMatch(publicConfig, /(?:SECRET_KEY|SMTP_PASSWORD)\s*=/i);
+  assert.match(html, /northboundPrepareCaptcha\(\)/);
+  assert.match(html, /if\(!northboundCaptchaToken\)/);
+});
+
+test("Supabase signup receives the Turnstile token for server-side CAPTCHA verification", () => {
+  assert.match(html, /options:\{emailRedirectTo:[^}]*captchaToken\}/);
+  assert.match(html, /northboundCaptchaToken=''/);
+  assert.match(html, /northboundCaptchaWidget/);
+});
+
+
+test("Strava activity detail uses the central approval guard and custom-domain CORS", () => {
+  assert.match(stravaDetail, /requireUser\(req\)/);
+  assert.match(stravaDetail, /corsHeadersFor\(req\)/);
+  assert.match(stravaDetail, /json\(data, status, req\)/);
+});
+
+
+test("registration confirmation redirects to the NORTHBOUND custom domain", () => {
+  assert.match(html, /emailRedirectTo:'https:\/\/northbound-endurance\.de\//);
+  assert.doesNotMatch(html, /emailRedirectTo:'https:\/\/mitschi77\.github\.io\/Trail-Event-app\//);
+});
+
+
+test("account approval Edge Function allows only the configured NORTHBOUND origins", () => {
+  assert.ok(edge.includes('"https://northbound-endurance.de"'));
+  assert.ok(edge.includes('"https://www.northbound-endurance.de"'));
+  assert.ok(edge.includes('"https://mitschi77.github.io"'));
+  assert.match(edge, /allowedOrigins\.has\(origin\)/);
+  assert.match(edge, /corsHeadersFor\(req\)/);
+});
+
+
+test("account deletion removes only the user's private Storage files before deleting Auth", () => {
+  assert.match(deleteAccount, /\.from\("trail-private-documents"\)/);
+  assert.match(deleteAccount, /\.list\(prefix/);
+  assert.match(deleteAccount, /\.remove\(batch\)/);
+  assert.match(deleteAccount, /const remaining = await listUserFiles\(admin, user\.id\)/);
+  assert.ok(deleteAccount.indexOf("admin.storage") < deleteAccount.indexOf("admin.auth.admin.deleteUser"));
+  assert.match(html, /await clearPersonalDeviceDataAfterLogout\(\);await cloudClient\.auth\.signOut/);
+});
