@@ -111,7 +111,7 @@ if (!html.includes("function updatePersonalUtmbIndexVisibility()") ||
 
 if (!html.includes("if(cloudUser?.id===user.id&&cloudReady){const identity=document.getElementById('cloudAccountIdentity');") ||
     !html.includes("if(authForm)authForm.hidden=true;if(accountActions)accountActions.hidden=false;setCloudProfileIndicator(true);") ||
-    !html.includes("async function connectPlannerCloud(){const authForm=document.getElementById('cloudAuthForm'),accountActions=document.getElementById('cloudAccountActions');setCloudProfileIndicator(!!cloudUser);") ||
+    !html.includes("async function connectPlannerCloud(){const authForm=document.getElementById('cloudAuthForm'),accountActions=document.getElementById('cloudAccountActions');updateNorthboundRegistrationControls();setCloudProfileIndicator(!!cloudUser);") ||
     !html.includes("setCloudProfileIndicator(false);const identity=document.getElementById('cloudAccountIdentity');if(identity)identity.hidden=true;if(authForm)authForm.hidden=false;if(accountActions)accountActions.hidden=true;cloudMessage('Nicht angemeldet.") ||
     !html.includes("id=\"cloudAccountIdentity\"") ||
     !html.includes("identity.textContent='Angemeldet als '+(user.email||'dein Konto')")) {
