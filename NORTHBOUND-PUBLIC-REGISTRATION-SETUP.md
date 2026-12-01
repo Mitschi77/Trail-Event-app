@@ -16,6 +16,9 @@
 
 Vor der öffentlichen Aktivierung im bestehenden Projekt `oycfmdovrnvhcwxmpanl` prüfen:
 
+- Site URL auf `https://northbound-endurance.de/` setzen.
+- Redirect-Allowlist um `https://northbound-endurance.de/**` ergänzen; den bisherigen GitHub-Pages-Pfad nur behalten, solange er weiterhin als App-Einstieg genutzt wird.
+
 - E-Mail-Provider aktiv.
 - E-Mail-Signups aktiv.
 - **Confirm email eingeschaltet lassen.**
@@ -30,14 +33,15 @@ Die Freigabe-Edge-Function akzeptiert nur Konten mit bestätigter E-Mail-Adresse
 
 Das Projekt nutzt den Supabase-Free-Tarif. Der eingebaute Supabase-Maildienst ist für öffentliche Registrierung ungeeignet: Er sendet nur an Organisations-Teamadressen und ist derzeit auf 2 E-Mails pro Stunde begrenzt.
 
-Ein eigener SMTP-Anbieter ist deshalb erforderlich. Eine mögliche kostenfreie Variante ist der Resend-Free-Tarif (laut Anbieter: 3.000 E-Mails pro Monat, maximal 100 pro Tag). Vor Nutzung die aktuellen Limits prüfen und kostenpflichtige Überziehungen deaktiviert lassen.
+Ein eigener SMTP-Anbieter ist deshalb erforderlich. Für NORTHBOUND ist **Brevo Free** die passendere kostenfreie Variante: aktuell 300 E-Mails pro Tag. Brevo gibt an, Daten in EU-Rechenzentren (u. a. Frankreich, Deutschland und Belgien) zu speichern. Das ist gegenüber Resend vorzuziehen, dessen Daten laut Anbieter in den USA gespeichert werden. Kostenpflichtige Upgrades oder Zusatzpakete werden nicht aktiviert.
 
 Einrichtung:
-1. Beim SMTP-Anbieter ein Konto anlegen.
-2. Die eigene Absenderdomain verifizieren und die verlangten DNS-Einträge (SPF/DKIM, ggf. DMARC) setzen.
-3. SMTP-Zugangsdaten im Supabase-Dashboard unter Authentication / SMTP Settings eintragen.
-4. Absenderadresse auf eine tatsächlich verifizierte Adresse der Domain setzen.
-5. Test-E-Mail an eine externe Adresse senden und Zustellung prüfen.
+1. Ein kostenloses Brevo-Konto anlegen und unter **Einstellungen → SMTP & API → SMTP** die SMTP-Zugangsdaten abrufen.
+2. Als separate Versanddomain möglichst `mail.northbound-endurance.de` anlegen und in Brevo authentifizieren. So bleiben bestehende MX-Einträge der Hauptdomain unangetastet.
+3. Nur die von Brevo konkret angezeigten SPF-/DKIM-DNS-Einträge bei Checkdomain ergänzen. Keine vorhandenen MX-Einträge löschen oder ersetzen; bei bereits vorhandenem SPF-Eintrag keinen zweiten SPF-TXT-Eintrag anlegen.
+4. In Supabase unter Authentication / SMTP Settings eintragen: Host `smtp-relay.brevo.com`, Port `587`, SMTP-Login aus Brevo, SMTP-Key als Passwort, TLS. Nicht das Brevo-Kontopasswort oder den API-Key verwenden.
+5. Absenderadresse auf eine tatsächlich verifizierte Adresse der Versanddomain setzen, z. B. `noreply@mail.northbound-endurance.de`.
+6. Test-E-Mail an eine externe Adresse senden und Zustellung prüfen. Das Free-Paket ist auf 300 E-Mails pro Tag begrenzt.
 
 **Wichtig:** SMTP-Passwort/API-Key ausschließlich direkt in Supabase hinterlegen. Nicht in GitHub, App-Code oder Chat eintragen.
 
@@ -46,7 +50,7 @@ Einrichtung:
 Cloudflare Turnstile bietet einen kostenlosen Tarif und kann unabhängig davon verwendet werden, ob die Domain über Cloudflare proxied wird.
 
 Erforderlich:
-1. Turnstile-Widget für die tatsächlich genutzten App-Hostnames erstellen.
+1. Ein Turnstile-Widget im Managed-Modus für diese Hostnames erstellen: `northbound-endurance.de` und `mitschi77.github.io`. Der Eintrag der Hauptdomain deckt auch deren Subdomains wie `www.northbound-endurance.de` ab.
 2. Sitekey für die Browser-Oberfläche und Secret Key für die serverseitige Prüfung aufbewahren.
 3. Turnstile in Supabase Auth als CAPTCHA-Anbieter konfigurieren.
 4. Den öffentlichen Site Key in `northbound-public-config.js` bei `NORTHBOUND_TURNSTILE_SITE_KEY` eintragen. Der Site Key darf öffentlich sein.
