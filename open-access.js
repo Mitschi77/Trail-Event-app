@@ -93,6 +93,10 @@
       signupButton.disabled = true;
       try {
         await originalSignupClick();
+        const resultMessage = status?.textContent || '';
+        if (resultMessage.includes('Registrierung gestartet') || resultMessage.includes('Anmeldung erfolgreich')) {
+          resetRegistrationMode();
+        }
       } finally {
         signupButton.disabled = false;
       }
