@@ -1,4 +1,4 @@
-const CACHE_NAME = 'trail-event-planner-v120';
+const CACHE_NAME = 'trail-event-planner-v121';
 const APP_SHELL = ['./', './index.html', './design-system.css', './race-tools.js', './season-tools.js', './sport-year.js', './alpine-performance.js', './startup-splash.js', './event-dates.json', './manifest.webmanifest', './trail-icon.svg'];
 
 self.addEventListener('install', event => {
@@ -87,16 +87,8 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  event.respondWith(
-    caches.match(request).then(cached => {
-      if (cached) return cached;
-      return fetch(request).then(response => {
-        if (response && response.ok) {
-          const copy = response.clone();
-          return caches.open(CACHE_NAME).then(cache => cache.put(request, copy)).then(() => response);
-        }
-        return response;
-      });
-    })
-  );
+  // Do not cache arbitrary same-origin GET responses. Only the explicit
+  // public app shell and event-dates.json branches above are cacheable.
+  // This prevents future same-origin user-specific responses from persisting offline.
+  return;
 });
