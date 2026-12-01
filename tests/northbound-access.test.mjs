@@ -163,4 +163,5 @@ test("logout removes private accommodation data and account-specific local backu
 test("blocked IndexedDB cleanup is marked for retry instead of silently forgotten", () => {
   assert.ok(html.includes("request.onblocked=()=>{try{localStorage.setItem('northboundPendingBackupDbDelete','1')"));
   assert.ok(html.includes("localStorage.removeItem('northboundPendingBackupDbDelete')"));
+  assert.ok(html.includes("if(localStorage.getItem('northboundPendingBackupDbDelete')==='1'){try{await retryPendingPreRestoreBackupDbDelete()"));
 });
