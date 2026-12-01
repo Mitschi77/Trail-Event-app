@@ -2,10 +2,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const [html, edge, migration] = await Promise.all([
+const [html, edge, migration, stravaShared, stravaCallback] = await Promise.all([
   readFile(new URL("../index.html", import.meta.url), "utf8"),
   readFile(new URL("../supabase/functions/manage-northbound-access/index.ts", import.meta.url), "utf8"),
   readFile(new URL("../supabase/migrations/20261201100000_northbound_manual_account_approval.sql", import.meta.url), "utf8"),
+  readFile(new URL("../supabase/functions/_shared/strava.ts", import.meta.url), "utf8"),
+  readFile(new URL("../supabase/functions/strava-callback/index.ts", import.meta.url), "utf8"),
 ]);
 
 test("registration requests approval and enforces a 12-character password", () => {
@@ -71,4 +73,15 @@ test("all existing user-scoped Supabase tables are included in the approval gate
   ]) {
     assert.match(migration, new RegExp("'" + table + "'"));
   }
+});
+
+test("privileged Strava endpoints reject accounts without server-side approval", () => {
+  assert.match(stravaShared, /user\\.id !== ownerId && user\\.app_metadata\\?\\.northbound_access !== "approved"/);
+  assert.match(stravaShared, /if \\(error \\|\\| !data\\.user\\) return null/);
+});
+
+test("Strava OAuth callback rechecks approval before privileged token storage", () => {
+  assert.match(stravaCallback, /admin\\.auth\\.admin\\.getUserById\\(stateRow\\.user_id\\)/);
+  assert.match(stravaCallback, /accountData\\.user\\.app_metadata\\?\\.northbound_access !== "approved"/);
+  assert.ok(stravaCallback.indexOf("account_not_approved") < stravaCallback.indexOf("exchangeStravaToken"), "approval must be checked before exchanging and storing provider tokens");
 });
