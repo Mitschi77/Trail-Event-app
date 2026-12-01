@@ -24,14 +24,10 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: Regenerate lockfile with security override
-        run: npm install --package-lock-only --ignore-scripts --no-audit
       - name: Install locked dependencies
         run: npm ci
-      - name: Confirm patched cross-spawn resolution
-        run: node -e "console.log(JSON.stringify(require('./package-lock.json').packages['node_modules/cross-spawn'], null, 2))"
-      - name: Report dependency audit details
-        run: npm audit --json || true
+      - name: Audit dependencies (fail on high or critical vulnerabilities)
+        run: npm audit --audit-level=high
       - name: Set up Deno
         uses: denoland/setup-deno@v2
         with:
