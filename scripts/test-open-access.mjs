@@ -26,6 +26,8 @@ for (const required of [
   "event.stopImmediatePropagation()",
   "email.checkValidity()",
   "originalSignupClick()",
+  "resultMessage.includes('Registrierung gestartet')",
+  "resetRegistrationMode();"
   "autocomplete = 'new-password'",
   "Nach der Registrierung erhältst du einen Bestätigungslink per E-Mail."
 ]) {
