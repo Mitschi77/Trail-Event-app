@@ -68,3 +68,17 @@ test("restrictive database and Storage policies enforce approved access", () => 
   assert.match(migration, /create policy northbound_approved_access_required[\s\S]*?as restrictive/);
   assert.match(migration, /create policy northbound_approved_storage_access_required[\s\S]*?as restrictive/);
 });
+
+
+test("public signup requires a configured Turnstile widget before account creation", () => {
+  assert.match(html, /NORTHBOUND_TURNSTILE_SITE_KEY/);
+  assert.match(html, /REPLACE_WITH_TURNSTILE_SITE_KEY/);
+  assert.match(html, /northboundPrepareCaptcha\(\)/);
+  assert.match(html, /if\(!northboundCaptchaToken\)/);
+});
+
+test("Supabase signup receives the Turnstile token for server-side CAPTCHA verification", () => {
+  assert.match(html, /options:\{emailRedirectTo:[^}]*captchaToken\}/);
+  assert.match(html, /northboundCaptchaToken=''/);
+  assert.match(html, /northboundCaptchaWidget/);
+});
