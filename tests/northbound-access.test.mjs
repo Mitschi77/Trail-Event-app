@@ -198,8 +198,8 @@ test("account switching preserves private booking documents in the correct accou
 
 
 test("Strava activity and route caches are cleared between accounts and on logout", () => {
-  assert.ok(html.includes("function resetStravaUserData()"));
-  const resetStart=html.indexOf("function resetStravaUserData()");
+  assert.ok(html.includes("function resetStravaUserData(message="));
+  const resetStart=html.indexOf("function resetStravaUserData(message=");
   const resetEnd=html.indexOf("async function loadStravaRoutePreview",resetStart);
   const reset=html.slice(resetStart,resetEnd);
   assert.ok(reset.includes("stravaDataGeneration++"));
