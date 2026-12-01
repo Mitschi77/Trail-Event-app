@@ -207,6 +207,10 @@ test("Strava activity and route caches are cleared between accounts and on logou
   assert.ok(reset.includes("stravaRoutePreviewCache.clear()"));
   assert.ok(reset.includes("stravaRoutePreviewMaps.clear()"));
   assert.ok(reset.includes("map.remove()"));
+  assert.ok(reset.includes("stravaSetStatus(message)"));
+  assert.ok(reset.includes("badge.hidden=true"));
+  assert.ok(reset.includes("sync.hidden=true"));
+  assert.ok(reset.includes("disconnect.hidden=true"));
   const switchingStart=html.indexOf("function switchPlannerAccountData(previousUserId,nextUserId)");
   const switchingEnd=html.indexOf("let cloudActivationInFlight",switchingStart);
   assert.ok(html.slice(switchingStart,switchingEnd).includes("resetStravaUserData()"));
