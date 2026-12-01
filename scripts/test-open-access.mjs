@@ -23,6 +23,8 @@ for (const required of [
   "cloudPasswordConfirm",
   "confirmation.required = true",
   "passwordValue !== confirmation.value",
+  "event.stopImmediatePropagation()",
+  "email.checkValidity()",
   "originalSignupClick()",
   "autocomplete = 'new-password'",
   "Nach der Registrierung erhältst du einen Bestätigungslink per E-Mail."
