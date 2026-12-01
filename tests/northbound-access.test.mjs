@@ -2,12 +2,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const [html, edge, migration, publicConfig, stravaDetail] = await Promise.all([
+const [html, edge, migration, publicConfig, stravaDetail, deleteAccount] = await Promise.all([
   readFile(new URL("../index.html", import.meta.url), "utf8"),
   readFile(new URL("../supabase/functions/manage-northbound-access/index.ts", import.meta.url), "utf8"),
   readFile(new URL("../supabase/migrations/20261201100000_northbound_manual_account_approval.sql", import.meta.url), "utf8"),
   readFile(new URL("../northbound-public-config.js", import.meta.url), "utf8"),
   readFile(new URL("../supabase/functions/strava-activity-detail/index.ts", import.meta.url), "utf8"),
+  readFile(new URL("../supabase/functions/delete-own-account/index.ts", import.meta.url), "utf8"),
 ]);
 
 test("registration is in approval mode and requires a 12-character password", () => {
@@ -106,4 +107,14 @@ test("account approval Edge Function allows only the configured NORTHBOUND origi
   assert.ok(edge.includes('"https://mitschi77.github.io"'));
   assert.match(edge, /allowedOrigins\.has\(origin\)/);
   assert.match(edge, /corsHeadersFor\(req\)/);
+});
+
+
+test("account deletion removes only the user's private Storage files before deleting Auth", () => {
+  assert.match(deleteAccount, /\.from\("trail-private-documents"\)/);
+  assert.match(deleteAccount, /\.list\(prefix/);
+  assert.match(deleteAccount, /\.remove\(batch\)/);
+  assert.match(deleteAccount, /const remaining = await listUserFiles\(admin, user\.id\)/);
+  assert.ok(deleteAccount.indexOf("admin.storage") < deleteAccount.indexOf("admin.auth.admin.deleteUser"));
+  assert.match(html, /await clearPersonalDeviceDataAfterLogout\(\);await cloudClient\.auth\.signOut/);
 });
