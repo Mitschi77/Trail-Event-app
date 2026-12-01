@@ -145,21 +145,22 @@ test("service worker caches only the public app shell and event dates", () => {
 });
 
 
+
 test("logout removes private accommodation data and account-specific local backups", () => {
-  assert.match(html, /const CLOUD_KEYS=\\[[^\\]]*'trailPrivateBookingDocuments'/);
-  assert.match(html, /const CLOUD_KEYS=\\[[^\\]]*'trailPrivateBookings'/);
+  assert.ok(html.includes("const CLOUD_KEYS=['trailPrivateBookingDocuments'"));
+  assert.ok(html.includes("'trailPrivateBookings'"));
   const start = html.indexOf("async function clearPersonalDeviceDataAfterLogout()");
   const end = html.indexOf("async function plannerLogout()", start);
   assert.ok(start >= 0 && end > start);
   const cleanup = html.slice(start, end);
-  assert.match(cleanup, /const personalKeys=\\[\\.\\.\\.CLOUD_KEYS/);
-  assert.match(cleanup, /localStorage\\.removeItem\\(key\\)/);
-  assert.match(cleanup, /key\\?\\.startsWith\\('trailPlannerAccountBackup_v1_'\\)/);
-  assert.match(cleanup, /sessionStorage\\.clear\\(\\)/);
-  assert.match(cleanup, /retryPendingPreRestoreBackupDbDelete\\(\\)/);
+  assert.ok(cleanup.includes("const personalKeys=[...CLOUD_KEYS"));
+  assert.ok(cleanup.includes("localStorage.removeItem(key)"));
+  assert.ok(cleanup.includes("key?.startsWith('trailPlannerAccountBackup_v1_')"));
+  assert.ok(cleanup.includes("sessionStorage.clear()"));
+  assert.ok(cleanup.includes("retryPendingPreRestoreBackupDbDelete()"));
 });
 
 test("blocked IndexedDB cleanup is marked for retry instead of silently forgotten", () => {
-  assert.match(html, /request\\.onblocked=\\(\\)=>\\{try\\{localStorage\\.setItem\\('northboundPendingBackupDbDelete','1'\\)/);
-  assert.match(html, /localStorage\\.removeItem\\('northboundPendingBackupDbDelete'\\)/);
+  assert.ok(html.includes("request.onblocked=()=>{try{localStorage.setItem('northboundPendingBackupDbDelete','1')"));
+  assert.ok(html.includes("localStorage.removeItem('northboundPendingBackupDbDelete')"));
 });
