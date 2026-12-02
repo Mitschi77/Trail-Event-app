@@ -16,7 +16,8 @@ const [html, edge, migration, publicConfig, stravaDetail, deleteAccount, sw, str
 ]);
 
 test("registration stays private until SMTP and Turnstile are configured", () => {
-  assert.match(html, /NORTHBOUND_REGISTRATION_MODE\s*=\s*'approval'/);
+  assert.match(html, /NORTHBOUND_REGISTRATION_MODE\s*=\s*'private'/);
+  assert.match(html, /function northboundRegistrationIsOpen\(\)\{return NORTHBOUND_REGISTRATION_MODE==='approval'\|\|NORTHBOUND_REGISTRATION_MODE==='open';\}/);
   assert.match(html, /password\.length\s*<\s*12/);
   assert.match(html, /mindestens 12 Zeichen/);
 });
