@@ -18,5 +18,9 @@
   "devDependencies": {
     "@capacitor/cli": "^7.4.3",
     "@capacitor/ios": "^7.4.3"
+  },
+  "overrides": {
+    "cross-spawn": "7.1.0",
+    "tar": "8.0.4"
   }
 }

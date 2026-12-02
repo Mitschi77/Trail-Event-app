@@ -109,13 +109,17 @@ if (!html.includes("function updatePersonalUtmbIndexVisibility()") ||
   throw new Error("Auth state must restore the signed-in cockpit and UTMB Index without exposing private data when signed out.");
 }
 
-if (!html.includes("if(cloudUser?.id===user.id&&cloudReady){const identity=document.getElementById('cloudAccountIdentity');") ||
-    !html.includes("if(authForm)authForm.hidden=true;if(accountActions)accountActions.hidden=false;setCloudProfileIndicator(true);") ||
-    !html.includes("async function connectPlannerCloud(){const authForm=document.getElementById('cloudAuthForm'),accountActions=document.getElementById('cloudAccountActions');setCloudProfileIndicator(!!cloudUser);") ||
-    !html.includes("setCloudProfileIndicator(false);const identity=document.getElementById('cloudAccountIdentity');if(identity)identity.hidden=true;if(authForm)authForm.hidden=false;if(accountActions)accountActions.hidden=true;cloudMessage('Nicht angemeldet.") ||
-    !html.includes("id=\"cloudAccountIdentity\"") ||
-    !html.includes("identity.textContent='Angemeldet als '+(user.email||'dein Konto')")) {
-  throw new Error("Account menu must preserve authenticated UI across reconnects and only show login fields when no session exists.");
+if (!html.includes("function activateCloudUserInternal(user)") ||
+    !html.includes("cloudUser=user;setCloudProfileIndicator(true);") ||
+    !html.includes("cloudUser?.id===user.id&&cloudReady") ||
+    !html.includes("identity.textContent='Angemeldet als '+(user.email||'dein Konto')") ||
+    !html.includes("authForm.hidden=true") ||
+    !html.includes("accountActions.hidden=false") ||
+    !html.includes("authForm.hidden=false") ||
+    !html.includes("accountActions.hidden=true") ||
+    !html.includes("updateNorthboundRegistrationControls();") ||
+    !html.includes("cloudAccountIdentity")) {
+  throw new Error("Account menu must restore authenticated identity and hide login fields when a session exists, while preserving the private registration gate.");
 }
 
 if (!html.includes("northboundLoggedOut") || !html.includes("event.persisted") ||
@@ -218,3 +222,21 @@ if (!supabaseLoader.includes("https://unpkg.com/@supabase/supabase-js@2") || !su
 }
 
 console.log("Validated " + inlineScripts.length + " inline script(s), key app features, sold-out status UI, and matching Push VAPID keys.");
+
+const registrationClickStart = html.indexOf("async function plannerSignupClick()");
+const registrationClickEnd = html.indexOf("async function plannerSignup()", registrationClickStart);
+const registrationClickCode = registrationClickStart >= 0 && registrationClickEnd > registrationClickStart
+  ? html.slice(registrationClickStart, registrationClickEnd) : "";
+const registrationStart = html.indexOf("async function plannerSignup()");
+const registrationEnd = html.indexOf("async function deleteCloudAccount()", registrationStart);
+const registrationCode = registrationStart >= 0 && registrationEnd > registrationStart
+  ? html.slice(registrationStart, registrationEnd) : "";
+if (!html.includes("const NORTHBOUND_REGISTRATION_MODE='private'") ||
+    !html.includes("function northboundRegistrationIsOpen(){return NORTHBOUND_REGISTRATION_MODE==='open';}") ||
+    !html.includes("id=\"cloudSignup\" type=\"button\" hidden disabled aria-hidden=\"true\"") ||
+    !html.includes("function updateNorthboundRegistrationControls()") ||
+    !registrationClickCode.includes("if(!northboundRegistrationIsOpen())") ||
+    !registrationCode.includes("if(!northboundRegistrationIsOpen())") ||
+    !html.includes("updateNorthboundRegistrationControls();setCloudProfileIndicator(!!cloudUser);")) {
+  throw new Error("Self-registration must remain closed by default, hidden in the signed-out UI, and guarded in both registration entry points.");
+}

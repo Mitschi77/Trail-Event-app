@@ -26,6 +26,8 @@ jobs:
           cache: npm
       - name: Install locked dependencies
         run: npm ci
+      - name: Audit dependencies (fail on high or critical vulnerabilities)
+        run: npm audit --audit-level=high
       - name: Set up Deno
         uses: denoland/setup-deno@v2
         with:

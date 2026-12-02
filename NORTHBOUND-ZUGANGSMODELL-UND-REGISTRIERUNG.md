@@ -19,7 +19,7 @@ Der offene Zugang wird als vorgesehener Produktmodus bereits in Architektur, Obe
 |---|---|---|
 | Privat | Betreiberkonto bereits vorhanden; keine öffentliche Neuregistrierung | Betreiber |
 | Einladung | Nur Personen mit gültiger Einladung | Eingeladene E-Mail-Adresse |
-| Offen | Selbstregistrierung für alle Interessierten | Nach E-Mail-Bestätigung und erfolgreicher Anmeldung |
+| Offen mit Betreiberfreigabe | Selbstregistrierung für alle Interessierten | Erst nach E-Mail-Bestätigung **und manueller Freigabe durch den Betreiber** |
 
 Der aktive Modus muss zentral und eindeutig konfiguriert sein. Die App darf keine widersprüchliche Registrierung anbieten, wenn Supabase Auth die Registrierung serverseitig nicht zulässt.
 
@@ -29,7 +29,11 @@ Der aktive Modus muss zentral und eindeutig konfiguriert sein. Die App darf kein
 
 - Registrierungsformular mit E-Mail-Adresse und Passwort sowie Passwortbestätigung.
 - Verständliche Hinweise zu Passwortanforderungen und E-Mail-Bestätigung.
-- Bestätigung der E-Mail-Adresse vor Freigabe persönlicher Cloud-Funktionen, sofern die Supabase-Auth-Konfiguration dies verlangt.
+- Bestätigung der E-Mail-Adresse ist zwingend.
+- Jedes neu registrierte Konto erhält serverseitig den Status `pending`.
+- Der neue Nutzer sieht ausschließlich den Hinweis „Freischaltung ausstehend“ und erhält vor der Betreiberfreigabe keinen Zugriff auf persönliche App-Daten, Storage oder Strava-Funktionen.
+- Nur der Betreiber kann ein Konto nach bestätigter E-Mail manuell freischalten oder ablehnen.
+- Eine Freischaltung wird serverseitig protokolliert; frei änderbare User-Metadaten dürfen den Status nicht setzen.
 - Links zu Datenschutz, Impressum und Nutzungsbedingungen vor dem Absenden.
 - Erfassung der jeweils gültigen Datenschutz-/Nutzungsbedingungen-Version und des Zeitpunkts einer erforderlichen Zustimmung; keine vorangekreuzten Einwilligungen.
 - Keine unnötigen Pflichtangaben wie Wohnadresse, Geburtsdatum oder Telefonnummer.
@@ -98,6 +102,9 @@ Vor Freischaltung der Einladungsphase:
 
 Vor Freischaltung des offenen Zugangs:
 - Signup mit gültiger und ungültiger E-Mail-Adresse testen.
+- Pending-Konto darf vor Freigabe weder Planner-Daten noch Strava-Daten oder private Dateien lesen/schreiben.
+- Betreiberfreigabe nur nach bestätigter E-Mail testen; nach Freigabe darf das Testkonto ausschließlich eigene Daten sehen.
+- Ablehnung muss den Zugriff dauerhaft verhindern.
 - E-Mail-Bestätigung, erneuter Versand und abgelaufene Links testen.
 - Passwort-Wiederherstellung und Session-Wiederherstellung auf iPhone, iPad und Web testen.
 - Rate-Limits und Anti-Abuse-Schutz testen.
@@ -113,10 +120,12 @@ Die tatsächliche Freischaltung des offenen Zugangs erfolgt als separater, ausdr
 1. Bestehende Login-/Registrierungslogik und Supabase-Auth-Einstellungen vollständig erfassen.
 2. Zentrale Zugangsmodus-Konfiguration und passende UI-Zustände in der bestehenden NORTHBOUND-App ergänzen.
 3. Serverseitig abgesicherten Einladungsablauf für die geschlossene Testphase ergänzen.
-4. Offene Selbstregistrierung in derselben Oberfläche vollständig implementieren und zunächst deaktiviert bzw. nicht öffentlich freigeschaltet halten.
-5. Tests für Auth, RLS, Storage, Datenlöschung und Gerätewechsel ergänzen.
-6. Datenschutz- und Rechtstexte anhand der realen Implementierung vervollständigen.
-7. Erst nach ausdrücklicher Freigabe Einladungszugang bzw. später offenen Zugang produktiv aktivieren.
+4. Offene Selbstregistrierung in derselben Oberfläche vollständig implementieren; neue Konten starten immer im Status `pending`.
+5. Serverseitige Betreiberfreigabe und RLS-/Storage-Sperren für nicht freigegebene Konten bereitstellen.
+6. SMTP für externe E-Mail-Adressen sowie CAPTCHA/Anti-Abuse konfigurieren; E-Mail-Bestätigung bleibt aktiv.
+7. Tests für Auth, RLS, Storage, Datenlöschung und Gerätewechsel ergänzen.
+8. Datenschutz- und Rechtstexte anhand der realen Implementierung vervollständigen.
+9. Erst nach ausdrücklicher Freigabe den öffentlichen Registrierungsantrag produktiv aktivieren; persönliche App-Daten bleiben bis zur manuellen Freigabe gesperrt.
 
 ## 9. Abgrenzung dieses Dokumentationsschritts
 
