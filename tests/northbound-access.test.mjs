@@ -2,10 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const [html, edge, migration, publicConfig, stravaDetail, deleteAccount, sw, stravaConnect, stravaSync, stravaCallback] = await Promise.all([
+const [html, edge, migration, hardeningMigration, publicConfig, stravaDetail, deleteAccount, sw, stravaConnect, stravaSync, stravaCallback] = await Promise.all([
   readFile(new URL("../index.html", import.meta.url), "utf8"),
   readFile(new URL("../supabase/functions/manage-northbound-access/index.ts", import.meta.url), "utf8"),
   readFile(new URL("../supabase/migrations/20261201100000_northbound_manual_account_approval.sql", import.meta.url), "utf8"),
+  readFile(new URL("../supabase/migrations/20261202110000_northbound_private_access_functions.sql", import.meta.url), "utf8"),
   readFile(new URL("../northbound-public-config.js", import.meta.url), "utf8"),
   readFile(new URL("../supabase/functions/strava-activity-detail/index.ts", import.meta.url), "utf8"),
   readFile(new URL("../supabase/functions/delete-own-account/index.ts", import.meta.url), "utf8"),
@@ -57,7 +58,7 @@ test("new Auth users are marked pending by a server-side trigger", () => {
 
 test("owner authorization matches between Edge Function and database", () => {
   const edgeOwner = edge.match(/const OWNER_ID = "([0-9a-f-]{36})"/i)?.[1];
-  const dbOwner = migration.match(/auth\.uid\(\) = '([0-9a-f-]{36})'::uuid/i)?.[1];
+  const dbOwner = (migration + hardeningMigration).match(/auth\.uid\(\) = '([0-9a-f-]{36})'::uuid/i)?.[1];
   assert.ok(edgeOwner && dbOwner);
   assert.equal(edgeOwner, dbOwner);
 });
@@ -76,6 +77,17 @@ test("restrictive database and Storage policies enforce approved access", () => 
   assert.match(migration, /create policy northbound_approved_access_required[\s\S]*?as restrictive/);
   assert.match(migration, /create policy northbound_approved_storage_access_required[\s\S]*?as restrictive/);
 });
+
+test("SECURITY DEFINER access helpers stay outside the public RPC schema", () => {
+  assert.match(hardeningMigration, /create schema if not exists northbound_private/);
+  assert.match(hardeningMigration, /create or replace function northbound_private\.is_approved\(\)/);
+  assert.match(hardeningMigration, /grant execute on function northbound_private\.is_approved\(\) to authenticated/);
+  assert.match(hardeningMigration, /revoke all on function northbound_private\.mark_new_user_pending\(\) from public, anon, authenticated/);
+  assert.match(hardeningMigration, /drop function public\.northbound_is_approved\(\)/);
+  assert.match(hardeningMigration, /drop function public\.northbound_mark_new_user_pending\(\)/);
+  assert.match(hardeningMigration, /using \(northbound_private\.is_approved\(\)\)/);
+});
+
 
 
 test("public signup requires a configured Turnstile widget before account creation", () => {

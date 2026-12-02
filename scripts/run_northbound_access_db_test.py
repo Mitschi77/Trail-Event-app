@@ -7,6 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MIGRATION = ROOT / "supabase/migrations/20261201100000_northbound_manual_account_approval.sql"
+HARDENING_MIGRATION = ROOT / "supabase/migrations/20261202110000_northbound_private_access_functions.sql"
 OWNER = "a5d10e85-e559-4d44-9ee0-d8b8de08262f"
 OTHER = "b5d10e85-e559-4d44-9ee0-d8b8de08262f"
 NEW_USER = "c5d10e85-e559-4d44-9ee0-d8b8de08262f"
@@ -91,6 +92,7 @@ def main():
     """
     psql(sql=setup)
     psql(file=MIGRATION)
+    psql(file=HARDENING_MIGRATION)
 
     policy_count = psql(sql="""
       select count(*) from pg_policies
@@ -99,12 +101,23 @@ def main():
     if policy_count != str(len(tables)):
         raise AssertionError(f"Expected {len(tables)} restrictive table policies, found {policy_count}")
 
+    permission_check = psql(sql="""
+      select
+        has_schema_privilege('anon', 'northbound_private', 'USAGE')::text || '|' ||
+        has_function_privilege('anon', 'northbound_private.is_approved()', 'EXECUTE')::text || '|' ||
+        has_function_privilege('authenticated', 'northbound_private.is_approved()', 'EXECUTE')::text || '|' ||
+        (to_regprocedure('public.northbound_is_approved()') is null)::text || '|' ||
+        (to_regprocedure('public.northbound_mark_new_user_pending()') is null)::text;
+    """)
+    if permission_check != "false|false|true|true|true":
+        raise AssertionError(f"Approval helpers are still exposed through public/anon RPC: {permission_check}")
+
     owner_test = f"""
     set role authenticated;
     select set_config('request.jwt.claim.sub', '{OWNER}', false);
     do $$
     begin
-      if not public.northbound_is_approved() then
+      if not northbound_private.is_approved() then
         raise exception 'Existing operator was not approved';
       end if;
       if (select count(*) from public.planner_data) <> 1 then
@@ -123,7 +136,7 @@ def main():
     select set_config('request.jwt.claim.sub', '{OTHER}', false);
     do $$
     begin
-      if public.northbound_is_approved() then
+      if northbound_private.is_approved() then
         raise exception 'Existing non-operator account was incorrectly approved';
       end if;
       if (select count(*) from public.planner_data) <> 0 then
@@ -166,7 +179,7 @@ def main():
     select set_config('request.jwt.claim.sub', '{OTHER}', false);
     do $$
     begin
-      if not public.northbound_is_approved() then
+      if not northbound_private.is_approved() then
         raise exception 'Approved account remains blocked';
       end if;
       if (select count(*) from public.planner_data) <> 1 then
