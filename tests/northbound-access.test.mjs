@@ -312,3 +312,22 @@ test("manual cloud restore cannot apply a stale response after account switch", 
   assert.ok(restore.slice(backup,apply).includes("isCurrentPlannerCloudContext(userId,generation,client)"));
   assert.ok(restore.slice(apply).includes("catch(e){if(!isCurrentPlannerCloudContext(userId,generation,client))return;"));
 });
+
+
+test("offline cloud recovery verifies the remote version before retrying local changes", () => {
+  assert.match(html, /async function recoverPlannerCloudAfterReconnect\(\)/);
+  const start=html.indexOf("async function recoverPlannerCloudAfterReconnect()");
+  const end=html.indexOf("function startCloudChangeChecks()",start);
+  assert.ok(start>=0&&end>start);
+  const recovery=html.slice(start,end);
+  assert.ok(recovery.indexOf("await checkForRemotePlannerChanges()") < recovery.indexOf("queuePlannerCloudSave()"));
+  assert.ok(recovery.includes("if(!checked||!isCurrentPlannerCloudContext(userId,generation,client)||!cloudReady||cloudBusy)return"));
+  assert.ok(recovery.includes("if(!localMatchesCloudBaseline())queuePlannerCloudSave()"));
+  assert.match(html, /window\.addEventListener\('online',recoverPlannerCloudAfterReconnect\)/);
+  const checkStart=html.indexOf("async function checkForRemotePlannerChanges()");
+  const checkEnd=html.indexOf("async function recoverPlannerCloudAfterReconnect()",checkStart);
+  const check=html.slice(checkStart,checkEnd);
+  assert.ok(check.includes("return true;"));
+  assert.ok(check.includes("return false;"));
+  assert.ok(check.includes("if(resolution.conflicts.length){cloudReady=false"));
+});
