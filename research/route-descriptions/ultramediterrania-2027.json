@@ -1,0 +1,382 @@
+{
+  "schemaVersion": 1,
+  "preparedAt": "2026-12-02",
+  "integrationStatus": "research_draft_not_published_pending_express_rights_and_route_detail_completion",
+  "organizer": "Club Ultratrail Muntanyes de l'Alcoià i el Comtat (UTMAC)",
+  "event": {
+    "eventId": "ultra-mediterrania",
+    "name": "V Ultramediterrània Terres de Trail 2027",
+    "edition": 2027,
+    "eventPeriod": {
+      "startDate": "2027-01-21",
+      "endDate": "2027-01-24",
+      "status": "officially_published"
+    },
+    "catalogMapping": {
+      "existingRouteId": "ultra-mediterrania",
+      "date": "2027-01-22",
+      "status": "ambiguous_generic_catalog_route_id_not_assigned_to_a_specific_distance",
+      "note": "The main event-dates.json entry has one generic routeId only. This research package does not overwrite or guess its distance mapping."
+    },
+    "routeCount": 6,
+    "routes": [
+      {
+        "routeId": "ultramediterrania-pro-160k-2027",
+        "name": "PRO 160K",
+        "date": "2027-01-22",
+        "startTime": "14:00",
+        "distanceKm": 160,
+        "elevationGainM": 8000,
+        "maximumTime": "37h",
+        "startLocation": "Plaça Ferràndiz i Carbonell, Alcoi, Alicante, Spanien",
+        "finishLocation": "Plaça Ferràndiz i Carbonell, Alcoi, Alicante, Spanien",
+        "courseSummary": "Ultralange Bergtrail-Distanz mit Start und Ziel im Zentrum von Alcoi. Die offizielle Seite nennt 160 km, 8.000 hm und 37 Stunden; die genaue Streckenführung ist über den offiziellen Rutómetro verlinkt und wird hier nicht aus nicht auslesbaren Kartendaten rekonstruiert.",
+        "surface": "Bergtrail; genaue Anteile von Pfad, Forstweg, Schotter und Asphalt sind in den zugänglichen offiziellen Textangaben nicht veröffentlicht.",
+        "highlights": [
+          "Start und Ziel in Alcoi",
+          "Teil des markierten UltraMediterrània-Trailnetzes in den nördlichen Bergen der Provinz Alicante"
+        ],
+        "aidStations": {
+          "status": "official_routebook_linked; marker legend visible but exact points not text-extractable",
+          "types": [
+            "solid_and_liquid",
+            "liquid_only",
+            "withdrawal_point"
+          ],
+          "details": null
+        },
+        "cutoffs": {
+          "overallMaximumTime": "37h",
+          "intermediate": null,
+          "status": "intermediate cut-offs not verified"
+        },
+        "mapUrl": "https://ultramediterrania.com/rutometro/",
+        "elevationProfileUrl": "https://www.ultramediterrania.com/rutometro/perfil.php?m=pro",
+        "gpxUrl": "https://short.ultramediterrania.com/gpx27",
+        "gpxStatus": "blocked_pending_express_route_specific_permission",
+        "dataQuality": [
+          "Offizielle Eventseite nennt 160 km / +8.000 hm / 37 h.",
+          "VEMAX listet sekundär +7.600 hm; die Abweichung ist offen. Die offizielle Website erklärt das Reglement zur maßgeblichen Quelle; der verlinkte Google-Docs-Reglementtext war über den Recherchezugriff nicht auslesbar.",
+          "Exakte Streckenlinie, Untergrundanteile und Stationspositionen nicht aus dem zugänglichen Seitentext verifiziert.",
+          "GPX-Landingpage führt zu einem Google-Drive-Ordner; einzelne Dateien und Metadaten wurden nicht geöffnet."
+        ]
+      },
+      {
+        "routeId": "ultramediterrania-one-86k-2027",
+        "name": "ONE 86K",
+        "date": "2027-01-23",
+        "startTime": "06:00",
+        "distanceKm": 86,
+        "elevationGainM": 4400,
+        "maximumTime": "21h",
+        "startLocation": "Carrer La Creu, Gorga, Alicante, Spanien",
+        "finishLocation": "Plaça Ferràndiz i Carbonell, Alcoi, Alicante, Spanien",
+        "courseSummary": "Bergtrail-Punkt-zu-Punkt-Rennen mit Start in Gorga und Ziel in Alcoi. Die Veranstalterseite veröffentlicht 86 km, +4.400 hm und ein maximales Zeitlimit von 21 Stunden; die Detailführung bleibt dem offiziellen Rutómetro vorbehalten.",
+        "surface": "Bergtrail; konkrete Oberflächenanteile nicht veröffentlicht.",
+        "highlights": [
+          "Start in Gorga",
+          "Ziel in Alcoi"
+        ],
+        "aidStations": {
+          "status": "official_routebook_linked; marker legend visible but exact points not text-extractable",
+          "types": [
+            "solid_and_liquid",
+            "liquid_only",
+            "withdrawal_point"
+          ],
+          "details": null
+        },
+        "cutoffs": {
+          "overallMaximumTime": "21h",
+          "intermediate": null,
+          "status": "intermediate cut-offs not verified"
+        },
+        "mapUrl": "https://ultramediterrania.com/rutometro/",
+        "elevationProfileUrl": "https://www.ultramediterrania.com/rutometro/perfil.php?m=one",
+        "gpxUrl": "https://short.ultramediterrania.com/gpx27",
+        "gpxStatus": "blocked_pending_express_route_specific_permission",
+        "dataQuality": [
+          "Offizielle Eventseite nennt 86 km / +4.400 hm / 21 h.",
+          "Streckenlinie und Untergrundanteile nicht aus dem zugänglichen offiziellen Text verifiziert.",
+          "Verpflegungspositionen im Rutómetro nicht textuell auslesbar; separate Stationsliste als demnächst verfügbar bezeichnet.",
+          "GPX-Dateien/Metadaten nicht geprüft."
+        ]
+      },
+      {
+        "routeId": "ultramediterrania-max-50k-2027",
+        "name": "MAX 50K",
+        "date": "2027-01-23",
+        "startTime": "09:00",
+        "distanceKm": 50,
+        "elevationGainM": 2800,
+        "maximumTime": "12h 50m",
+        "startLocation": "Turballos, Alicante, Spanien",
+        "finishLocation": "Plaça Ferràndiz i Carbonell, Alcoi, Alicante, Spanien",
+        "courseSummary": "Bergtrail-Punkt-zu-Punkt-Rennen mit Start in Turballos und Ziel in Alcoi. Die offizielle Seite nennt 50 km, +2.800 hm und ein maximales Zeitlimit von 12 Stunden 50 Minuten.",
+        "surface": "Bergtrail; konkrete Oberflächenanteile nicht veröffentlicht.",
+        "highlights": [
+          "Start in Turballos",
+          "Ziel in Alcoi"
+        ],
+        "aidStations": {
+          "status": "official_routebook_linked; marker legend visible but exact points not text-extractable",
+          "types": [
+            "solid_and_liquid",
+            "liquid_only",
+            "withdrawal_point"
+          ],
+          "details": null
+        },
+        "cutoffs": {
+          "overallMaximumTime": "12h 50m",
+          "intermediate": null,
+          "status": "intermediate cut-offs not verified"
+        },
+        "mapUrl": "https://ultramediterrania.com/rutometro/",
+        "elevationProfileUrl": "https://www.ultramediterrania.com/rutometro/perfil.php?m=max",
+        "gpxUrl": "https://short.ultramediterrania.com/gpx27",
+        "gpxStatus": "blocked_pending_express_route_specific_permission",
+        "dataQuality": [
+          "Offizielle Eventseite nennt 50 km / +2.800 hm / 12h50.",
+          "Start-/Zielorte sind veröffentlicht; genaue Linienführung und Oberflächenanteile nicht textuell verifiziert.",
+          "Stationsliste auf der Veranstalterseite als demnächst verfügbar bezeichnet.",
+          "GPX-Dateien/Metadaten nicht geprüft."
+        ]
+      },
+      {
+        "routeId": "ultramediterrania-exp-25k-2027",
+        "name": "EXP 25K",
+        "date": "2027-01-24",
+        "startTime": "09:30",
+        "distanceKm": 25,
+        "elevationGainM": 1100,
+        "maximumTime": "4h 35m",
+        "startLocation": "Plaça Ferràndiz i Carbonell, Alcoi, Alicante, Spanien",
+        "finishLocation": "Plaça Ferràndiz i Carbonell, Alcoi, Alicante, Spanien",
+        "courseSummary": "Kürzere Bergtrail-Runde mit Start und Ziel im Zentrum von Alcoi. Die offizielle Seite nennt 25 km, +1.100 hm und ein maximales Zeitlimit von 4 Stunden 35 Minuten.",
+        "surface": "Bergtrail; konkrete Oberflächenanteile nicht veröffentlicht.",
+        "highlights": [
+          "Start und Ziel in Alcoi"
+        ],
+        "aidStations": {
+          "status": "official_routebook_linked; marker legend visible but exact points not text-extractable",
+          "types": [
+            "aid_station",
+            "withdrawal_point"
+          ],
+          "details": null
+        },
+        "cutoffs": {
+          "overallMaximumTime": "4h 35m",
+          "intermediate": null,
+          "status": "intermediate cut-offs not verified"
+        },
+        "mapUrl": "https://ultramediterrania.com/rutometro/",
+        "elevationProfileUrl": "https://www.ultramediterrania.com/rutometro/perfil.php?m=exp",
+        "gpxUrl": "https://short.ultramediterrania.com/gpx27",
+        "gpxStatus": "blocked_pending_express_route_specific_permission",
+        "dataQuality": [
+          "Offizielle Eventseite nennt 25 km / +1.100 hm / 4h35.",
+          "FEMECV-Variante ist auf der Seite noch als zu bestätigen markiert.",
+          "Exakte Streckenlinie, Oberflächenanteile und Stationen nicht textuell verifiziert.",
+          "GPX-Dateien/Metadaten nicht geprüft."
+        ]
+      },
+      {
+        "routeId": "ultramediterrania-cxm-14k-2027",
+        "name": "CXM 14K",
+        "date": "2027-01-24",
+        "startTime": "09:00",
+        "distanceKm": 14,
+        "elevationGainM": 450,
+        "maximumTime": "2h 40m",
+        "startLocation": "Plaça Ferràndiz i Carbonell, Alcoi, Alicante, Spanien",
+        "finishLocation": "Plaça Ferràndiz i Carbonell, Alcoi, Alicante, Spanien",
+        "courseSummary": "14-km-Bergtrail mit Start und Ziel in Alcoi. Die Veranstalterseite nennt +450 hm und 2 Stunden 40 Minuten Zeitlimit; zusätzlich werden inklusive Teamvarianten Barra und Joëlette angeboten.",
+        "surface": "Bergtrail; konkrete Oberflächenanteile nicht veröffentlicht.",
+        "highlights": [
+          "Start und Ziel in Alcoi",
+          "Inklusive Teamvarianten Barra und Joëlette auf derselben CXM-Modalität"
+        ],
+        "aidStations": {
+          "status": "official_routebook_linked; marker legend visible but exact points not text-extractable",
+          "types": [
+            "aid_station",
+            "withdrawal_point"
+          ],
+          "details": null
+        },
+        "cutoffs": {
+          "overallMaximumTime": "2h 40m",
+          "intermediate": null,
+          "status": "intermediate cut-offs not verified"
+        },
+        "mapUrl": "https://ultramediterrania.com/rutometro/",
+        "elevationProfileUrl": "https://www.ultramediterrania.com/rutometro/perfil.php?m=cxm",
+        "gpxUrl": "https://short.ultramediterrania.com/gpx27",
+        "gpxStatus": "blocked_pending_express_route_specific_permission",
+        "dataQuality": [
+          "Offizielle Eventseite nennt 14 km / +450 hm / 2h40.",
+          "Barra- und Joëlette-Teams werden als inklusive Modalitäten der CXM genannt; keine getrennte Streckengeometrie veröffentlicht.",
+          "Junior-/Juvenil-FEMECV-Variante ist noch nicht bestätigt.",
+          "Exakte Streckenlinie und Oberflächenanteile nicht textuell verifiziert."
+        ]
+      },
+      {
+        "routeId": "ultramediterrania-vrt-6k-2027",
+        "name": "VRT 6K + neutralisierter Rückweg",
+        "date": "2027-01-22",
+        "startTime": "ab 16:00; individuelle Startzeiten folgen",
+        "distanceKm": 14,
+        "distanceComponents": [
+          {
+            "part": "timed uphill time trial",
+            "distanceKm": 6
+          },
+          {
+            "part": "neutralised descent",
+            "distanceKm": 8
+          }
+        ],
+        "elevationGainM": 720,
+        "maximumTime": "2h 30m total",
+        "startLocation": "Palau Comtal, Cocentaina, Alicante, Spanien",
+        "finishLocation": "Palau Comtal, Cocentaina, Alicante, Spanien",
+        "courseSummary": "Kombinierter Ablauf aus 6 km gezeiteter Bergauf-Cronoescalada vom Palau Comtal bis Mas de Llopis und anschließend 8 km neutralisiertem, nicht gewertetem Abstieg zurück nach Cocentaina. Der Veranstalter beschreibt den Aufstieg als technisch anspruchsvoller; die Gesamtzeit von 2h30 umfasst beide Teile.",
+        "surface": "Bergauf-Trail; Veranstalter bezeichnet den 6-km-Anstieg als technisch anspruchsvoll. Untergrunddetails und Oberflächenanteile nicht veröffentlicht. Der 8-km-Rückweg ist neutralisiert.",
+        "highlights": [
+          "Palau Comtal in Cocentaina",
+          "Gezeiteter Aufstieg bis Mas de Llopis",
+          "Neutralisierter Rückweg nach Cocentaina"
+        ],
+        "aidStations": {
+          "status": "official_profile_legend_visible; exact point details not text-extractable",
+          "types": [
+            "aid_station",
+            "withdrawal_point"
+          ],
+          "details": null
+        },
+        "cutoffs": {
+          "overallMaximumTime": "2h 30m total",
+          "intermediate": null,
+          "status": "individual start slots and intermediate cut-offs not published/verified"
+        },
+        "mapUrl": "https://ultramediterrania.com/rutometro/",
+        "elevationProfileUrl": "https://www.ultramediterrania.com/rutometro/perfil.php?m=vrt",
+        "gpxUrl": "https://short.ultramediterrania.com/gpx27",
+        "gpxStatus": "blocked_pending_express_route_specific_permission",
+        "dataQuality": [
+          "Offizielle Eventseite nennt 6 km zeitlich gewerteten Aufstieg plus 8 km neutralisierten Abstieg, +720 hm und 2h30 Gesamtzeit.",
+          "Die offizielle UTMAC-Newsletterseite beschreibt den Anstieg als technisch anspruchsvoller.",
+          "Individuelle Startzeiten werden erst kurz vor dem Rennen veröffentlicht.",
+          "Keine GPX-Datei oder Metadaten geprüft."
+        ]
+      }
+    ]
+  },
+  "packages": [
+    {
+      "packageId": "ultramediterrania-stages-89k-2027",
+      "name": "STAGES",
+      "edition": 2027,
+      "distanceKm": 89,
+      "distanceStatus": "secondary_listing_and_component_sum_only",
+      "componentRouteIds": [
+        "ultramediterrania-vrt-6k-2027",
+        "ultramediterrania-max-50k-2027",
+        "ultramediterrania-exp-25k-2027"
+      ],
+      "elevationGainM": null,
+      "componentElevationSumM": 4620,
+      "componentElevationSumStatus": "calculated_from_official_component_figures_not_published_as_a_combined_official_total",
+      "courseSummary": "Dreitägiges Kombinationspaket aus VRT, MAX und EXP. Die drei physischen Etappen bleiben eigenständige Strecken; STAGES ist kein zusätzlicher unabhängiger Streckenverlauf.",
+      "cutoffs": "Stage-specific maximum times only; no separate aggregate cut-off verified.",
+      "dataQuality": [
+        "Official UTMAC newsletter confirms STAGES = VRT + MAX + EXP.",
+        "The 89 km package total is listed by secondary VEMAX and equals 14 km + 50 km + 25 km; official event page does not expose a separate combined distance figure in accessible text.",
+        "Do not create a duplicate GPX geometry for STAGES."
+      ]
+    }
+  ],
+  "relatedOrganizerActivitiesReviewed": [
+    {
+      "name": "V Trail Vall de Seta 2026",
+      "year": 2026,
+      "status": "historical_related_organizer_activity_not_a_2027_catalog_race",
+      "source": "https://www.ultratrailmac.com/"
+    },
+    {
+      "name": "Trail Camp SOM DONES 2026",
+      "year": 2026,
+      "status": "non-race_training/community_event_not_a_2027_race_route",
+      "source": "https://www.ultratrailmac.com/"
+    },
+    {
+      "name": "SOM KIDS / Terres de Trail Camp 2026",
+      "year": 2026,
+      "status": "historical_youth_programme_not_a_2027_race_route",
+      "source": "https://www.ultratrailmac.com/trail-camp-som-nna-terres-de-trail/"
+    }
+  ],
+  "unconfirmedCandidates": [
+    {
+      "name": "Volrace 2027",
+      "distanceKm": 6,
+      "date": "2027-01-21",
+      "status": "not_confirmed_by_official_2027_organizer_page",
+      "source": "https://www.vemaxsport.com/en/eventos/v-ultramediterrania-terres-de-trail-2027",
+      "note": "Third-party event listing mentions a 6 km charity Volrace. Official UTMAC material found during this check documents a Volrace only for the 2026 edition; do not add as a verified 2027 race without organizer confirmation."
+    }
+  ],
+  "eventWideContext": {
+    "description": "UltraMediterrània is presented by the organizer as a mountain-trail event based in Alcoi, across the northern Alicante mountain ranges. The official page describes more than 220 km of marked trails across 13 municipalities and names Montcabrer, Moleta d'Aitana, els Plans and Serrella as regional highlights.",
+    "surface": "No reliable per-route surface percentages or detailed surface classification were published in the accessible official text.",
+    "routeSpecificHighlights": "Route-specific peak/village assignments are not inferred where the routebook could not be textually extracted."
+  },
+  "sharedTechnicalSources": {
+    "officialRoutebook": "https://ultramediterrania.com/rutometro/",
+    "officialGpxLanding": "https://short.ultramediterrania.com/gpx27",
+    "officialGpxRedirectTarget": "https://drive.google.com/drive/folders/1ngs1-Kb3GsrigP6UWzuLDW3pCkTq4KQL?usp=sharing",
+    "officialAidStationPageStatus": "The event pages label detailed aid-station information as forthcoming; interactive profile legends show aid types and withdrawal points, but individual positions were not text-extractable.",
+    "gpxInspection": "The official TRACK link redirects to a Google Drive folder. The folder contents were not opened; no GPX binary was downloaded and no GPX metadata was inspected."
+  },
+  "sources": {
+    "officialEvent": "https://ultramediterrania.com/",
+    "officialLinks": "https://ultramediterrania.com/links-2/",
+    "officialLegalNotice": "https://ultramediterrania.com/",
+    "officialClub": "https://www.ultratrailmac.com/",
+    "officialVrtNewsletter1": "https://www.ultratrailmac.com/ultramediterrania-newsletter-1-2027-ultimo-precio-vrt-6k-tor-des-geants-2028/",
+    "officialVrtNewsletter3": "https://www.ultratrailmac.com/ultramediterrania-newsletter-3-2027/",
+    "secondaryVemax": "https://www.vemaxsport.com/en/eventos/v-ultramediterrania-terres-de-trail-2027",
+    "profilePages": {
+      "pro": "https://www.ultramediterrania.com/rutometro/perfil.php?m=pro",
+      "one": "https://www.ultramediterrania.com/rutometro/perfil.php?m=one",
+      "max": "https://www.ultramediterrania.com/rutometro/perfil.php?m=max",
+      "exp": "https://www.ultramediterrania.com/rutometro/perfil.php?m=exp",
+      "cxm": "https://www.ultramediterrania.com/rutometro/perfil.php?m=cxm",
+      "vrt": "https://www.ultramediterrania.com/rutometro/perfil.php?m=vrt"
+    }
+  },
+  "dataQuality": [
+    "Official event page says its regulation is the authoritative source; the linked Google Docs regulation could not be extracted in this research run.",
+    "PRO elevation conflict: official event page 8,000 hm versus secondary VEMAX listing 7,600 m+. Official figure retained with discrepancy flag; no silent normalization.",
+    "The official routebook is linked but its map/track details were not fully text-extractable. Exact surface composition, named aid points and intermediate cut-offs remain unverified.",
+    "The official page shows a shared TRACK link to a Google Drive folder; individual GPX files, file-to-route mapping and metadata were not inspected.",
+    "STAGES is a composite package, not an extra route geometry.",
+    "Volrace 2027 is a third-party candidate only and is not included in the confirmed route count."
+  ],
+  "gpxPolicy": {
+    "status": "deny_by_default",
+    "allRoutesBlocked": true,
+    "fileFetch": false,
+    "load": false,
+    "import": false,
+    "store": false,
+    "process": false,
+    "mapDisplay": false,
+    "userDownload": false,
+    "officialLinkOnly": false,
+    "reason": "No explicit route-specific written permission. Official legal terms restrict website content to personal/private use and require express authorization for reproduction, distribution or public communication. No GPX-specific notice or metadata was verified; uncertainty keeps all operations blocked."
+  }
+}

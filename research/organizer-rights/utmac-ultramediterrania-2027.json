@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "preparedAt": "2026-12-02",
+  "organizer": "Club Ultratrail Muntanyes de l'Alcoià i el Comtat (UTMAC)",
+  "legalEntity": "CLUB ULTRATRAIL MUNTANYES DE L'ALCOIA I EL COMTAT",
+  "verifiedContacts": [
+    {
+      "email": "info@ultramediterrania.com",
+      "source": "https://ultramediterrania.com/ (official legal notice, lines 769–779)",
+      "sourceType": "official_legal_notice",
+      "status": "verified"
+    },
+    {
+      "email": "inscripciones@ultramediterrania.com",
+      "source": "https://ultramediterrania.com/ and https://ultramediterrania.com/links-2/ (official event contact)",
+      "sourceType": "official_event_contact",
+      "status": "verified"
+    }
+  ],
+  "bundledScope": [
+    {
+      "event": "V Ultramediterrània Terres de Trail 2027",
+      "catalogEventId": "ultra-mediterrania",
+      "routes": [
+        "PRO 160K",
+        "ONE 86K",
+        "MAX 50K",
+        "EXP 25K",
+        "CXM 14K",
+        "VRT 6 km timed + 8 km neutralised"
+      ],
+      "package": "STAGES = VRT + MAX + EXP",
+      "status": "included_in_single_consolidated_request"
+    },
+    {
+      "event": "Volrace 2027",
+      "routes": [
+        "third-party listing suggests 6 km"
+      ],
+      "status": "organizer_confirmation_requested; not treated as verified event"
+    },
+    {
+      "event": "V Trail Vall de Seta 2026",
+      "status": "historical_related_activity_only; no 2027 route found in checked official catalog"
+    },
+    {
+      "event": "Trail Camp SOM DONES 2026 / SOM KIDS 2026",
+      "status": "historical_non-race_or_youth_programmes; not treated as 2027 race routes"
+    }
+  ],
+  "officialSiteLegalTerms": {
+    "source": "https://ultramediterrania.com/",
+    "notes": [
+      "The official legal notice states the event name and logo are the exclusive property of the Club.",
+      "It states that site texts, images, graphic design and source code are protected.",
+      "It prohibits reproduction, distribution or public communication, in whole or part, without express authorization.",
+      "The usage section limits the stated permission to personal and private use, without commercial or distribution purpose."
+    ],
+    "consequence": "The public website is not treated as a reuse licence. A public independent app, even in a non-commercial development phase, requires express permission."
+  },
+  "previousMessages": [
+    {
+      "date": "2026-11-19",
+      "to": "inscripciones@ultramediterrania.com",
+      "subject": "Solicitud de autorización de uso de contenidos oficiales – Ultra Mediterrania",
+      "status": "sent_copy_found",
+      "note": "Original request found in Sent; no duplicate initial request sent."
+    }
+  ],
+  "latestRequest": {
+    "date": "2026-12-02",
+    "to": "info@ultramediterrania.com",
+    "cc": [
+      "inscripciones@ultramediterrania.com"
+    ],
+    "subject": "Re: Solicitud de autorización de uso de contenidos oficiales – Ultra Mediterrania",
+    "status": "submitted",
+    "sentCopy": "filed",
+    "deliveryConfirmation": "not_available",
+    "replyLinkedToOriginal": "yes",
+    "note": "Sent as a supplement in the existing 19 Nov thread after checking Sent and Inbox. No reply was present in the checked Inbox."
+  },
+  "requestedPermissions": [
+    {
+      "use": "official_route_text_verbatim",
+      "status": "requested_no_permission_yet"
+    },
+    {
+      "use": "edited_or_shortened_route_text",
+      "status": "requested_no_permission_yet"
+    },
+    {
+      "use": "independent_factual_summaries_from_authorized_information",
+      "status": "requested_no_permission_yet"
+    },
+    {
+      "use": "route_facts_distance_elevation",
+      "status": "requested_no_permission_yet"
+    },
+    {
+      "use": "maps_and_route_geometry",
+      "status": "requested_no_permission_yet"
+    },
+    {
+      "use": "elevation_profiles",
+      "status": "requested_no_permission_yet"
+    },
+    {
+      "use": "gpx_file_fetch_load_import_store_process_map_display_user_download",
+      "status": "requested_no_permission_yet"
+    },
+    {
+      "use": "official_gpx_page_link_only",
+      "status": "requested_no_permission_yet"
+    },
+    {
+      "use": "event_names_and_event_marks",
+      "status": "requested_no_permission_yet"
+    },
+    {
+      "use": "logos_word_marks_and_combined_marks",
+      "status": "requested_no_permission_yet"
+    },
+    {
+      "use": "icons_pictograms_emblems_mascots",
+      "status": "requested_no_permission_yet"
+    },
+    {
+      "use": "other_event_specific_graphics_and_visual_design",
+      "status": "requested_no_permission_yet"
+    }
+  ],
+  "gpxQuestions": {
+    "restrictionNoticeAsked": true,
+    "exactWordingAndSourceAsked": true,
+    "affectedRouteOrFileAsked": true,
+    "askWhetherFetchDownloadProhibited": true,
+    "askWhetherLoadImportStoreProcessProhibited": true,
+    "askWhetherProcessingAndMapDisplayProhibited": true,
+    "askWhetherUserDownloadProhibited": true,
+    "askWhetherLinkOnlyAllowedSeparately": true,
+    "askHowAppShouldDisplayRestrictions": true,
+    "currentAppPolicy": "deny_by_default",
+    "currentStatus": "all_file_operations_and_link_only_blocked_pending_express_route_specific_written_permission"
+  },
+  "gpxAudit": {
+    "officialLandingUrl": "https://short.ultramediterrania.com/gpx27",
+    "redirectTarget": "https://drive.google.com/drive/folders/1ngs1-Kb3GsrigP6UWzuLDW3pCkTq4KQL?usp=sharing",
+    "pageStatus": "official_track_button_confirmed; redirect target folder not inspectable through current research access",
+    "gpxSpecificRestrictionNotice": "No GPX-specific notice could be verified in the accessible text. This is not permission.",
+    "binariesDownloaded": false,
+    "metadataInspected": false,
+    "routeFileMappingVerified": false,
+    "appLinkAllowed": false
+  },
+  "commercialUse": {
+    "currentPhase": "independent_noncommercial_information_app_under_development",
+    "noOfficialAffiliationClaimed": true,
+    "publicDistributionPermissionRequestedSeparately": true,
+    "futureCommercialPermissionRequestedSeparately": true,
+    "currentPermissionDoesNotExtendToFutureCommercialUse": true,
+    "status": "awaiting_response"
+  },
+  "brandAssets": {
+    "mediaKitAndLogoFilesRequested": true,
+    "brandGuidelinesRequested": true,
+    "constraintsRequested": [
+      "size",
+      "color",
+      "placement",
+      "attribution",
+      "duration",
+      "permitted_media",
+      "excluded_materials",
+      "third_party_rights_holders"
+    ]
+  },
+  "thirdPartyRights": {
+    "sponsorsAndFederation": "Organizer asked to identify any sponsor, federation, mapping, timing, photography or other third-party rights holders where it cannot grant permission itself."
+  },
+  "responseStatus": "no_reply_received_at_time_of_commit",
+  "repositoryStatus": "research_only_draft_not_merged_or_published"
+}
