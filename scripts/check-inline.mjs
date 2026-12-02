@@ -232,7 +232,7 @@ const registrationEnd = html.indexOf("async function deleteCloudAccount()", regi
 const registrationCode = registrationStart >= 0 && registrationEnd > registrationStart
   ? html.slice(registrationStart, registrationEnd) : "";
 if (!html.includes("const NORTHBOUND_REGISTRATION_MODE='private'") ||
-    !html.includes("function northboundRegistrationIsOpen(){return NORTHBOUND_REGISTRATION_MODE==='open';}") ||
+    !html.includes("function northboundRegistrationIsOpen(){return NORTHBOUND_REGISTRATION_MODE==='approval'||NORTHBOUND_REGISTRATION_MODE==='open';}") ||
     !html.includes("id=\"cloudSignup\" type=\"button\" hidden disabled aria-hidden=\"true\"") ||
     !html.includes("function updateNorthboundRegistrationControls()") ||
     !registrationClickCode.includes("if(!northboundRegistrationIsOpen())") ||
