@@ -285,3 +285,30 @@ test("account switch and logout invalidate queued and in-flight cloud work", () 
   assert.match(html, /async function clearPersonalDeviceDataAfterLogout\(\)\{invalidatePlannerCloudWork\(\);/);
   assert.match(html, /else if\(event==='SIGNED_OUT'\)\{setCloudProfileIndicator\(false\);invalidatePlannerCloudWork\(\);/);
 });
+
+
+test("manual cloud overwrite is scoped to the initiating account and expected version", () => {
+  const start=html.indexOf("async function useLocalDataAsCloud()");
+  const end=html.indexOf("async function useCloudDataLocally()",start);
+  assert.ok(start>=0&&end>start);
+  const overwrite=html.slice(start,end);
+  assert.ok(overwrite.includes("client=cloudClient,userId=cloudUser.id,generation=cloudSyncGeneration,expectedUpdatedAt=cloudUpdatedAt"));
+  assert.ok(overwrite.includes(".eq('user_id',userId).eq('updated_at',expectedUpdatedAt)"));
+  assert.ok(overwrite.includes("if(!isCurrentPlannerCloudContext(userId,generation,client))return"));
+  assert.ok(overwrite.includes("const latest=await client.from('planner_data')"));
+});
+
+test("manual cloud restore cannot apply a stale response after account switch", () => {
+  const start=html.indexOf("async function useCloudDataLocally()");
+  const end=html.indexOf("function setCloudProfileIndicator",start);
+  assert.ok(start>=0&&end>start);
+  const restore=html.slice(start,end);
+  assert.ok(restore.includes("client=cloudClient,userId=cloudUser.id,generation=cloudSyncGeneration"));
+  assert.ok(restore.includes(".eq('user_id',userId)"));
+  assert.ok(restore.includes("if(!isCurrentPlannerCloudContext(userId,generation,client))return"));
+  const backup=restore.indexOf("await savePreRestoreBackup(previous)");
+  const apply=restore.indexOf("applyPlannerSnapshot(restoredData)");
+  assert.ok(backup>=0&&apply>backup);
+  assert.ok(restore.slice(backup,apply).includes("isCurrentPlannerCloudContext(userId,generation,client)"));
+  assert.ok(restore.slice(apply).includes("catch(e){if(!isCurrentPlannerCloudContext(userId,generation,client))return;"));
+});
