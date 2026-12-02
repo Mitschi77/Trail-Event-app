@@ -1,0 +1,305 @@
+{
+  "schemaVersion": 1,
+  "preparedAt": "2026-12-02",
+  "integrationStatus": "research_draft_not_published_pending_rights_and_time_limit_conflicts",
+  "organizer": "Arc of Attrition by UTMB / SAS UTMB Group (current official site operator; MudCrew founder history not treated as current rights authority)",
+  "event": {
+    "eventId": "arc-of-attrition-by-utmb",
+    "name": "Arc of Attrition by UTMB 2027",
+    "edition": 2027,
+    "eventPeriod": {
+      "startDate": "2027-01-22",
+      "endDate": "2027-01-24",
+      "verified": true
+    },
+    "routeCount": 4,
+    "routes": [
+      {
+        "routeId": "arc-100m-173-5507",
+        "catalogRouteId": "arc-100m-173-5507",
+        "name": "Arc 100M",
+        "date": "2027-01-22",
+        "startTime": "13:00",
+        "distanceKm": 174.4,
+        "elevationGainM": 5534,
+        "maxAllowedRaceTime": "37h",
+        "faqMaxTime": "36h",
+        "startLocation": "Coverack, Cornwall, England, United Kingdom",
+        "finishLocation": "Perranporth Airfield, Cornwall, England, United Kingdom",
+        "courseSummary": "Punkt-zu-Punkt-Küstenultra auf dem South West Coast Path von Coverack nach Perranporth Airfield. Der Veranstalter nennt abgelegene Landzungen, steile Anstiege und exponierte Küstenabschnitte; große Strecken liegen zwischen Versorgungsstationen und werden teilweise in Dunkelheit gelaufen.",
+        "surface": "South West Coast Path mit unebenen, welligen Klippenpfaden und steilen/anspruchsvollen Abschnitten; genaue Anteile von Fels, Erde, Sand und befestigtem Weg sind nicht veröffentlicht.",
+        "highlights": [
+          "Kynance Cove",
+          "Cape Cornwall",
+          "Botallack",
+          "Zennor Head",
+          "Hayle",
+          "Mexico Towans",
+          "Dunes of Doom",
+          "Godrevy Head",
+          "Atlantikblicke und exponierte Landzungen"
+        ],
+        "aidStations": {
+          "status": "strategische Stationen in regelmäßigen Abständen; genaue Gesamtzahl/alle Positionen nicht vollständig aus Text verifiziert",
+          "service": [
+            "Grundversorgung mit Speisen und Getränken",
+            "Warmer Schutz und Toiletten",
+            "Größere Stationen mit warmen Speisen, Heißgetränken, Wasser, Cola, kalten Getränken und Näak-Produkten"
+          ],
+          "supportCrewLocations": [
+            {
+              "name": "Porthleven",
+              "km": 39
+            },
+            {
+              "name": "Land's End",
+              "km": 89
+            },
+            {
+              "name": "Lelant",
+              "km": 132
+            },
+            {
+              "name": "Portreath",
+              "km": 155
+            }
+          ],
+          "note": "Die vier genannten Orte sind laut FAQ ausgewiesene Support-Crew-Standorte (AS2, AS5, AS7, AS9), nicht die vollständige Stationsliste."
+        },
+        "cutoffs": {
+          "maxAllowedRaceTime": "37h",
+          "faqMaxTime": "36h",
+          "intermediateTimeCharts": "official race page has a Time Charts tab; individual checkpoint times were not extractable",
+          "status": "conflict_requires_organizer_clarification"
+        },
+        "mapUrl": "https://arcofattrition.utmb.world/races/Arc100M",
+        "elevationProfileUrl": "https://arcofattrition.utmb.world/races/Arc100M",
+        "gpxPageUrl": "https://arcofattrition.utmb.world/races/Arc100M",
+        "gpxExportMethod": "Map tab → Export as GPX",
+        "gpxStatus": "blocked_pending_express_route_specific_permission",
+        "dataQuality": [
+          "Current official race page: 174.4 km / +5,534 m / 37 h; event overview confirms same values.",
+          "Official FAQ conflicts on maximum time: 36 h. Preserve both values; do not select one silently.",
+          "Existing catalog route ID embeds older 173 km / 5,507 m values. Research values are current official page values; live catalog is not changed.",
+          "Route page describes a 100-mile course, while displayed distance is 174.4 km; keep displayed metric and label difference as rounding/unit convention.",
+          "GPX export is offered through Map → Export as GPX, but no file was downloaded or metadata inspected."
+        ]
+      },
+      {
+        "routeId": "arc-100k-82-7-2708",
+        "catalogRouteId": "arc-100k-82-7-2708",
+        "name": "Arc 100K",
+        "date": "2027-01-23",
+        "startTime": "10:00",
+        "distanceKm": 83.8,
+        "elevationGainM": 2738,
+        "maxAllowedRaceTime": "16h",
+        "faqMaxTime": "15h 30m",
+        "startLocation": "Land's End, Sennen, Penzance, Cornwall, England, United Kingdom",
+        "finishLocation": "Perranporth Airfield, Cornwall, England, United Kingdom",
+        "courseSummary": "Punkt-zu-Punkt-Rennen von Land's End nach Perranporth Airfield entlang des South West Coast Path. Die Strecke führt über raue Klippen und abgelegene Landzungen nordwärts an der Atlantikküste; lange Abschnitte erfordern eigenständige Versorgung.",
+        "surface": "Wellige, exponierte Klippenpfade und Küstenwege; stellenweise steil und anspruchsvoll. Exakte Oberflächenanteile nicht veröffentlicht.",
+        "highlights": [
+          "Land's End",
+          "Cape Cornwall",
+          "Botallack",
+          "Zennor Head",
+          "Hayle",
+          "Mexico Towans",
+          "Dunes of Doom",
+          "Godrevy Head",
+          "Nordwärts entlang der Atlantikküste"
+        ],
+        "aidStations": {
+          "status": "regelmäßige Stationen; größere Stationen ungefähr 20 Meilen auseinander",
+          "service": [
+            "Grundversorgung mit Speisen und Getränken",
+            "Wasser, Cola, kalte Getränke und Näak-Produkte",
+            "Größere Stationen mit warmen Speisen und Heißgetränken",
+            "Warmer Schutz, Sitz-/Ruhebereiche und Toiletten"
+          ],
+          "dropBagStation": "Lelant",
+          "supportCrewAllowed": false,
+          "stationCount": null
+        },
+        "cutoffs": {
+          "maxAllowedRaceTime": "16h",
+          "faqMaxTime": "15h 30m",
+          "intermediateTimeCharts": "official race page has a Time Charts tab; individual checkpoint times were not extractable",
+          "status": "conflict_requires_organizer_clarification"
+        },
+        "mapUrl": "https://arcofattrition.utmb.world/races/Arc100K",
+        "elevationProfileUrl": "https://arcofattrition.utmb.world/races/Arc100K",
+        "gpxPageUrl": "https://arcofattrition.utmb.world/races/Arc100K",
+        "gpxExportMethod": "Map tab → Export as GPX",
+        "gpxStatus": "blocked_pending_express_route_specific_permission",
+        "dataQuality": [
+          "Current official race page: 83.8 km / +2,738 m / 16 h.",
+          "Route-description paragraph says '80 km course', conflicting with the displayed 83.8 km metric.",
+          "Official FAQ conflicts on maximum time: 15 h 30 min.",
+          "Existing catalog route ID embeds 82.7 km / 2,708 m. Research uses current official page values; live catalog unchanged.",
+          "GPX export available on official race page; no file or metadata inspected."
+        ]
+      },
+      {
+        "routeId": "arc-50k-47-3-1370-2027",
+        "catalogRouteId": null,
+        "name": "Arc 50K",
+        "date": "2027-01-24",
+        "startTime": "09:00",
+        "distanceKm": 47.3,
+        "elevationGainM": 1370,
+        "maxAllowedRaceTime": "9h",
+        "faqMaxTime": "8h",
+        "startLocation": "Harlyn Bay, Padstow, Cornwall, England, United Kingdom",
+        "finishLocation": "Perranporth Airfield, Cornwall, England, United Kingdom",
+        "courseSummary": "Neue Punkt-zu-Punkt-Küstenstrecke von Harlyn Bay nach Süden über Trevose Head und entlang des South West Coast Path. Die Route führt an Buchten und Sanddünen vorbei und endet in Perranporth.",
+        "surface": "Küstenpfade und Klippenwege, Buchten, Sanddünen und wechselndes Küstengelände; genaue Oberflächenanteile nicht veröffentlicht.",
+        "highlights": [
+          "Harlyn Bay",
+          "Trevose Headland",
+          "Porthcothan Bay",
+          "Mawgan Porth",
+          "Porth",
+          "Newquay",
+          "Polly Joke",
+          "Holywell Bay",
+          "Perranporth"
+        ],
+        "aidStations": {
+          "count": 3,
+          "interval": "in regelmäßigen Abständen",
+          "service": [
+            "Grundversorgung mit Speisen und Getränken",
+            "Wasser, Cola, kalte Getränke und Näak-Produkte",
+            "Warmer Schutz, Sitz-/Ruhebereiche und Toiletten"
+          ],
+          "supportCrewAllowed": false,
+          "dropBagService": false
+        },
+        "cutoffs": {
+          "maxAllowedRaceTime": "9h",
+          "faqMaxTime": "8h",
+          "intermediateTimeCharts": "official race page has a Time Charts tab; individual checkpoint times were not extractable",
+          "status": "conflict_requires_organizer_clarification"
+        },
+        "mapUrl": "https://arcofattrition.utmb.world/races/Arc50K",
+        "elevationProfileUrl": "https://arcofattrition.utmb.world/races/Arc50K",
+        "gpxPageUrl": "https://arcofattrition.utmb.world/races/Arc50K",
+        "gpxExportMethod": "Map tab → Export as GPX",
+        "gpxStatus": "blocked_pending_express_route_specific_permission",
+        "dataQuality": [
+          "Current official race page: 47.3 km / +1,370 m / 9 h.",
+          "Official FAQ conflicts on maximum time: 8 h.",
+          "Arc 50K is absent from the current main event-dates.json route list; add only through a later reviewed data change.",
+          "GPX export available on official race page; no file or metadata inspected."
+        ]
+      },
+      {
+        "routeId": "arc-20k-24-4-826-2027",
+        "catalogRouteId": null,
+        "name": "Arc 20K",
+        "date": "2027-01-24",
+        "startTime": "11:00",
+        "distanceKm": 24.4,
+        "elevationGainM": 826,
+        "maxAllowedRaceTime": "4h",
+        "faqMaxTime": "5h",
+        "startLocation": "Perranporth Airfield, Cornwall, England, United Kingdom",
+        "finishLocation": "Perranporth Airfield, Cornwall, England, United Kingdom",
+        "courseSummary": "Küstenrunde ab Perranporth Airfield: zunächst südwärts auf dem South West Coast Path über St Agnes bis zur Verpflegungsstation Porthtowan, anschließend landeinwärts nordwärts über den St Agnes Beacon zurück nach Perranporth.",
+        "surface": "Welliges Küstengelände, Klippenpfade und Abschnitte mit Stufen sowie ein Inlandabschnitt über den St Agnes Beacon; genaue Oberflächenanteile nicht veröffentlicht.",
+        "highlights": [
+          "Perranporth Airfield",
+          "St Agnes",
+          "Porthtowan aid station",
+          "St Agnes Beacon",
+          "Atlantikküste"
+        ],
+        "aidStations": {
+          "count": 1,
+          "location": "Porthtowan",
+          "position": "approximately halfway",
+          "service": [
+            "Getränke",
+            "Wasser, Cola, kalte Getränke und Näak-Produkte",
+            "Warmer Schutz, Sitz-/Ruhebereiche und Toiletten"
+          ],
+          "supportCrewAllowed": false,
+          "dropBagService": false
+        },
+        "cutoffs": {
+          "maxAllowedRaceTime": "4h",
+          "faqMaxTime": "5h",
+          "intermediateTimeCharts": "official race page has a Time Charts tab; individual checkpoint times were not extractable",
+          "status": "conflict_requires_organizer_clarification"
+        },
+        "mapUrl": "https://arcofattrition.utmb.world/races/Arc20K",
+        "elevationProfileUrl": "https://arcofattrition.utmb.world/races/Arc20K",
+        "gpxPageUrl": "https://arcofattrition.utmb.world/races/Arc20K",
+        "gpxExportMethod": "Map tab → Export as GPX",
+        "gpxStatus": "blocked_pending_express_route_specific_permission",
+        "dataQuality": [
+          "Current official race page: 24.4 km / +826 m / 4 h.",
+          "Route-description paragraph describes a 'new undulating 22 km loop', conflicting with the displayed 24.4 km metric.",
+          "Official FAQ conflicts on maximum time: 5 h.",
+          "Arc 20K is absent from the current main event-dates.json route list; add only through a later reviewed data change.",
+          "GPX export available on official race page; no file or metadata inspected."
+        ]
+      }
+    ],
+    "catalogCrossCheck": {
+      "currentRouteIds": [
+        "arc-100m-173-5507",
+        "arc-100k-82-7-2708"
+      ],
+      "existingCatalogCount": 2,
+      "missingOfficialRoutes": [
+        "Arc 50K",
+        "Arc 20K"
+      ],
+      "note": "The two existing IDs embed older metrics. This PR records current official page values without changing event-dates.json or renaming existing IDs."
+    }
+  },
+  "eventWideContext": {
+    "description": "Four point-to-point or loop races along the South West Coast Path in Cornwall, with rugged cliffs, exposed headlands, coastal trails, steep climbs and variable winter conditions.",
+    "terrain": "Exposed, undulating cliff paths and coastal trails; steep/arduous sections, coves, sand dunes and steps are named on individual official route pages. Exact surface percentages are not published.",
+    "highlights": [
+      "Cornwall's South West Coast Path",
+      "Atlantic coastal views",
+      "Remote headlands and coves",
+      "Winter conditions and exposed cliff sections"
+    ]
+  },
+  "sharedSources": {
+    "officialEvent": "https://arcofattrition.utmb.world/",
+    "officialRaceList": "https://arcofattrition.utmb.world/en/races",
+    "officialFaq": "https://arcofattrition.utmb.world/faqs",
+    "officialRegulations": "https://arcofattrition.utmb.world/races-runners/runners/regulations",
+    "officialTerms": "https://arcofattrition.utmb.world/web-terms-and-conditions",
+    "officialContactPage": "https://arcofattrition.utmb.world/faqs",
+    "gpxInstructions": "FAQ → Before the event → Can I run the routes beforehand?; use each race page Map tab and Export as GPX."
+  },
+  "dataQuality": [
+    "Official race pages show four races. Current app event-dates.json includes only 100M and 100K.",
+    "Arc 100M official page: 174.4 km / +5,534 m / 37 h; official FAQ states 36 h.",
+    "Arc 100K official page: 83.8 km / +2,738 m / 16 h; route description paragraph says 80 km; official FAQ states 15 h 30 min.",
+    "Arc 50K official page: 47.3 km / +1,370 m / 9 h; official FAQ states 8 h.",
+    "Arc 20K official page: 24.4 km / +826 m / 4 h; route description paragraph says 22 km; official FAQ states 5 h.",
+    "The official FAQ says intermediate checkpoint cut-offs are available on the race pages under Time Charts, but individual time-chart values were not text-extractable in this research run.",
+    "The official site explicitly states GPX export is available on each race page via Map → Export as GPX. No GPX binary was downloaded or metadata inspected."
+  ],
+  "gpxPolicy": {
+    "status": "deny_by_default",
+    "allRoutesBlocked": true,
+    "fileFetch": false,
+    "load": false,
+    "import": false,
+    "store": false,
+    "process": false,
+    "mapDisplay": false,
+    "userDownload": false,
+    "officialGpxLinkOnly": false,
+    "reason": "Official GPX export availability is not a reuse licence. No express route-specific permission has been obtained; no GPX-specific restriction notice or metadata has been inspected. Keep both file operations and app links blocked pending written clarification."
+  }
+}

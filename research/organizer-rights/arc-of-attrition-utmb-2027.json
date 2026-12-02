@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "preparedAt": "2026-12-02",
+  "organizer": "Arc of Attrition by UTMB",
+  "currentOfficialSiteOperator": "SAS UTMB Group",
+  "historicalFounderNote": "Secondary sources attribute the event's founding to MudCrew; current official website and rights authority for 2027 content should be confirmed directly with UTMB. Do not assume MudCrew retains or grants current rights.",
+  "bundledScope": [
+    {
+      "event": "Arc of Attrition by UTMB 2027",
+      "routes": [
+        "Arc 100M",
+        "Arc 100K",
+        "Arc 50K",
+        "Arc 20K"
+      ],
+      "status": "single_organizer_group_reviewed"
+    },
+    {
+      "event": "Other MudCrew/Arc events in current event-dates.json",
+      "status": "no_other_matching_catalog_event_found"
+    }
+  ],
+  "verifiedContact": {
+    "email": null,
+    "status": "open_no_verified_rights_email_found",
+    "officialContactPage": "https://arcofattrition.utmb.world/faqs",
+    "sourceNote": "Official event footer links 'Contact us' to the FAQ/contact page. No public email address was found on the official event page or linked FAQ/contact page.",
+    "excludedEmail": {
+      "email": "dpo@utmb.world",
+      "source": "https://arcofattrition.utmb.world/web-terms-and-conditions",
+      "reason": "Published specifically for privacy/data-protection queries; not appropriate as a content-rights/licensing recipient."
+    }
+  },
+  "officialLegalTerms": {
+    "source": "https://arcofattrition.utmb.world/web-terms-and-conditions",
+    "rightsHolder": "SAS UTMB Group is identified as owner of the UTMB website.",
+    "notes": [
+      "Official terms state that website texts, layouts, designs, photos, videos, graphics and other components are intellectual property of SAS UTMB Group or partners who authorized their use.",
+      "The terms prohibit reproduction, representation, use or modification of those materials without prior express authorization.",
+      "The terms state that adding a link to the UTMB website does not require authorization. This general hyperlink clause is not treated as a specific permission to hotlink or distribute GPX files."
+    ],
+    "consequence": "No protected text, image, logo, map or profile is copied. A direct GPX file link or use of the event's own material remains separately blocked pending clarification."
+  },
+  "previousMessages": {
+    "sentSearch": "No messages addressed to the official Arc/UTMB domain or MudCrew were found in the connected Sent folder during this check.",
+    "inboxSearch": "No replies from the official Arc/UTMB domain or MudCrew were found in the connected Inbox during this check.",
+    "previousResearch": "Existing repository GPX audit is in gpx-batches/batch-43-2026-11-20-arc-of-attrition-four-routes.json and PR #191 (closed). It confirms four official races and page-level GPX export, but not binary validation or route descriptions."
+  },
+  "requestStatus": {
+    "status": "not_sent_contact_open",
+    "reason": "No official rights/licensing email address was found. The linked contact page is a form/FAQ page; no connected form-submission capability was available. No email was invented or sent.",
+    "preparedScope": "A single consolidated rights request for all four races is ready for the official contact form."
+  },
+  "requestedPermissions": [
+    {
+      "use": "official_route_text_verbatim",
+      "status": "prepared_not_sent_contact_open"
+    },
+    {
+      "use": "edited_or_shortened_route_text",
+      "status": "prepared_not_sent_contact_open"
+    },
+    {
+      "use": "independent_factual_summaries_from_authorized_information",
+      "status": "prepared_not_sent_contact_open"
+    },
+    {
+      "use": "route_facts_distance_elevation",
+      "status": "prepared_not_sent_contact_open"
+    },
+    {
+      "use": "maps_and_route_geometry",
+      "status": "prepared_not_sent_contact_open"
+    },
+    {
+      "use": "elevation_profiles",
+      "status": "prepared_not_sent_contact_open"
+    },
+    {
+      "use": "gpx_file_fetch_load_import_store_process_map_display_user_download",
+      "status": "prepared_not_sent_contact_open"
+    },
+    {
+      "use": "official_gpx_page_link_only",
+      "status": "prepared_not_sent_contact_open"
+    },
+    {
+      "use": "event_names_and_event_marks",
+      "status": "prepared_not_sent_contact_open"
+    },
+    {
+      "use": "logos_word_marks_and_combined_marks",
+      "status": "prepared_not_sent_contact_open"
+    },
+    {
+      "use": "icons_pictograms_emblems_mascots",
+      "status": "prepared_not_sent_contact_open"
+    },
+    {
+      "use": "other_event_specific_graphics_and_visual_design",
+      "status": "prepared_not_sent_contact_open"
+    }
+  ],
+  "gpxQuestions": {
+    "restrictionNoticeAskedInPreparedRequest": true,
+    "exactWordingAndSourceAsked": true,
+    "affectedRouteOrFileAsked": true,
+    "askWhetherFetchDownloadLoadImportStoreProcessMapDisplayAndUserDownloadAreProhibited": true,
+    "askWhetherOfficialLinkOnlyIsAllowedSeparately": true,
+    "askHowAppShouldDisplayRestrictions": true,
+    "currentAppPolicy": "deny_by_default",
+    "currentStatus": "all_file_operations_and_link_only_blocked"
+  },
+  "commercialUse": {
+    "currentPhase": "independent_noncommercial_information_app_under_development",
+    "noOfficialAffiliationClaimed": true,
+    "futureCommercialUseAskedSeparatelyInPreparedRequest": true,
+    "separateWrittenLicenceRequired": true,
+    "status": "not_sent_contact_open"
+  },
+  "brandAssets": {
+    "mediaKitAndLogoFilesRequestedInPreparedRequest": true,
+    "brandGuidelinesRequestedInPreparedRequest": true,
+    "constraintsRequested": [
+      "size",
+      "color",
+      "placement",
+      "attribution",
+      "duration",
+      "permitted_use",
+      "excluded_materials",
+      "third_party_rights_holders"
+    ]
+  },
+  "responseStatus": "no_response_found",
+  "repositoryStatus": "research_only_draft_not_merged_or_published"
+}
