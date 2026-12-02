@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
-const [html, edge, migration, publicConfig, stravaDetail, deleteAccount, sw] = await Promise.all([
+const [html, edge, migration, publicConfig, stravaDetail, deleteAccount, sw, stravaConnect, stravaSync, stravaCallback] = await Promise.all([
   readFile(new URL("../index.html", import.meta.url), "utf8"),
   readFile(new URL("../supabase/functions/manage-northbound-access/index.ts", import.meta.url), "utf8"),
   readFile(new URL("../supabase/migrations/20261201100000_northbound_manual_account_approval.sql", import.meta.url), "utf8"),
@@ -10,10 +10,14 @@ const [html, edge, migration, publicConfig, stravaDetail, deleteAccount, sw] = a
   readFile(new URL("../supabase/functions/strava-activity-detail/index.ts", import.meta.url), "utf8"),
   readFile(new URL("../supabase/functions/delete-own-account/index.ts", import.meta.url), "utf8"),
   readFile(new URL("../sw.js", import.meta.url), "utf8"),
+  readFile(new URL("../supabase/functions/strava-connect/index.ts", import.meta.url), "utf8"),
+  readFile(new URL("../supabase/functions/strava-sync/index.ts", import.meta.url), "utf8"),
+  readFile(new URL("../supabase/functions/strava-callback/index.ts", import.meta.url), "utf8"),
 ]);
 
-test("registration is in approval mode and requires a 12-character password", () => {
-  assert.match(html, /NORTHBOUND_REGISTRATION_MODE\s*=\s*'approval'/);
+test("registration stays private until SMTP and Turnstile are configured", () => {
+  assert.match(html, /NORTHBOUND_REGISTRATION_MODE\s*=\s*'private'/);
+  assert.match(html, /function northboundRegistrationIsOpen\(\)\{return NORTHBOUND_REGISTRATION_MODE==='approval'\|\|NORTHBOUND_REGISTRATION_MODE==='open';\}/);
   assert.match(html, /password\.length\s*<\s*12/);
   assert.match(html, /mindestens 12 Zeichen/);
 });
@@ -142,4 +146,189 @@ test("service worker caches only the public app shell and event dates", () => {
   assert.match(sw, /const isAppCode =/);
   assert.match(sw, /Do not cache arbitrary same-origin GET responses/);
   assert.doesNotMatch(sw, /caches\.match\(request\)\.then\(cached => \{/);
+});
+
+
+
+test("logout removes private accommodation data and account-specific local backups", () => {
+  assert.ok(html.includes("const CLOUD_KEYS=['trailPrivateBookingDocuments'"));
+  assert.ok(html.includes("'trailPrivateBookings'"));
+  const start = html.indexOf("async function clearPersonalDeviceDataAfterLogout()");
+  const end = html.indexOf("async function plannerLogout()", start);
+  assert.ok(start >= 0 && end > start);
+  const cleanup = html.slice(start, end);
+  assert.ok(cleanup.includes("const personalKeys=[...CLOUD_KEYS"));
+  assert.ok(cleanup.includes("localStorage.removeItem(key)"));
+  assert.ok(cleanup.includes("key?.startsWith('trailPlannerAccountBackup_v1_')"));
+  assert.ok(cleanup.includes("sessionStorage.clear()"));
+  assert.ok(cleanup.includes("retryPendingPreRestoreBackupDbDelete()"));
+});
+
+test("blocked IndexedDB cleanup is marked for retry instead of silently forgotten", () => {
+  assert.ok(html.includes("request.onblocked=()=>{try{localStorage.setItem('northboundPendingBackupDbDelete','1')"));
+  assert.ok(html.includes("localStorage.removeItem('northboundPendingBackupDbDelete')"));
+  assert.ok(html.includes("if(localStorage.getItem('northboundPendingBackupDbDelete')==='1'){try{await retryPendingPreRestoreBackupDbDelete()"));
+});
+
+
+test("account switching isolates private planner data and verifies every local removal", () => {
+  const start = html.indexOf("function switchPlannerAccountData(previousUserId,nextUserId)");
+  const end = html.indexOf("let cloudActivationInFlight", start);
+  assert.ok(start >= 0 && end > start);
+  const switching = html.slice(start, end);
+  assert.ok(switching.includes("const currentKeys=collectLocalPlannerData()"));
+  assert.ok(switching.includes("const currentBackup={version:1,userId:previousUserId,keys:currentKeys"));
+  assert.ok(switching.includes("[...CLOUD_KEYS,...auxiliaryKeys].forEach(key=>localStorage.removeItem(key))"));
+  assert.ok(switching.includes("if(localStorage.getItem(key)!==null)throw new Error('Lokale Daten konnten nicht vollständig entfernt werden: '+key)"));
+  assert.ok(switching.includes("validatePlannerSnapshot(nextBackup.keys)"));
+  assert.ok(switching.includes("Wiederherstellung nicht bestätigt: '+key"));
+  assert.ok(switching.indexOf("applyPlannerSnapshot(nextBackup.keys)") < switching.indexOf("localStorage.removeItem(nextBackupKey)"));
+  assert.ok(switching.includes("Kontowechsel gestoppt. Der vorherige lokale Datenstand wurde wiederhergestellt"));
+});
+
+test("account switching preserves private booking documents in the correct account snapshot", () => {
+  const start = html.indexOf("const CLOUD_KEYS=");
+  const end = html.indexOf("];", start);
+  assert.ok(start >= 0 && end > start);
+  const keys = html.slice(start, end);
+  assert.ok(keys.includes("'trailPrivateBookingDocuments'"));
+  assert.ok(keys.includes("'trailPrivateBookings'"));
+  assert.ok(keys.includes("'trailPrivateInvoices'"));
+  assert.ok(keys.includes("'trailPrivateTravelCosts'"));
+});
+
+
+test("Strava activity and route caches are cleared between accounts and on logout", () => {
+  assert.ok(html.includes("function resetStravaUserData(message="));
+  const resetStart=html.indexOf("function resetStravaUserData(message=");
+  const resetEnd=html.indexOf("async function loadStravaRoutePreview",resetStart);
+  const reset=html.slice(resetStart,resetEnd);
+  assert.ok(reset.includes("stravaDataGeneration++"));
+  assert.ok(reset.includes("stravaActivityCache=[]"));
+  assert.ok(reset.includes("stravaRoutePreviewCache.clear()"));
+  assert.ok(reset.includes("stravaRoutePreviewMaps.clear()"));
+  assert.ok(reset.includes("map.remove()"));
+  assert.ok(reset.includes("stravaSetStatus(message)"));
+  assert.ok(reset.includes("badge.hidden=true"));
+  assert.ok(reset.includes("sync.hidden=true"));
+  assert.ok(reset.includes("disconnect.hidden=true"));
+  const switchingStart=html.indexOf("function switchPlannerAccountData(previousUserId,nextUserId)");
+  const switchingEnd=html.indexOf("let cloudActivationInFlight",switchingStart);
+  assert.ok(html.slice(switchingStart,switchingEnd).includes("resetStravaUserData("));
+  const logoutStart=html.indexOf("async function clearPersonalDeviceDataAfterLogout()");
+  const logoutEnd=html.indexOf("async function plannerLogout()",logoutStart);
+  assert.ok(html.slice(logoutStart,logoutEnd).includes("resetStravaUserData("));
+});
+
+test("late Strava responses cannot repopulate the previous account's activity cache", () => {
+  const start=html.indexOf("async function renderStravaActivities()");
+  const end=html.indexOf("function stravaDecodePolyline",start);
+  const render=html.slice(start,end);
+  assert.ok(render.includes("const userId=cloudUser.id,generation=stravaDataGeneration"));
+  assert.ok(render.includes("eq('user_id',userId)"));
+  assert.ok(render.includes("generation!==stravaDataGeneration||cloudUser?.id!==userId||stravaDataUserId!==userId"));
+  const previewStart=html.indexOf("async function loadStravaRoutePreview");
+  const previewEnd=html.indexOf("function observeStravaRoutePreviews",previewStart);
+  const preview=html.slice(previewStart,previewEnd);
+  assert.ok(preview.includes("generation!==stravaDataGeneration||cloudUser?.id!==userId||stravaDataUserId!==userId"));
+});
+
+
+test("Strava connection status and disconnect operate only on the authenticated user's connection", () => {
+  const statusStart=stravaConnect.indexOf('if (action === "status")');
+  const disconnectStart=stravaConnect.indexOf('if (action === "disconnect")');
+  assert.ok(statusStart>=0&&disconnectStart>statusStart);
+  const status=stravaConnect.slice(statusStart,disconnectStart);
+  const disconnect=stravaConnect.slice(disconnectStart);
+  assert.ok(status.includes('.eq("user_id", user.id)'));
+  assert.ok(disconnect.includes('.eq("user_id", user.id)'));
+  assert.ok(disconnect.includes('.delete().eq("user_id", user.id)'));
+});
+
+test("Strava imports and OAuth callbacks remain bound to the initiating user", () => {
+  assert.ok(stravaSync.includes("const user = await requireUser(req)"));
+  assert.ok(stravaSync.includes("user_id: user.id"));
+  assert.ok(stravaSync.includes('.eq("user_id", user.id)'));
+  assert.ok(stravaCallback.includes("user_id: stateRow.user_id"));
+  assert.ok(stravaCallback.includes("stateRow.user_id"));
+});
+
+
+test("cloud saves are bound to the initiating account and ignore stale responses", () => {
+  assert.match(html, /var cloudSyncGeneration=0/);
+  assert.match(html, /function invalidatePlannerCloudWork\(\)\{cloudSyncGeneration\+\+;clearTimeout\(cloudTimer\);cloudTimer=null;cloudSavePending=false;/);
+  assert.match(html, /function isCurrentPlannerCloudContext\(userId,generation,client\)/);
+  const start=html.indexOf("async function savePlannerCloud()");
+  const end=html.indexOf("function queuePlannerCloudSave()",start);
+  assert.ok(start>=0&&end>start);
+  const save=html.slice(start,end);
+  assert.ok(save.includes("userId=cloudUser.id,generation=cloudSyncGeneration"));
+  assert.ok(save.includes(".eq('user_id',userId)"));
+  assert.ok(save.includes("if(!isCurrentPlannerCloudContext(userId,generation,client))return false"));
+  assert.ok(save.includes("if(!isCurrentPlannerCloudContext(userId,generation,client))return false;console.error"));
+});
+
+test("late cloud reads cannot apply another account's planner snapshot", () => {
+  const start=html.indexOf("async function checkForRemotePlannerChanges()");
+  const end=html.indexOf("function startCloudChangeChecks()",start);
+  assert.ok(start>=0&&end>start);
+  const check=html.slice(start,end);
+  assert.ok(check.includes("userId=cloudUser.id,generation=cloudSyncGeneration"));
+  assert.ok(check.includes(".eq('user_id',userId)"));
+  assert.ok(check.includes("if(!isCurrentPlannerCloudContext(userId,generation,client))return"));
+  assert.ok(check.indexOf("await savePreRestoreBackup")<check.indexOf("applyPlannerSnapshot(resolution.snapshot)"));
+  const applyIndex=check.indexOf("applyPlannerSnapshot(resolution.snapshot)");
+  assert.ok(check.slice(0,applyIndex).lastIndexOf("isCurrentPlannerCloudContext(userId,generation,client)")>=0);
+});
+
+test("account switch and logout invalidate queued and in-flight cloud work", () => {
+  assert.match(html, /if\(previousUserId&&previousUserId!==user\.id\)\{cloudReady=false;invalidatePlannerCloudWork\(\);switchPlannerAccountData/);
+  assert.match(html, /async function clearPersonalDeviceDataAfterLogout\(\)\{invalidatePlannerCloudWork\(\);/);
+  assert.match(html, /else if\(event==='SIGNED_OUT'\)\{setCloudProfileIndicator\(false\);invalidatePlannerCloudWork\(\);/);
+});
+
+
+test("manual cloud overwrite is scoped to the initiating account and expected version", () => {
+  const start=html.indexOf("async function useLocalDataAsCloud()");
+  const end=html.indexOf("async function useCloudDataLocally()",start);
+  assert.ok(start>=0&&end>start);
+  const overwrite=html.slice(start,end);
+  assert.ok(overwrite.includes("client=cloudClient,userId=cloudUser.id,generation=cloudSyncGeneration,expectedUpdatedAt=cloudUpdatedAt"));
+  assert.ok(overwrite.includes(".eq('user_id',userId).eq('updated_at',expectedUpdatedAt)"));
+  assert.ok(overwrite.includes("if(!isCurrentPlannerCloudContext(userId,generation,client))return"));
+  assert.ok(overwrite.includes("const latest=await client.from('planner_data')"));
+});
+
+test("manual cloud restore cannot apply a stale response after account switch", () => {
+  const start=html.indexOf("async function useCloudDataLocally()");
+  const end=html.indexOf("function setCloudProfileIndicator",start);
+  assert.ok(start>=0&&end>start);
+  const restore=html.slice(start,end);
+  assert.ok(restore.includes("client=cloudClient,userId=cloudUser.id,generation=cloudSyncGeneration"));
+  assert.ok(restore.includes(".eq('user_id',userId)"));
+  assert.ok(restore.includes("if(!isCurrentPlannerCloudContext(userId,generation,client))return"));
+  const backup=restore.indexOf("await savePreRestoreBackup(previous)");
+  const apply=restore.indexOf("applyPlannerSnapshot(restoredData)");
+  assert.ok(backup>=0&&apply>backup);
+  assert.ok(restore.slice(backup,apply).includes("isCurrentPlannerCloudContext(userId,generation,client)"));
+  assert.ok(restore.slice(apply).includes("catch(e){if(!isCurrentPlannerCloudContext(userId,generation,client))return;"));
+});
+
+
+test("offline cloud recovery verifies the remote version before retrying local changes", () => {
+  assert.match(html, /async function recoverPlannerCloudAfterReconnect\(\)/);
+  const start=html.indexOf("async function recoverPlannerCloudAfterReconnect()");
+  const end=html.indexOf("function startCloudChangeChecks()",start);
+  assert.ok(start>=0&&end>start);
+  const recovery=html.slice(start,end);
+  assert.ok(recovery.indexOf("await checkForRemotePlannerChanges()") < recovery.indexOf("queuePlannerCloudSave()"));
+  assert.ok(recovery.includes("if(!checked||!isCurrentPlannerCloudContext(userId,generation,client)||!cloudReady||cloudBusy)return"));
+  assert.ok(recovery.includes("if(!localMatchesCloudBaseline())queuePlannerCloudSave()"));
+  assert.match(html, /window\.addEventListener\('online',recoverPlannerCloudAfterReconnect\)/);
+  const checkStart=html.indexOf("async function checkForRemotePlannerChanges()");
+  const checkEnd=html.indexOf("async function recoverPlannerCloudAfterReconnect()",checkStart);
+  const check=html.slice(checkStart,checkEnd);
+  assert.ok(check.includes("return true;"));
+  assert.ok(check.includes("return false;"));
+  assert.ok(check.includes("if(resolution.conflicts.length){cloudReady=false"));
 });

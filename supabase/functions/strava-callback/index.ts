@@ -30,6 +30,16 @@ Deno.serve(async (req: Request) => {
 
     if (stateError || !stateRow?.user_id) return redirectToApp("error", "invalid_or_expired_state");
 
+    // This callback writes with the service-role client and therefore must repeat
+    // the approval check independently of the initiating browser session.
+    const { data: accountData, error: accountError } = await admin.auth.admin.getUserById(stateRow.user_id);
+    const callbackOwnerId = "a5d10e85-e559-4d44-9ee0-d8b8de08262f";
+    if (accountError || !accountData.user ||
+        (accountData.user.id !== callbackOwnerId &&
+         accountData.user.app_metadata?.northbound_access !== "approved")) {
+      return redirectToApp("error", "account_not_approved");
+    }
+
     const providerError = url.searchParams.get("error");
     if (providerError) return redirectToApp("error", "authorization_denied");
 
