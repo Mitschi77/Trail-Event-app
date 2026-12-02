@@ -179,7 +179,7 @@ def main():
     select set_config('request.jwt.claim.sub', '{OTHER}', false);
     do $$
     begin
-      if not public.northbound_is_approved() then
+      if not northbound_private.is_approved() then
         raise exception 'Approved account remains blocked';
       end if;
       if (select count(*) from public.planner_data) <> 1 then
