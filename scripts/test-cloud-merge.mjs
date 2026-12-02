@@ -163,4 +163,19 @@ const saveEnd=source.indexOf('function queuePlannerCloudSave()',saveStart);
 const saveBody=source.slice(saveStart,saveEnd);
 assert.ok(saveBody.includes('await preserveCloudConflictSnapshots(snapshot)'),'Optimistic save races must also preserve both versions');
 assert.ok(saveBody.includes('await preserveCloudConflictSnapshots(snapshot)'),'Save-race handling must await snapshot preservation before returning from the conflict branch');
+
+const accountSwitchStart=source.indexOf('function switchPlannerAccountData(previousUserId,nextUserId){');
+const accountSwitchEnd=source.indexOf('async function activateCloudUser(user)',accountSwitchStart);
+assert.notEqual(accountSwitchStart,-1,'Account-scoped local backup helper must exist');
+assert.notEqual(accountSwitchEnd,-1,'Account-switch helper boundary must exist');
+const accountSwitchBody=source.slice(accountSwitchStart,accountSwitchEnd);
+assert.ok(accountSwitchBody.includes('baselineData:localStorage.getItem(CLOUD_BASELINE_DATA_KEY)'),'Account switch must back up the three-way merge baseline data');
+assert.ok(accountSwitchBody.includes('localStorage.removeItem(CLOUD_BASELINE_DATA_KEY)'),'Account switch must clear the previous account baseline data');
+assert.ok(accountSwitchBody.includes('if(nextBackup.baselineData)localStorage.setItem(CLOUD_BASELINE_DATA_KEY,nextBackup.baselineData)'),'Account switch must restore the target account baseline data');
+const logoutStart=source.indexOf('async function plannerLogout(){');
+const logoutEnd=source.indexOf('const originalLocalGetItem',logoutStart);
+assert.notEqual(logoutStart,-1,'Logout helper must exist');
+assert.notEqual(logoutEnd,-1,'Logout helper boundary must exist');
+assert.ok(source.slice(logoutStart,logoutEnd).includes('localStorage.removeItem(CLOUD_BASELINE_DATA_KEY)'),'Logout must clear the active account baseline data from shared device storage');
+
 console.log('Cloud route merge and offline retry regression tests passed.');
