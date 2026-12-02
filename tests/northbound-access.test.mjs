@@ -276,7 +276,8 @@ test("late cloud reads cannot apply another account's planner snapshot", () => {
   assert.ok(check.includes(".eq('user_id',userId)"));
   assert.ok(check.includes("if(!isCurrentPlannerCloudContext(userId,generation,client))return"));
   assert.ok(check.indexOf("await savePreRestoreBackup")<check.indexOf("applyPlannerSnapshot(resolution.snapshot)"));
-  assert.ok(check.lastIndexOf("isCurrentPlannerCloudContext(userId,generation,client)")<check.indexOf("applyPlannerSnapshot(resolution.snapshot)"));
+  const applyIndex=check.indexOf("applyPlannerSnapshot(resolution.snapshot)");
+  assert.ok(check.slice(0,applyIndex).lastIndexOf("isCurrentPlannerCloudContext(userId,generation,client)")>=0);
 });
 
 test("account switch and logout invalidate queued and in-flight cloud work", () => {
