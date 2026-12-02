@@ -251,3 +251,36 @@ test("Strava imports and OAuth callbacks remain bound to the initiating user", (
   assert.ok(stravaCallback.includes("user_id: stateRow.user_id"));
   assert.ok(stravaCallback.includes("stateRow.user_id"));
 });
+
+
+test("cloud saves are bound to the initiating account and ignore stale responses", () => {
+  assert.match(html, /var cloudSyncGeneration=0/);
+  assert.match(html, /function invalidatePlannerCloudWork\(\)\{cloudSyncGeneration\+\+;clearTimeout\(cloudTimer\);cloudTimer=null;cloudSavePending=false;/);
+  assert.match(html, /function isCurrentPlannerCloudContext\(userId,generation,client\)/);
+  const start=html.indexOf("async function savePlannerCloud()");
+  const end=html.indexOf("function queuePlannerCloudSave()",start);
+  assert.ok(start>=0&&end>start);
+  const save=html.slice(start,end);
+  assert.ok(save.includes("userId=cloudUser.id,generation=cloudSyncGeneration"));
+  assert.ok(save.includes(".eq('user_id',userId)"));
+  assert.ok(save.includes("if(!isCurrentPlannerCloudContext(userId,generation,client))return false"));
+  assert.ok(save.includes("if(!isCurrentPlannerCloudContext(userId,generation,client))return false;console.error"));
+});
+
+test("late cloud reads cannot apply another account's planner snapshot", () => {
+  const start=html.indexOf("async function checkForRemotePlannerChanges()");
+  const end=html.indexOf("function startCloudChangeChecks()",start);
+  assert.ok(start>=0&&end>start);
+  const check=html.slice(start,end);
+  assert.ok(check.includes("userId=cloudUser.id,generation=cloudSyncGeneration"));
+  assert.ok(check.includes(".eq('user_id',userId)"));
+  assert.ok(check.includes("if(!isCurrentPlannerCloudContext(userId,generation,client))return"));
+  assert.ok(check.indexOf("await savePreRestoreBackup")<check.indexOf("applyPlannerSnapshot(resolution.snapshot)"));
+  assert.ok(check.lastIndexOf("isCurrentPlannerCloudContext(userId,generation,client)")<check.indexOf("applyPlannerSnapshot(resolution.snapshot)"));
+});
+
+test("account switch and logout invalidate queued and in-flight cloud work", () => {
+  assert.match(html, /if\(previousUserId&&previousUserId!==user\.id\)\{cloudReady=false;invalidatePlannerCloudWork\(\);switchPlannerAccountData/);
+  assert.match(html, /async function clearPersonalDeviceDataAfterLogout\(\)\{invalidatePlannerCloudWork\(\);/);
+  assert.match(html, /else if\(event==='SIGNED_OUT'\)\{setCloudProfileIndicator\(false\);invalidatePlannerCloudWork\(\);/);
+});
