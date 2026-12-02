@@ -52,7 +52,9 @@ def main():
     );
     alter table storage.objects enable row level security;
     create policy existing_storage_access on storage.objects
-      as permissive for all to authenticated using (true) with check (true);
+      as permissive for all to authenticated
+      using (split_part(name, '/', 1) = auth.uid()::text)
+      with check (split_part(name, '/', 1) = auth.uid()::text);
     grant usage on schema storage to authenticated;
     grant select, insert, update, delete on storage.objects to authenticated;
 
