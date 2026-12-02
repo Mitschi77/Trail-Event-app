@@ -136,7 +136,7 @@ def main():
     select set_config('request.jwt.claim.sub', '{OTHER}', false);
     do $$
     begin
-      if not northbound_private.is_approved() then
+      if northbound_private.is_approved() then
         raise exception 'Existing non-operator account was incorrectly approved';
       end if;
       if (select count(*) from public.planner_data) <> 0 then
