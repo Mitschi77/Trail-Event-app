@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "preparedAt": "2026-11-29",
+  "organizerId": "laufwerkstatt-gmbh",
+  "organizerName": "Laufwerkstatt GmbH",
+  "bundledEvents": [
+    {
+      "eventId": "innsbruck-alpine",
+      "name": "adidas Innsbruck Alpine Trailrun Festival",
+      "edition": 2027,
+      "officialCompetitionCount": 12,
+      "sideEvents": [
+        "Kids Trail"
+      ],
+      "routeIds": [
+        "trail-hunt-23-9-1450",
+        "iatf-k7-businesstrail-8-2-285-2027",
+        "iatf-k7-nighttrail-8-2-285-2027",
+        "iatf-vertical-7-4-1330-2027",
+        "iatf-young-talents-7-4-280-2027",
+        "iatf-k15-rookie-trailrun-17-5-590-2027",
+        "trailhalbmarathon-k25-26-6-870",
+        "discovery-race-k35-37-8-2110",
+        "trailmarathon-k42-43-4-2400",
+        "panorama-ultra-trail-67-9-2670",
+        "heart-of-the-alps-ultra-87-3900",
+        "master-of-innsbruck-112-6-5500"
+      ]
+    }
+  ],
+  "officialContact": {
+    "email": "info@laufwerkstatt.at",
+    "source": "https://www.innsbruckalpine.at/impressum/",
+    "verification": "published in the official organizer imprint; contact page also links to the form",
+    "verified": true
+  },
+  "contactPage": "https://www.innsbruckalpine.at/kontakt/",
+  "emailHistory": [
+    {
+      "date": "2026-11-19T13:41:42Z",
+      "type": "initial_request",
+      "recipient": "info@laufwerkstatt.at",
+      "subject": "Anfrage zur Nutzung offizieller Veranstaltungsinhalte – Innsbruck Alpine Trailrun Festival",
+      "status": "sent_copy_found",
+      "messageIdHeader": "<179509570238.76.8890473083774304391@me.com>",
+      "note": "Initial message asked generally about logos, icons, event data, route descriptions, profiles, maps, photos and GPX, but did not itemise all twelve categories or ask specifically about GPX restriction notices."
+    },
+    {
+      "date": "2026-11-29",
+      "type": "detailed_supplement_reply",
+      "recipient": "info@laufwerkstatt.at",
+      "subject": "Re: Anfrage zur Nutzung offizieller Veranstaltungsinhalte – Innsbruck Alpine Trailrun Festival (IATF27, Rechtekatalog und GPX-Sperrvermerke)",
+      "replyToMessageId": "<179509570238.76.8890473083774304391@me.com>",
+      "status": "submitted",
+      "sentCopy": "filed",
+      "messageIdHeader": "<179591482338.96.10307643813645937334@me.com>",
+      "deliveryConfirmation": "not_available",
+      "note": "Sent only after checking Sent Messages; one original request was found and no previous detailed supplement was found. The supplement includes all twelve categories and the full GPX restriction question."
+    }
+  ],
+  "requestedUseCategories": [
+    "official_route_descriptions_verbatim",
+    "shortened_or_editorially_edited_official_route_descriptions",
+    "independent_factual_summaries_from_explicitly_permitted_information",
+    "route_facts_distance_ascent_descent_start_finish_start_times_cutoffs",
+    "maps_and_route_geometry_including_embedded_or_external_maps",
+    "elevation_profiles",
+    "gpx_file_fetch_load_import_store_process_and_in_app_map_display",
+    "separate_link_to_official_gpx_download_page_or_file",
+    "event_names_and_event_brands",
+    "logos_and_word_or_device_marks",
+    "symbols_icons_pictograms_emblems_and_mascots",
+    "other_event_specific_graphics_and_visual_design"
+  ],
+  "gpxQuestions": {
+    "separatePermissionsRequested": [
+      "link_only_to_official_download_page",
+      "file_fetch",
+      "file_load",
+      "file_import",
+      "file_storage",
+      "file_processing",
+      "in_app_map_display",
+      "user_download"
+    ],
+    "restrictionDisclosureRequested": true,
+    "exactNoticeWordingAndMeaningRequested": true,
+    "restrictionSourceLocationRequested": true,
+    "affectedRouteRequested": true,
+    "askedWhetherRestrictionBlocksFetchLoadImportStoreProcessMapDisplayAndDownload": true,
+    "askedWhetherLinkOnlyIsAllowedSeparately": true,
+    "askedHowToDisplayRestrictionInApp": true,
+    "failClosedPolicyStated": "If a restriction notice, download ban, missing express permission or unclear rights status exists, all GPX file operations are technically blocked. A link is shown only if link-only permission is separately explicit.",
+    "responseStatus": "pending"
+  },
+  "projectPhase": {
+    "current": "independent non-commercial information app under development",
+    "noOfficialAffiliationClaimed": true,
+    "noPartnershipClaimed": true,
+    "commercialUseIncludedInCurrentRequest": false,
+    "futureCommercialPermissionAskedSeparately": true,
+    "futureCommercialPermissionStatus": "pending_separate_license"
+  },
+  "mediaAndBranding": {
+    "mediaPackRequested": true,
+    "logoFilesRequested": true,
+    "brandGuidelinesRequested": true,
+    "constraintsRequested": [
+      "size",
+      "color",
+      "placement",
+      "attribution",
+      "duration",
+      "permitted_use",
+      "excluded_materials",
+      "conditions"
+    ]
+  },
+  "thirdPartyRights": {
+    "traceDeTrail": "Route pages embed Trace de Trail. The organizer was asked to clarify whether its permission covers only links/embedded organizer pages or permits display/reproduction in an independent app; third-party map-provider rights may require separate permission.",
+    "mapDirector": "A 3D view is linked on K110; third-party rights and app reuse are unverified."
+  },
+  "response": {
+    "status": "no_reply_found_as_of_2026-11-29T02:12:00+01:00",
+    "restrictions": [],
+    "routeSpecificPermissions": [],
+    "deliveryConfirmation": "not_available"
+  },
+  "appEnforcement": {
+    "defaultDeny": true,
+    "currentAllRoutesBlocked": true,
+    "noGPXAutoFetch": true,
+    "noLoadImportStoreProcessMapDisplayOrDownloadWithoutExplicitRouteSpecificPermission": true,
+    "linkRequiresSeparateExplicitPermission": true,
+    "currentStatus": "all 12 race routes blocked for every GPX operation and official GPX link pending explicit permission; YTR and Kids Trail have no observed GPX button but remain default-deny"
+  }
+}
