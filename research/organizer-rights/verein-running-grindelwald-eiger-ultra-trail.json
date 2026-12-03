@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "preparedAt": "2026-11-30T02:47:37+01:00",
+  "organizerId": "verein-running-grindelwald-eiger-ultra-trail",
+  "organizerName": "Verein Running Grindelwald (OK Eiger Ultra Trail)",
+  "eventBrand": "Eiger Ultra Trail by UTMB",
+  "officialContact": {
+    "email": "eigerultratrail@service.byutmb.world",
+    "source": "https://eiger.utmb.world/de/get-involved/join-the-adventure/contact-us",
+    "verification": "Email address and Verein Running Grindelwald / OK Eiger Ultra Trail are published on the official event contact page.",
+    "verified": true
+  },
+  "rightsHolderClarification": {
+    "status": "requested",
+    "officialHistoricalSource": "https://eiger.utmb.world/races-info/runners/regulation-2026",
+    "sourceWordingSummary": "The 2026 official regulations state that the event is carried out on behalf of Ironman Switzerland AG and organized by Verein Running Grindelwald.",
+    "question": "Please confirm which legal entity owns or is authorized to license each route description, map, profile, GPX file, event mark, logo and event graphic, including any UTMB Group or third-party rights."
+  },
+  "catalogScope": {
+    "matchingCatalogEvents": [
+      "eiger-ultratrail"
+    ],
+    "routeIds": [
+      "panorama-trail-50-3100",
+      "ultratrail-100-6700",
+      "eiger-e250-261-18000",
+      "eiger-e35-35-2500",
+      "eiger-e16-16-950",
+      "eiger-trail-surprise-15-800",
+      "eiger-kids-race-2027"
+    ],
+    "bundledEventFormats": [
+      "E250",
+      "E101",
+      "E51",
+      "E35",
+      "E16",
+      "Trail Surprise",
+      "Kids Race"
+    ],
+    "otherMatchingCatalogEventsFound": [],
+    "note": "The request bundles all Eiger Ultra Trail 2027 route formats found in the current catalog into one organizer correspondence."
+  },
+  "emailHistory": [
+    {
+      "date": "2026-11-19T13:43:09Z",
+      "type": "initial_request",
+      "recipient": "eigerultratrail@service.byutmb.world",
+      "subject": "Anfrage zur Nutzung offizieller Veranstaltungsinhalte – Eiger Ultra Trail by UTMB",
+      "status": "sent_copy_found",
+      "messageIdHeader": "<179509578924.95.4994332775447863588@me.com>",
+      "note": "Initial request generally asked about logos/icons, event data, descriptions, profiles, maps, photos and GPX, including server storage and user download, and described the current non-commercial project with possible future commercialization. It did not itemize all twelve categories or explicitly ask about the wording/location/affected routes of GPX restriction notices."
+    },
+    {
+      "date": "2026-11-30T02:47:37+01:00",
+      "type": "detailed_supplement_reply",
+      "recipient": "eigerultratrail@service.byutmb.world",
+      "subject": "Re: Anfrage zur Nutzung offizieller Veranstaltungsinhalte – Eiger Ultra Trail by UTMB | Rechtekatalog 2027 und GPX-Sperrvermerke",
+      "replyToMessageIdHeader": "<179509578924.95.4994332775447863588@me.com>",
+      "status": "submitted",
+      "sentCopy": "filed",
+      "messageIdHeader": "<179600341387.76.1473317240190343374@me.com>",
+      "deliveryConfirmation": "not_available",
+      "note": "Sent and Inbox were checked before sending. One initial request was found; no prior detailed supplement or reply was found. This was sent as a supplement in the existing thread, not as a duplicate initial request."
+    }
+  ],
+  "requestedUseCategories": [
+    {
+      "id": 1,
+      "use": "official_route_descriptions_verbatim",
+      "status": "requested_no_permission_yet"
+    },
+    {
+      "id": 2,
+      "use": "shortened_or_editorially_edited_official_route_descriptions",
+      "status": "requested_no_permission_yet"
+    },
+    {
+      "id": 3,
+      "use": "independent_factual_summaries_from_information_explicitly_provided_or_permitted_by_organizer",
+      "status": "requested_no_permission_yet"
+    },
+    {
+      "id": 4,
+      "use": "route_facts_distance_ascent_descent_start_finish_times_checkpoints_cutoffs",
+      "status": "requested_no_permission_yet"
+    },
+    {
+      "id": 5,
+      "use": "maps_and_route_geometry_in_app_or_linked",
+      "status": "requested_no_permission_yet"
+    },
+    {
+      "id": 6,
+      "use": "elevation_profiles",
+      "status": "requested_no_permission_yet"
+    },
+    {
+      "id": 7,
+      "use": "gpx_file_fetch_load_import_store_process_in_app_map_display_and_user_download",
+      "status": "requested_no_permission_yet"
+    },
+    {
+      "id": 8,
+      "use": "link_only_to_official_gpx_download_page_or_file",
+      "status": "requested_no_permission_yet"
+    },
+    {
+      "id": 9,
+      "use": "event_names_and_event_marks",
+      "status": "requested_no_permission_yet"
+    },
+    {
+      "id": 10,
+      "use": "logos_word_marks_and_combined_marks",
+      "status": "requested_no_permission_yet"
+    },
+    {
+      "id": 11,
+      "use": "symbols_icons_pictograms_emblems_and_mascots",
+      "status": "requested_no_permission_yet"
+    },
+    {
+      "id": 12,
+      "use": "other_event_specific_graphics_and_visual_design",
+      "status": "requested_no_permission_yet"
+    }
+  ],
+  "gpxQuestions": {
+    "separatePermissionsRequested": [
+      "link_only_to_official_download_page",
+      "file_fetch",
+      "file_load",
+      "file_import",
+      "file_storage",
+      "file_processing",
+      "in_app_map_display",
+      "user_download"
+    ],
+    "restrictionDisclosureRequested": true,
+    "exactNoticeWordingAndMeaningRequested": true,
+    "restrictionSourceLocationRequested": true,
+    "affectedRouteRequested": true,
+    "askedWhetherRestrictionBlocksFetchLoadImportStoreProcessMapDisplayAndDownload": true,
+    "askedWhetherLinkOnlyIsAllowedSeparately": true,
+    "askedHowTheAppShouldDisplayAnyRestriction": true,
+    "failClosedPolicyStated": "If a GPX restriction notice, download prohibition, missing express permission or unclear rights status exists, the app technically blocks all GPX file operations. A link is shown only if link-only permission is separately explicit.",
+    "responseStatus": "pending"
+  },
+  "currentObservedGpxStatus": {
+    "routePagesWithGpxDownloadControlObserved": [
+      "E250",
+      "E101",
+      "E51",
+      "E35",
+      "E16"
+    ],
+    "routesWithoutObservedGpxDownloadControl": [
+      "Trail Surprise",
+      "Kids Race"
+    ],
+    "previousRepositoryLinkAudit": {
+      "file": "gpx-batches/batch-66-2026-11-21-technical-next-events-eiger-oetscher-transgrancanaria.json",
+      "branch": "audit/gpx-next-events-eiger-oetscher-transgrancanaria-2026-11-21",
+      "assets": {
+        "E250": "2026",
+        "E101": "2026",
+        "E51": "2026",
+        "E35": "2026",
+        "E16": "2024"
+      },
+      "current2027GpxAssetsConfirmed": false,
+      "binaryDownloaded": false,
+      "parsed": false,
+      "metadataInspected": false
+    },
+    "explicitGpxRestrictionNoticeFound": false,
+    "note": "No explicit route-specific GPX download ban was visible on the checked official pages. The official winter-safety warning is not a GPX restriction. No current 2027 GPX binary or metadata was inspected. Public download buttons do not constitute app reuse permission."
+  },
+  "projectPhase": {
+    "current": "independent non-commercial information app under development",
+    "noOfficialAffiliationClaimed": true,
+    "noPartnershipClaimed": true,
+    "currentPermissionLimitedToNonCommercialPhase": true,
+    "commercialUseIncludedInCurrentPermission": false,
+    "futureCommercialPermissionAskedSeparately": true,
+    "futureCommercialPermissionStatus": "pending_separate_license"
+  },
+  "mediaAndBranding": {
+    "mediaPackRequested": true,
+    "logoFilesRequested": true,
+    "brandGuidelinesRequested": true,
+    "constraintsRequested": [
+      "size",
+      "color",
+      "placement",
+      "attribution",
+      "duration",
+      "permitted_use",
+      "excluded_materials",
+      "conditions"
+    ]
+  },
+  "response": {
+    "status": "no_reply_found_as_of_2026-11-30T02:47:37+01:00",
+    "routeSpecificPermissions": [],
+    "restrictions": [],
+    "deliveryConfirmation": "not_available"
+  },
+  "appEnforcement": {
+    "defaultPolicy": "deny",
+    "allSevenCatalogRoutesDenied": true,
+    "fetchAllowed": false,
+    "loadAllowed": false,
+    "importAllowed": false,
+    "storeAllowed": false,
+    "processAllowed": false,
+    "mapDisplayAllowed": false,
+    "userDownloadAllowed": false,
+    "officialPageLinkAllowed": false,
+    "runtimeGateImplementedInThisResearchPackage": false,
+    "runtimeGateActiveInProduction": "not_verified_and_not_claimed",
+    "note": "Diese Registry dokumentiert die fail-closed Entscheidung. Sie ist noch nicht in den produktiven GPX-Ladepfad eingebunden; hierfür ist ein separater Runtime-PR mit Regressionstests erforderlich."
+  },
+  "thirdPartyRights": {
+    "e250InteractiveMap": "The official E250 page links to https://eut.ourheritage.ch/. Third-party rights and app reuse permission are not confirmed.",
+    "gpxAssetHosting": "Official route pages link to pdf.utmb.world assets; rights, edition status and link-only permission remain pending.",
+    "utmbAndIronman": "The 2026 regulation identifies Ironman Switzerland AG and Verein Running Grindelwald in the event organization. Licensing authority for individual materials must be confirmed."
+  }
+}
