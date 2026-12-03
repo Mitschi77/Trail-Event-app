@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "preparedAt": "2026-11-21",
+  "preparedAt": "2026-12-03",
   "integrationStatus": "research_draft_not_published_pending_rights_and_data_completion",
   "organizer": "PLAN B event company GmbH",
   "events": [
@@ -274,6 +274,229 @@
           ]
         }
       ]
+    },
+    {
+      "eventId": "dynafit-transalpine-run-2027",
+      "name": "DYNAFIT Transalpine Run",
+      "edition": 2027,
+      "dates": [
+        "2027-09-18",
+        "2027-09-24"
+      ],
+      "location": "Alpenüberquerung; konkrete Start-/Zielorte und Etappenorte 2027 noch nicht veröffentlicht",
+      "routeCount": 7,
+      "eventFormats": [
+        "TAR Team (Zweierteam)",
+        "TAR Solo",
+        "RUN2 (erste zwei Etappen als Zweierteam)"
+      ],
+      "sources": {
+        "officialEventOverview": "https://www.transalpine-run.com/en/",
+        "officialGermanInformation": "https://www.transalpine-run.com/information",
+        "officialCoursePage": "https://www.transalpine-run.com/strecke/",
+        "officialPressPage": "https://www.transalpine-run.com/presse/",
+        "officialOrganizerTerms": "https://www.transalpine-run.com/wp-content/uploads/2023/12/TAR_AGB_2025.pdf"
+      },
+      "official2027Overview": {
+        "durationDays": 7,
+        "totalDistanceKm": 250,
+        "totalElevationGainM": 15000,
+        "status": "official_aggregate_values_published_stage_details_not_yet_published",
+        "note": "Die offizielle 2027-Übersicht nennt 18.–24.09.2027, sieben Etappen, rund 250 km und 15.000 hm. Die auf der Kursseite sichtbaren Etappenprofile, GPX-Schaltflächen und Streckenwerte gehören ausdrücklich zur Ausgabe 2026 und werden nicht auf 2027 übertragen."
+      },
+      "routes": [
+        {
+          "routeId": "transalpine-run-2027-stage-1",
+          "name": "Etappe 1 – 2027",
+          "stageNumber": 1,
+          "distanceKm": null,
+          "elevationGainM": null,
+          "elevationLossM": null,
+          "startLocation": null,
+          "finishLocation": null,
+          "courseSummary": "Für 2027 ist ein siebenstufiger Alpenlauf angekündigt. Die konkrete Etappenführung und Etappenorte sind auf den geprüften offiziellen Seiten noch nicht veröffentlicht; keine Streckenbeschreibung aus 2026 übernommen.",
+          "surface": "Noch nicht veröffentlicht",
+          "highlights": [],
+          "aidStations": null,
+          "cutoffs": null,
+          "mapUrl": null,
+          "elevationProfileUrl": null,
+          "gpxUrl": null,
+          "gpxStatus": "2027_file_not_published_or_not_verified; all_file_operations_and_link_blocked_pending_explicit_permission",
+          "dataQuality": [
+            "Etappenlänge und Höhenmeter 2027 noch nicht veröffentlicht",
+            "Start-/Zielorte und Streckencharakter je Etappe offen",
+            "Verpflegung und Zwischen-Cut-offs offen",
+            "Keine 2026-Streckendaten auf 2027 übertragen",
+            "Keine GPX-Datei heruntergeladen oder Metadaten ausgelesen"
+          ]
+        },
+        {
+          "routeId": "transalpine-run-2027-stage-2",
+          "name": "Etappe 2 – 2027",
+          "stageNumber": 2,
+          "distanceKm": null,
+          "elevationGainM": null,
+          "elevationLossM": null,
+          "startLocation": null,
+          "finishLocation": null,
+          "courseSummary": "Für 2027 ist ein siebenstufiger Alpenlauf angekündigt. Die konkrete Etappenführung und Etappenorte sind auf den geprüften offiziellen Seiten noch nicht veröffentlicht; keine Streckenbeschreibung aus 2026 übernommen.",
+          "surface": "Noch nicht veröffentlicht",
+          "highlights": [],
+          "aidStations": null,
+          "cutoffs": null,
+          "mapUrl": null,
+          "elevationProfileUrl": null,
+          "gpxUrl": null,
+          "gpxStatus": "2027_file_not_published_or_not_verified; all_file_operations_and_link_blocked_pending_explicit_permission",
+          "dataQuality": [
+            "Etappenlänge und Höhenmeter 2027 noch nicht veröffentlicht",
+            "Start-/Zielorte und Streckencharakter je Etappe offen",
+            "Verpflegung und Zwischen-Cut-offs offen",
+            "Keine 2026-Streckendaten auf 2027 übertragen",
+            "Keine GPX-Datei heruntergeladen oder Metadaten ausgelesen"
+          ]
+        },
+        {
+          "routeId": "transalpine-run-2027-stage-3",
+          "name": "Etappe 3 – 2027",
+          "stageNumber": 3,
+          "distanceKm": null,
+          "elevationGainM": null,
+          "elevationLossM": null,
+          "startLocation": null,
+          "finishLocation": null,
+          "courseSummary": "Für 2027 ist ein siebenstufiger Alpenlauf angekündigt. Die konkrete Etappenführung und Etappenorte sind auf den geprüften offiziellen Seiten noch nicht veröffentlicht; keine Streckenbeschreibung aus 2026 übernommen.",
+          "surface": "Noch nicht veröffentlicht",
+          "highlights": [],
+          "aidStations": null,
+          "cutoffs": null,
+          "mapUrl": null,
+          "elevationProfileUrl": null,
+          "gpxUrl": null,
+          "gpxStatus": "2027_file_not_published_or_not_verified; all_file_operations_and_link_blocked_pending_explicit_permission",
+          "dataQuality": [
+            "Etappenlänge und Höhenmeter 2027 noch nicht veröffentlicht",
+            "Start-/Zielorte und Streckencharakter je Etappe offen",
+            "Verpflegung und Zwischen-Cut-offs offen",
+            "Keine 2026-Streckendaten auf 2027 übertragen",
+            "Keine GPX-Datei heruntergeladen oder Metadaten ausgelesen"
+          ]
+        },
+        {
+          "routeId": "transalpine-run-2027-stage-4",
+          "name": "Etappe 4 – 2027",
+          "stageNumber": 4,
+          "distanceKm": null,
+          "elevationGainM": null,
+          "elevationLossM": null,
+          "startLocation": null,
+          "finishLocation": null,
+          "courseSummary": "Für 2027 ist ein siebenstufiger Alpenlauf angekündigt. Die konkrete Etappenführung und Etappenorte sind auf den geprüften offiziellen Seiten noch nicht veröffentlicht; keine Streckenbeschreibung aus 2026 übernommen.",
+          "surface": "Noch nicht veröffentlicht",
+          "highlights": [],
+          "aidStations": null,
+          "cutoffs": null,
+          "mapUrl": null,
+          "elevationProfileUrl": null,
+          "gpxUrl": null,
+          "gpxStatus": "2027_file_not_published_or_not_verified; all_file_operations_and_link_blocked_pending_explicit_permission",
+          "dataQuality": [
+            "Etappenlänge und Höhenmeter 2027 noch nicht veröffentlicht",
+            "Start-/Zielorte und Streckencharakter je Etappe offen",
+            "Verpflegung und Zwischen-Cut-offs offen",
+            "Keine 2026-Streckendaten auf 2027 übertragen",
+            "Keine GPX-Datei heruntergeladen oder Metadaten ausgelesen"
+          ]
+        },
+        {
+          "routeId": "transalpine-run-2027-stage-5",
+          "name": "Etappe 5 – 2027",
+          "stageNumber": 5,
+          "distanceKm": null,
+          "elevationGainM": null,
+          "elevationLossM": null,
+          "startLocation": null,
+          "finishLocation": null,
+          "courseSummary": "Für 2027 ist ein siebenstufiger Alpenlauf angekündigt. Die konkrete Etappenführung und Etappenorte sind auf den geprüften offiziellen Seiten noch nicht veröffentlicht; keine Streckenbeschreibung aus 2026 übernommen.",
+          "surface": "Noch nicht veröffentlicht",
+          "highlights": [],
+          "aidStations": null,
+          "cutoffs": null,
+          "mapUrl": null,
+          "elevationProfileUrl": null,
+          "gpxUrl": null,
+          "gpxStatus": "2027_file_not_published_or_not_verified; all_file_operations_and_link_blocked_pending_explicit_permission",
+          "dataQuality": [
+            "Etappenlänge und Höhenmeter 2027 noch nicht veröffentlicht",
+            "Start-/Zielorte und Streckencharakter je Etappe offen",
+            "Verpflegung und Zwischen-Cut-offs offen",
+            "Keine 2026-Streckendaten auf 2027 übertragen",
+            "Keine GPX-Datei heruntergeladen oder Metadaten ausgelesen"
+          ]
+        },
+        {
+          "routeId": "transalpine-run-2027-stage-6",
+          "name": "Etappe 6 – 2027",
+          "stageNumber": 6,
+          "distanceKm": null,
+          "elevationGainM": null,
+          "elevationLossM": null,
+          "startLocation": null,
+          "finishLocation": null,
+          "courseSummary": "Für 2027 ist ein siebenstufiger Alpenlauf angekündigt. Die konkrete Etappenführung und Etappenorte sind auf den geprüften offiziellen Seiten noch nicht veröffentlicht; keine Streckenbeschreibung aus 2026 übernommen.",
+          "surface": "Noch nicht veröffentlicht",
+          "highlights": [],
+          "aidStations": null,
+          "cutoffs": null,
+          "mapUrl": null,
+          "elevationProfileUrl": null,
+          "gpxUrl": null,
+          "gpxStatus": "2027_file_not_published_or_not_verified; all_file_operations_and_link_blocked_pending_explicit_permission",
+          "dataQuality": [
+            "Etappenlänge und Höhenmeter 2027 noch nicht veröffentlicht",
+            "Start-/Zielorte und Streckencharakter je Etappe offen",
+            "Verpflegung und Zwischen-Cut-offs offen",
+            "Keine 2026-Streckendaten auf 2027 übertragen",
+            "Keine GPX-Datei heruntergeladen oder Metadaten ausgelesen"
+          ]
+        },
+        {
+          "routeId": "transalpine-run-2027-stage-7",
+          "name": "Etappe 7 – 2027",
+          "stageNumber": 7,
+          "distanceKm": null,
+          "elevationGainM": null,
+          "elevationLossM": null,
+          "startLocation": null,
+          "finishLocation": null,
+          "courseSummary": "Für 2027 ist ein siebenstufiger Alpenlauf angekündigt. Die konkrete Etappenführung und Etappenorte sind auf den geprüften offiziellen Seiten noch nicht veröffentlicht; keine Streckenbeschreibung aus 2026 übernommen.",
+          "surface": "Noch nicht veröffentlicht",
+          "highlights": [],
+          "aidStations": null,
+          "cutoffs": null,
+          "mapUrl": null,
+          "elevationProfileUrl": null,
+          "gpxUrl": null,
+          "gpxStatus": "2027_file_not_published_or_not_verified; all_file_operations_and_link_blocked_pending_explicit_permission",
+          "dataQuality": [
+            "Etappenlänge und Höhenmeter 2027 noch nicht veröffentlicht",
+            "Start-/Zielorte und Streckencharakter je Etappe offen",
+            "Verpflegung und Zwischen-Cut-offs offen",
+            "Keine 2026-Streckendaten auf 2027 übertragen",
+            "Keine GPX-Datei heruntergeladen oder Metadaten ausgelesen"
+          ]
+        }
+      ],
+      "rightsHolderNote": "PLAN B event company GmbH ist laut offiziellen Veranstalterbedingungen Veranstalter und Organisation. Marken, Sponsorenlogos, Medienbilder oder einzelne Karten-/GPX-Inhalte können zusätzliche Rechteinhaber haben; diese Rechte bleiben separat zu klären.",
+      "dataQuality": [
+        "Offizielle Website bestätigt 18.–24. September 2027 und sieben Etappen.",
+        "Offizielle Website nennt rund 250 km und 15.000 hm als Gesamtwerte.",
+        "Konkrete 2027-Etappen sind noch nicht veröffentlicht.",
+        "Die Kursseite bietet sichtbare Etappenwerte und GPX-Links für 2026; diese sind historische Daten und nicht als 2027 nutzbar.",
+        "Der Hauptkatalog event-dates.json führt derzeit ältere/abweichende Formatwerte (RUN2 80 km/4.500 hm; Solo 250 km/18.000 hm). Die offizielle 2027-Übersicht nennt rund 250 km/15.000 hm für sieben Etappen. Keine Katalogwerte ohne geklärte Formatabgrenzung überschrieben."
+      ],
+      "integrationStatus": "research_draft_pending_2027_stage_publication_rights_and_ci"
     }
   ],
   "rightsAndReuse": {
