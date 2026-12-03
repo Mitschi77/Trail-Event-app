@@ -493,7 +493,8 @@
         "Offizielle Website bestätigt 18.–24. September 2027 und sieben Etappen.",
         "Offizielle Website nennt rund 250 km und 15.000 hm als Gesamtwerte.",
         "Konkrete 2027-Etappen sind noch nicht veröffentlicht.",
-        "Die Kursseite bietet sichtbare Etappenwerte und GPX-Links für 2026; diese sind historische Daten und nicht als 2027 nutzbar."
+        "Die Kursseite bietet sichtbare Etappenwerte und GPX-Links für 2026; diese sind historische Daten und nicht als 2027 nutzbar.",
+        "Der Hauptkatalog event-dates.json führt derzeit ältere/abweichende Formatwerte (RUN2 80 km/4.500 hm; Solo 250 km/18.000 hm). Die offizielle 2027-Übersicht nennt rund 250 km/15.000 hm für sieben Etappen. Keine Katalogwerte ohne geklärte Formatabgrenzung überschrieben."
       ],
       "integrationStatus": "research_draft_pending_2027_stage_publication_rights_and_ci"
     }
