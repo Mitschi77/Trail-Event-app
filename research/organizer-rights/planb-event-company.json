@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "preparedAt": "2026-11-21",
+  "preparedAt": "2026-12-03",
   "organizer": "PLAN B event company GmbH",
   "verifiedContact": {
     "email": "info@planb-event.com",
@@ -11,7 +11,18 @@
   "bundledScope": [
     {
       "event": "DYNAFIT Transalpine Run",
-      "status": "previously_requested_2026-11-19; included in consolidated follow-up"
+      "status": "previously_requested_2026-11-19; included in consolidated follow-up",
+      "edition2027": {
+        "dates": [
+          "2027-09-18",
+          "2027-09-24"
+        ],
+        "stages": 7,
+        "officialAggregateDistanceKm": 250,
+        "officialAggregateElevationGainM": 15000,
+        "stageDetails": "not_yet_published",
+        "status": "already_included_in_2026-11-21_consolidated_request; no duplicate email sent"
+      }
     },
     {
       "event": "NOFT / Night of the Trail 2027 – Wintertrail",
@@ -156,5 +167,14 @@
     "noft": "TRAIL Magazin is the presenting publisher; ownership and licensing responsibility for its editorial texts, event mark and visuals remains to be clarified. PLAN B was asked to identify/forward to the relevant rights holder.",
     "madrisa": "Historical event is listed on PLAN B overview; rights authority for all event assets and 2027 continuation not confirmed."
   },
-  "responseStatus": "no_reply_received_at_time_of_commit"
+  "responseStatus": "no_reply_found_in_checked_inbox_as_of_2026-12-03",
+  "routeSpecificQuestionsForTransalpineRun2027": {
+    "stages": 7,
+    "permissionStatus": "requested_no_permission_yet",
+    "requestedUses": "All 12 itemised uses from the existing 2026-11-21 PLAN B consolidated request apply; no separate repeat request sent.",
+    "gpxDefault": "deny_by_default",
+    "stageGpxLinkOnly": "not_allowed_until_explicit_confirmation",
+    "fileFetchLoadImportStoreProcessMapDisplayDownload": "blocked_pending_route_specific_written_permission",
+    "2026GpxAssets": "historical_only_not_reused_for_2027"
+  }
 }
