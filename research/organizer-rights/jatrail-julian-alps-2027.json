@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "organizer": "JATrail, tekaška doživetja in organizacija dogodkov, d.o.o.",
+  "event": "I Feel Slovenia Julian Alps Trail Run by UTMB 2027",
+  "official_contact": {
+    "email": "info@trailrun.si",
+    "source": "https://julianalps.utmb.world/races-runners/runners/regulation",
+    "status": "verified on official organizer regulation page"
+  },
+  "grouped_formats": [
+    "I Feel Slovenia 120 KM",
+    "Bled 80 KM",
+    "No Borders 65 KM",
+    "Karawanke 50 KM",
+    "Kranjska Gora 25 KM",
+    "Intersport 15 KM",
+    "Vitranc 10 KM",
+    "NG 10 KM"
+  ],
+  "prior_contact": {
+    "sent_dates": [
+      "2026-11-19",
+      "2026-11-20"
+    ],
+    "supplement_sent": "2026-12-05",
+    "reply_threaded": true,
+    "sent_status": "submitted",
+    "sent_copy": "filed",
+    "delivery_confirmed": false,
+    "duplicate_initial_request_sent": false
+  },
+  "rights_request": {
+    "phase": "current non-commercial independent information app only",
+    "affiliation_claimed": false,
+    "commercial_future_question_separate": true,
+    "commercial_permission_inferred": false,
+    "categories": [
+      "official route descriptions verbatim",
+      "shortened/editorially adapted route descriptions",
+      "independent factual summaries based on supplied information",
+      "route facts (distance/elevation)",
+      "maps and route lines",
+      "elevation profiles",
+      "GPX retrieval/download/storage/import/processing/map display",
+      "GPX user download",
+      "link-only reference to official GPX download",
+      "event names and event marks",
+      "logos and word/device marks",
+      "symbols/icons/pictograms/emblems/mascots",
+      "other event-specific graphics and visual elements"
+    ],
+    "additional_questions": [
+      "confirm exact rights holder per material category (JATrail, UTMB Group or third party)",
+      "provide media kit/logo files and brand guidelines",
+      "specify size, colour, placement, attribution, duration and permitted contexts",
+      "identify excluded materials or conditions",
+      "state whether Vitranc and NG 10 km share geometry"
+    ]
+  },
+  "gpx_policy": {
+    "restriction_notice_question_asked": true,
+    "exact_notice_and_location_requested": true,
+    "affected_routes_requested": true,
+    "confirm_fetch_load_import_store_process_map_display_user_download_prohibited": true,
+    "link_only_permission_asked_separately": true,
+    "app_policy": "Fail closed: any restriction, missing express permission or unclear rights blocks GPX retrieval, load, import, storage, processing, map display and user download. Official link is also blocked unless separately permitted.",
+    "routes": {
+      "jat-120k-2027": {
+        "fetch": false,
+        "load": false,
+        "import": false,
+        "store": false,
+        "process": false,
+        "map_display": false,
+        "user_download": false,
+        "link_only": false,
+        "blocked": true,
+        "metadata_checked": false
+      },
+      "jat-80k-2027": {
+        "fetch": false,
+        "load": false,
+        "import": false,
+        "store": false,
+        "process": false,
+        "map_display": false,
+        "user_download": false,
+        "link_only": false,
+        "blocked": true,
+        "metadata_checked": false
+      },
+      "jat-no-borders-2027": {
+        "fetch": false,
+        "load": false,
+        "import": false,
+        "store": false,
+        "process": false,
+        "map_display": false,
+        "user_download": false,
+        "link_only": false,
+        "blocked": true,
+        "metadata_checked": false
+      },
+      "jat-karawanke-2027": {
+        "fetch": false,
+        "load": false,
+        "import": false,
+        "store": false,
+        "process": false,
+        "map_display": false,
+        "user_download": false,
+        "link_only": false,
+        "blocked": true,
+        "metadata_checked": false
+      },
+      "jat-25k-2027": {
+        "fetch": false,
+        "load": false,
+        "import": false,
+        "store": false,
+        "process": false,
+        "map_display": false,
+        "user_download": false,
+        "link_only": false,
+        "blocked": true,
+        "metadata_checked": false
+      },
+      "jat-15k-2027": {
+        "fetch": false,
+        "load": false,
+        "import": false,
+        "store": false,
+        "process": false,
+        "map_display": false,
+        "user_download": false,
+        "link_only": false,
+        "blocked": true,
+        "metadata_checked": false
+      },
+      "jat-vitranc-10k-2027": {
+        "fetch": false,
+        "load": false,
+        "import": false,
+        "store": false,
+        "process": false,
+        "map_display": false,
+        "user_download": false,
+        "link_only": false,
+        "blocked": true,
+        "metadata_checked": false
+      },
+      "jat-nextgen-10k-2027": {
+        "fetch": false,
+        "load": false,
+        "import": false,
+        "store": false,
+        "process": false,
+        "map_display": false,
+        "user_download": false,
+        "link_only": false,
+        "blocked": true,
+        "metadata_checked": false
+      }
+    }
+  },
+  "response_status": "No rights response found in the checked inbox search. The 2025-12-05 supplement was submitted and a Sent copy filed; delivery is not confirmed.",
+  "source_notices": "Official race pages expose GPX file links for most adult distances. No binary downloaded and no GPX metadata inspected. Public availability is not treated as permission.",
+  "commercial_use": "Not authorized; requires separate express written licence."
+}

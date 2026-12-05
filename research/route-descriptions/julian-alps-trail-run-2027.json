@@ -1,0 +1,388 @@
+{
+  "schema_version": 1,
+  "event": {
+    "name": "I Feel Slovenia Julian Alps Trail Run by UTMB",
+    "edition": 2027,
+    "dates": "2027-09-16/2027-09-19",
+    "organizer": "JATrail d.o.o.",
+    "location": "Julian Alps, Slovenia; No Borders start in Ferlach, Austria",
+    "status": "official event and eight formats listed"
+  },
+  "source_policy": "Independent factual summaries only; no protected text, graphics, map tiles, profile images or GPX binaries copied.",
+  "routes": [
+    {
+      "key": "jat-120k-2027",
+      "format": "I Feel Slovenia 120 KM",
+      "label_distance_km": 120,
+      "official_detail_distance_km": 120,
+      "elevation_gain_m": 5700,
+      "date": "2027-09-17",
+      "start": "Bohinjska Bistrica",
+      "start_time": "21:00",
+      "finish": "Kranjska Gora",
+      "max_time": "32 h",
+      "summary": "Long alpine traverse from Bohinjska Bistrica via Lake Bohinj, Pokljuka Plateau and Lake Bled, then over Mt. Stol and the Karawanks ridge before descending through Dovje and Gozd Martuljek to Kranjska Gora.",
+      "terrain": "Alpine hiking trails and mountain ridges; surface proportions not published in accessible detail.",
+      "highlights": [
+        "Lake Bohinj",
+        "Pokljuka Plateau",
+        "Lake Bled",
+        "Mt. Stol (2,174 m)",
+        "Karawanks ridge toward Golica and Klek",
+        "Srednji Vrh"
+      ],
+      "aid_stations": {
+        "status": "route page confirms food and drinks at refreshment points; full station list and positions not extracted"
+      },
+      "cutoffs": {
+        "status": "maximum race time published; intermediate time charts linked, values not extracted"
+      },
+      "map_profile": "official route page contains overview course, profile, map and time-chart tabs",
+      "gpx": {
+        "official_button_present": true,
+        "asset_version": "2027 page asset; binary not fetched",
+        "metadata_checked": false,
+        "fetch": false,
+        "load": false,
+        "import": false,
+        "store": false,
+        "process": false,
+        "map_display": false,
+        "user_download": false,
+        "link_only": false,
+        "blocked": true
+      },
+      "source_urls": [
+        "https://julianalps.utmb.world/races/120K",
+        "https://julianalps.utmb.world/races-runners/runners/event-schedule",
+        "https://julianalps.utmb.world/races-runners/runners/faq"
+      ]
+    },
+    {
+      "key": "jat-80k-2027",
+      "format": "Bled 80 KM",
+      "label_distance_km": 80,
+      "official_detail_distance_km": 80,
+      "elevation_gain_m": 3866,
+      "date": "2027-09-18",
+      "start": "Bled, Mala Zaka",
+      "start_time": "08:00",
+      "finish": "Kranjska Gora",
+      "max_time": "21 h",
+      "summary": "Alpine point-to-point route from Lake Bled via Vintgar Gorge and the Mt. Stol ridge, continuing across the Karawanks toward Klek and descending to Kranjska Gora.",
+      "terrain": "Alpine trails; exact surface proportions not published in accessible detail.",
+      "highlights": [
+        "Lake Bled",
+        "Vintgar Gorge",
+        "Mt. Stol (2,174 m)",
+        "Karawanks ridge",
+        "Klek"
+      ],
+      "aid_stations": {
+        "status": "food and drinks at refreshment points; detailed list not extracted"
+      },
+      "cutoffs": {
+        "status": "maximum time published; intermediate time chart not extracted"
+      },
+      "map_profile": "official route page contains overview course, profile, map and time-chart tabs",
+      "gpx": {
+        "official_button_present": true,
+        "metadata_checked": false,
+        "fetch": false,
+        "load": false,
+        "import": false,
+        "store": false,
+        "process": false,
+        "map_display": false,
+        "user_download": false,
+        "link_only": false,
+        "blocked": true
+      },
+      "source_urls": [
+        "https://julianalps.utmb.world/races/80K",
+        "https://julianalps.utmb.world/races-runners/runners/event-schedule"
+      ]
+    },
+    {
+      "key": "jat-no-borders-2027",
+      "format": "No Borders 65 KM",
+      "label_distance_km": 65,
+      "official_detail_distance_km": 69,
+      "elevation_gain_m": 3500,
+      "date": "2027-09-19",
+      "start": "Ferlach / Borovlje, Austria",
+      "start_time": "08:00",
+      "finish": "Kranjska Gora",
+      "max_time": "17 h",
+      "summary": "New cross-border mountain race from Ferlach through the Bodental valley and onto the Karawanks ridge, crossing the Austria–Slovenia border before continuing toward Kranjska Gora.",
+      "terrain": "Mountain trails and ridge paths; surface proportions not published in accessible detail.",
+      "highlights": [
+        "Ferlach / Borovlje",
+        "Bodental valley (around 1,000 m)",
+        "Karawanks ridge",
+        "Views toward Triglav, Lake Bled and Carinthia"
+      ],
+      "aid_stations": {
+        "confirmed": [
+          "Bodental, before the most demanding section"
+        ],
+        "full_list": "not yet extracted"
+      },
+      "cutoffs": {
+        "status": "maximum time published; intermediate time chart not extracted"
+      },
+      "map_profile": "official route page contains overview course, profile, map and time-chart tabs",
+      "gpx": {
+        "official_button_present": true,
+        "metadata_checked": false,
+        "fetch": false,
+        "load": false,
+        "import": false,
+        "store": false,
+        "process": false,
+        "map_display": false,
+        "user_download": false,
+        "link_only": false,
+        "blocked": true
+      },
+      "data_conflict": "Race name says 65 KM; detail page metric field states 69 KM. Retain both fields; do not normalize silently.",
+      "source_urls": [
+        "https://julianalps.utmb.world/races/65K",
+        "https://julianalps.utmb.world/races-runners/runners/event-schedule"
+      ]
+    },
+    {
+      "key": "jat-karawanke-2027",
+      "format": "Karawanke 50 KM",
+      "label_distance_km": 50,
+      "official_detail_distance_km": 55,
+      "elevation_gain_m": 2828,
+      "date": "2027-09-17",
+      "start": "Žirovnica",
+      "start_time": "08:00",
+      "finish": "Kranjska Gora",
+      "max_time": "13 h 30 min",
+      "summary": "Point-to-point mountain race from Žirovnica across the Karawanks ridge toward Kranjska Gora, with broad views over the Julian Alps and Austrian valleys.",
+      "terrain": "Mountain trails and ridge paths; surface proportions not published in accessible detail.",
+      "highlights": [
+        "Žirovnica",
+        "Završnica valley",
+        "Karawanks ridge",
+        "Views of Lake Bled and Mt. Triglav"
+      ],
+      "aid_stations": {
+        "status": "food and drinks at refreshment points; detailed list not extracted"
+      },
+      "cutoffs": {
+        "status": "maximum time published; intermediate time chart not extracted"
+      },
+      "map_profile": "official route page contains overview course, profile, map and time-chart tabs",
+      "gpx": {
+        "official_button_present": true,
+        "metadata_checked": false,
+        "fetch": false,
+        "load": false,
+        "import": false,
+        "store": false,
+        "process": false,
+        "map_display": false,
+        "user_download": false,
+        "link_only": false,
+        "blocked": true
+      },
+      "data_conflict": "Race name says 50 KM; detail page metric field states 55 KM. Retain both fields pending organizer clarification.",
+      "source_urls": [
+        "https://julianalps.utmb.world/races/50K",
+        "https://julianalps.utmb.world/races-runners/runners/event-schedule"
+      ]
+    },
+    {
+      "key": "jat-25k-2027",
+      "format": "Kranjska Gora 25 KM",
+      "label_distance_km": 25,
+      "official_detail_distance_km": 25,
+      "elevation_gain_m": 1090,
+      "date": "2027-09-19",
+      "start": "Kranjska Gora",
+      "start_time": "08:00",
+      "finish": "Kranjska Gora",
+      "max_time": "6 h",
+      "summary": "Circular course from Kranjska Gora via Lake Jasna and Gozd Martuljek, climbing to Srednji Vrh, then returning through Podkoren and below Vitranc.",
+      "terrain": "Mountain trails; specific surface percentages not published.",
+      "highlights": [
+        "Lake Jasna",
+        "Srednji Vrh",
+        "Podkoren",
+        "Vitranc"
+      ],
+      "aid_stations": {
+        "confirmed": [
+          "Podkoren, final refreshment point"
+        ],
+        "other": "not extracted"
+      },
+      "cutoffs": {
+        "status": "maximum time published; intermediate time chart not extracted"
+      },
+      "map_profile": "official route page contains overview course, profile, map and time-chart tabs",
+      "gpx": {
+        "official_button_present": true,
+        "metadata_checked": false,
+        "fetch": false,
+        "load": false,
+        "import": false,
+        "store": false,
+        "process": false,
+        "map_display": false,
+        "user_download": false,
+        "link_only": false,
+        "blocked": true
+      },
+      "source_urls": [
+        "https://julianalps.utmb.world/races/25K"
+      ]
+    },
+    {
+      "key": "jat-15k-2027",
+      "format": "Intersport 15 KM",
+      "label_distance_km": 15,
+      "official_detail_distance_km": 17,
+      "elevation_gain_m": 583,
+      "date": "2027-09-19",
+      "start": "Kranjska Gora",
+      "start_time": "10:40",
+      "finish": "Kranjska Gora",
+      "max_time": "4 h",
+      "summary": "Accessible trail course from Kranjska Gora along the Pišnica River and Lake Jasna, through Tofov graben forest and toward Gozd Martuljek, with a climb to Srednji Vrh and views of the Julian Alps.",
+      "terrain": "Mostly non-technical trail according to the organizer; forest paths and mountain tracks.",
+      "highlights": [
+        "Pišnica River",
+        "Lake Jasna",
+        "Tofov graben forest",
+        "Lower Jerman waterfall",
+        "Srednji Vrh"
+      ],
+      "aid_stations": {
+        "status": "food and drinks at refreshment points; detailed list not extracted"
+      },
+      "cutoffs": {
+        "status": "maximum time published; intermediate time chart not extracted"
+      },
+      "map_profile": "official route page contains overview course, profile, map and time-chart tabs",
+      "gpx": {
+        "official_button_present": true,
+        "metadata_checked": false,
+        "fetch": false,
+        "load": false,
+        "import": false,
+        "store": false,
+        "process": false,
+        "map_display": false,
+        "user_download": false,
+        "link_only": false,
+        "blocked": true
+      },
+      "data_conflict": "Race name says 15 KM; detail page metric field states 17 KM. Retain both fields pending clarification.",
+      "source_urls": [
+        "https://julianalps.utmb.world/races/15K"
+      ]
+    },
+    {
+      "key": "jat-vitranc-10k-2027",
+      "format": "Vitranc 10 KM",
+      "label_distance_km": 10,
+      "official_detail_distance_km": 11,
+      "elevation_gain_m": 329,
+      "date": "2027-09-19",
+      "start": "Kranjska Gora",
+      "start_time": "11:40",
+      "finish": "Kranjska Gora",
+      "max_time": "3 h",
+      "summary": "Beginner-friendly mountain-trail loop from Kranjska Gora along the Pišnica River and Lake Jasna, through Tofov graben forest and toward Gozd Martuljek.",
+      "terrain": "Mostly wide cart tracks with sections of road and single trail; described as an accessible introduction to mountain routes.",
+      "highlights": [
+        "Pišnica River",
+        "Lake Jasna",
+        "Tofov graben forest",
+        "Views of Mt. Špik"
+      ],
+      "aid_stations": {
+        "status": "not specified in accessible detail"
+      },
+      "cutoffs": {
+        "status": "maximum time published; intermediate time chart not extracted"
+      },
+      "map_profile": "official route page contains overview course, profile, map and time-chart tabs",
+      "gpx": {
+        "official_button_present": true,
+        "metadata_checked": false,
+        "fetch": false,
+        "load": false,
+        "import": false,
+        "store": false,
+        "process": false,
+        "map_display": false,
+        "user_download": false,
+        "link_only": false,
+        "blocked": true
+      },
+      "data_conflict": "Race name says 10 KM; detail page metric field states 11 KM. Retain both fields pending clarification.",
+      "source_urls": [
+        "https://julianalps.utmb.world/races/10K"
+      ]
+    },
+    {
+      "key": "jat-nextgen-10k-2027",
+      "format": "NG 10 KM",
+      "label_distance_km": 10,
+      "official_detail_distance_km": 11,
+      "elevation_gain_m": 329,
+      "date": "2027-09-19",
+      "start": "Kranjska Gora, separate start location",
+      "start_time": "11:30",
+      "finish": "Kranjska Gora",
+      "max_time": "3 h",
+      "eligibility": "Ages 10–18",
+      "summary": "Dedicated youth course for runners aged 10–18, using soft forest paths and broad tracks near the edge of Triglav National Park, passing the Pišnica River and Lake Jasna.",
+      "terrain": "Soft forest paths and wide forest tracks; described as a youth introduction to competitive trail running.",
+      "highlights": [
+        "Pišnica River",
+        "Lake Jasna",
+        "Forest paths near Triglav National Park"
+      ],
+      "aid_stations": {
+        "status": "not specified in accessible detail"
+      },
+      "cutoffs": {
+        "status": "maximum time published; intermediate time chart not extracted"
+      },
+      "map_profile": "official route page contains overview course; separate start location noted",
+      "gpx": {
+        "official_button_present": false,
+        "metadata_checked": false,
+        "fetch": false,
+        "load": false,
+        "import": false,
+        "store": false,
+        "process": false,
+        "map_display": false,
+        "user_download": false,
+        "link_only": false,
+        "blocked": true
+      },
+      "data_conflict": "Race name says 10 KM; detail page metric field states 11 KM. Page says separate start location; relationship to Vitranc geometry needs confirmation.",
+      "source_urls": [
+        "https://julianalps.utmb.world/races/10K-NEXTGEN"
+      ]
+    }
+  ],
+  "event_level_sources": [
+    "https://julianalps.utmb.world/",
+    "https://julianalps.utmb.world/races",
+    "https://julianalps.utmb.world/races-runners/runners/event-schedule",
+    "https://julianalps.utmb.world/races-runners/runners/regulation",
+    "https://julianalps.utmb.world/races-runners/runners/faq"
+  ],
+  "catalog_match_status": "Not yet verified against the main event-date catalogue. No live IDs or event records changed in this research-only package.",
+  "rights_status": "Pending explicit written route-specific permission. All GPX operations and link-only use denied by default."
+}
